@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "BLUEGUARD",
+    "slug": "blueguard-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "blueguard",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F7F4EE",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "vn.blueguard.mobile"
+    },
+    "android": {
+      "package": "vn.blueguard.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#103F43"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font"
+    ]
+  }
+}
