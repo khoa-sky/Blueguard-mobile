@@ -57,7 +57,7 @@ export default function S21Screen() {
       <View style={styles.secHeader}>
         <Text style={styles.secTitle}>Quanh bạn</Text>
         <Pressable onPress={() => router.push('/s24')}>
-          <Text style={styles.secLink}>Tác động</Text>
+          <Text style={styles.secLink}>Tùy chỉnh</Text>
         </Pressable>
       </View>
 
@@ -65,7 +65,7 @@ export default function S21Screen() {
         <Image source={IMAGES.pollutionBottles} style={styles.thumb} />
         <View style={{ flex: 1 }}>
           <Text style={styles.rowTitle}>Điểm rác cách bạn 400 m</Text>
-          <Text style={styles.rowSub}>{spot.title} · {spot.status}</Text>
+          <Text style={styles.rowSub}>Bắc Mỹ Khê · {spot.status}</Text>
         </View>
         <ChevronRight size={17} color={COLORS.textMuted} />
       </Pressable>

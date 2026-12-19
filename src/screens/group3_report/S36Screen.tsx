@@ -1,9 +1,10 @@
 ﻿import React from 'react';
-import { ScrollView, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { ScrollView, View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Camera, Image as ImageIcon, FileText, ChevronRight } from 'lucide-react-native';
-import { SafeScreen, ScreenHeader, StepProgress, ListRow, PrimaryButton } from '@/components';
+import { Image as ImageIcon, ShieldAlert, ChevronRight } from 'lucide-react-native';
+import { SafeScreen, ScreenHeader, StepProgress, HeroPhotoCard, ListRow, PrimaryButton } from '@/components';
 import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
+import { IMAGES } from '@/data/images';
 
 export default function S36Screen() {
   const router = useRouter();
@@ -19,43 +20,54 @@ export default function S36Screen() {
         <StepProgress current={1} total={5} />
 
         <Text style={styles.title}>Báo điểm rác</Text>
-        <Text style={styles.sub}>
-          Chụp ảnh hiện trường để AI nhận diện loại rác và tự động gắn tọa độ GPS chính xác.
-        </Text>
+        <Text style={styles.sub}>Chụp toàn cảnh để đội dọn biển dễ tìm vị trí.</Text>
 
-        <TouchableOpacity
-          style={styles.draftCard}
-          onPress={() => router.push('/s50')}
-          activeOpacity={0.85}
-        >
-          <View style={styles.draftIcon}>
-            <FileText size={18} color={COLORS.oceanTeal} />
-          </View>
-          <View style={styles.draftBody}>
-            <Text style={styles.draftTitle}>Tiếp tục bản nháp (1)</Text>
-            <Text style={styles.draftSub}>Bờ Bắc Mỹ Khê · Lưu lúc 09:15 hôm nay</Text>
-          </View>
-          <ChevronRight size={18} color={COLORS.iconSlate} />
-        </TouchableOpacity>
-
-        <View style={styles.options}>
-          <ListRow
-            title="Chụp ảnh hiện trường"
-            subtitle="Khuyên dùng · Tự động khóa GPS & gợi ý phân loại"
-            leftIcon={<Camera size={20} color={COLORS.deepTeal} />}
-            onPress={() => router.push('/s37')}
-          />
-          <ListRow
-            title="Chọn từ thư viện ảnh"
-            subtitle="Tải lên ảnh đã chụp trước đó tại bãi biển"
-            leftIcon={<ImageIcon size={20} color={COLORS.iconSlate} />}
+        <View style={styles.heroWrap}>
+          <HeroPhotoCard
+            image={IMAGES.pollutionShore}
+            chipLabel="Mỹ Khê  ·  Đà Nẵng"
+            title="Thêm ảnh hiện trường"
+            height={211}
             onPress={() => router.push('/s37')}
           />
         </View>
+
+        <View style={styles.options}>
+          <ListRow
+            title="Chọn từ thư viện"
+            subtitle="Dùng ảnh đã chụp trước đó"
+            leftIcon={<ImageIcon size={20} color={COLORS.deepTeal} />}
+            onPress={() => router.push('/s37')}
+          />
+
+          <TouchableOpacity
+            style={styles.draftRow}
+            onPress={() => router.push('/s50')}
+            activeOpacity={0.85}
+          >
+            <Image source={IMAGES.pollutionBottles} style={styles.draftThumb} />
+            <View style={styles.draftBody}>
+              <Text style={styles.draftTitle}>Tiếp tục bản nháp</Text>
+              <Text style={styles.draftSub}>Bắc Mỹ Khê  ·  12 phút trước</Text>
+            </View>
+            <ChevronRight size={18} color={COLORS.iconSlate} />
+          </TouchableOpacity>
+        </View>
+
+        <TouchableOpacity
+          style={styles.safetyBox}
+          onPress={() => router.push('/s16')}
+          activeOpacity={0.85}
+        >
+          <ShieldAlert size={18} color={COLORS.warning} />
+          <Text style={styles.safetyText}>
+            {'Giữ khoảng cách với vật sắc nhọn.\nXem cách ghi nhận an toàn.'}
+          </Text>
+        </TouchableOpacity>
       </ScrollView>
 
       <View style={styles.footer}>
-        <PrimaryButton label="Mở camera chụp ảnh" onPress={() => router.push('/s37')} />
+        <PrimaryButton label="Mở máy ảnh" onPress={() => router.push('/s37')} />
       </View>
     </SafeScreen>
   );
@@ -63,31 +75,35 @@ export default function S36Screen() {
 
 const styles = StyleSheet.create({
   scroll: { paddingHorizontal: 20, paddingBottom: 24 },
-  title: { fontFamily: FONTS.headingBold, fontSize: 26, color: COLORS.textPrimary, marginTop: 18 },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary, marginTop: 8, lineHeight: 21 },
-  draftCard: {
-    marginTop: 20,
+  title: { fontFamily: FONTS.headingBold, fontSize: 28, color: COLORS.textPrimary, marginTop: 18 },
+  sub: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary, marginTop: 6, lineHeight: 20 },
+  heroWrap: { marginTop: 16 },
+  options: { marginTop: 14 },
+  draftRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    backgroundColor: COLORS.mintSoft,
-    borderWidth: 1,
-    borderColor: COLORS.inputBorder,
+    paddingVertical: 12,
+  },
+  draftThumb: { width: 56, height: 56, borderRadius: RADIUS.sm },
+  draftBody: { flex: 1 },
+  draftTitle: { fontFamily: FONTS.bodySemiBold, fontSize: 15, color: COLORS.textPrimary },
+  draftSub: { fontFamily: FONTS.bodyRegular, fontSize: 12, color: COLORS.textSecondary, marginTop: 3 },
+  safetyBox: {
+    marginTop: 14,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 10,
+    backgroundColor: COLORS.warningSoft,
     borderRadius: RADIUS.card,
     padding: 14,
   },
-  draftIcon: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: COLORS.white,
-    alignItems: 'center',
-    justifyContent: 'center',
+  safetyText: {
+    flex: 1,
+    fontFamily: FONTS.bodyMedium,
+    fontSize: 13,
+    color: COLORS.warning,
+    lineHeight: 19,
   },
-  draftBody: { flex: 1 },
-  draftTitle: { fontFamily: FONTS.bodySemiBold, fontSize: 14, color: COLORS.textPrimary },
-  draftSub: { fontFamily: FONTS.bodyRegular, fontSize: 12, color: COLORS.textSecondary, marginTop: 2 },
-  options: { marginTop: 16 },
   footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
 });
-

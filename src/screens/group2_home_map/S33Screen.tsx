@@ -6,11 +6,11 @@ import { SafeScreen, BottomNav } from '@/components';
 import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
 import { IMAGES } from '@/data/images';
 
-const FILTERS = ['Tất cả', 'Chờ xác minh', 'Đã dọn sạch'];
+const FILTERS = ['Danh sách', 'Chờ xác minh', 'Đã dọn sạch'];
 
 export default function S33Screen() {
   const router = useRouter();
-  const [filter, setFilter] = useState('Tất cả');
+  const [filter, setFilter] = useState('Danh sách');
 
   return (
     <SafeScreen scroll={false}>
@@ -27,7 +27,7 @@ export default function S33Screen() {
               activeOpacity={0.85}
             >
               <Search size={18} color={COLORS.iconSlate} />
-              <Text style={styles.searchText}>Tìm bãi biển, mã điểm rác...</Text>
+              <Text style={styles.searchText}>Tìm bãi biển hoặc mã báo cáo</Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.filterBtn}
@@ -87,11 +87,15 @@ export default function S33Screen() {
         >
           <Image source={IMAGES.pollutionBottles} style={styles.previewImg} />
           <View style={styles.previewBody}>
-            <Text style={styles.previewTag}>BG-001 · Chờ xác minh</Text>
-            <Text style={styles.previewTitle}>Bờ Bắc Mỹ Khê</Text>
-            <Text style={styles.previewSub}>Chòi cứu hộ số 2 · Cách 400 m</Text>
+            <Text style={styles.previewTitle}>Bắc Mỹ Khê</Text>
+            <Text style={styles.previewSub}>BG-001 · Cách bạn 400 m</Text>
+            <View style={styles.previewFooter}>
+              <View style={styles.statusPill}>
+                <Text style={styles.statusText}>Chờ xác minh</Text>
+              </View>
+              <Text style={styles.detailLink}>Xem chi tiết  →</Text>
+            </View>
           </View>
-          <ChevronRight size={20} color={COLORS.iconSlate} />
         </TouchableOpacity>
       </View>
 
@@ -179,11 +183,24 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
   },
-  previewImg: { width: 64, height: 64, borderRadius: RADIUS.card },
+  previewImg: { width: 88, height: 100, borderRadius: RADIUS.card },
   previewBody: { flex: 1 },
-  previewTag: { fontFamily: FONTS.bodySemiBold, fontSize: 12, color: COLORS.warning },
-  previewTitle: { fontFamily: FONTS.bodySemiBold, fontSize: 15, color: COLORS.textPrimary, marginTop: 2 },
-  previewSub: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary, marginTop: 2 },
+  previewTitle: { fontFamily: FONTS.headingBold, fontSize: 18, color: COLORS.textPrimary },
+  previewSub: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary, marginTop: 4 },
+  previewFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 10,
+  },
+  statusPill: {
+    backgroundColor: COLORS.stone,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: RADIUS.full,
+  },
+  statusText: { fontFamily: FONTS.headingSemiBold, fontSize: 11, color: COLORS.textPrimary },
+  detailLink: { fontFamily: FONTS.headingSemiBold, fontSize: 13, color: COLORS.oceanTeal },
 });
 
 

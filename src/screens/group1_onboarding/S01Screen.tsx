@@ -54,15 +54,15 @@ const styles = StyleSheet.create({
   brand: {
     textAlign: 'center',
     fontFamily: FONTS.headingBold,
-    fontSize: 14,
+    fontSize: 15,
     letterSpacing: 2.2,
     color: COLORS.white,
   },
   bottom: { gap: 10 },
   hero: {
     fontFamily: FONTS.headingBold,
-    fontSize: 34,
-    lineHeight: 42,
+    fontSize: 38,
+    lineHeight: 46,
     color: COLORS.white,
   },
   sub: {
@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
   linkBtn: { paddingVertical: 14, alignItems: 'center' },
   linkText: {
     fontFamily: FONTS.headingSemiBold,
-    fontSize: 14.5,
+    fontSize: 14,
     color: COLORS.white,
   },
 });

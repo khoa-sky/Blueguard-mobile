@@ -7,7 +7,7 @@ import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
 
 export default function S05Screen() {
   const router = useRouter();
-  const [digits, setDigits] = useState(['2', '8', '4', '1']);
+  const [digits, setDigits] = useState(['2', '3', '4', '']);
 
   const pressKey = (k: string) => {
     if (k === '⌫') {
@@ -31,7 +31,8 @@ export default function S05Screen() {
     <SafeScreen>
       <ScreenHeader title="Xác minh email" />
       <Text style={styles.h1}>Nhập mã xác minh</Text>
-      <Text style={styles.sub}>Mã gồm 4 chữ số đã được gửi đến {USER.email}</Text>
+      <Text style={styles.sub}>Mã gồm 4 số đã được gửi đến</Text>
+      <Text style={styles.email}>{USER.email}</Text>
 
       <View style={styles.otpRow}>
         {digits.map((d, i) => (
@@ -61,8 +62,9 @@ export default function S05Screen() {
 }
 
 const styles = StyleSheet.create({
-  h1: { fontFamily: FONTS.headingBold, fontSize: 26, color: COLORS.textPrimary, marginTop: 8 },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary, marginTop: 6 },
+  h1: { fontFamily: FONTS.headingBold, fontSize: 29, color: COLORS.textPrimary, marginTop: 8 },
+  sub: { fontFamily: FONTS.bodyRegular, fontSize: 15, color: COLORS.textSecondary, marginTop: 6 },
+  email: { fontFamily: FONTS.headingSemiBold, fontSize: 16, color: COLORS.oceanTeal, marginTop: 4 },
   otpRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, marginTop: 28, marginBottom: 16 },
   otpBox: {
     flex: 1,
@@ -75,8 +77,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   otpFilled: { borderColor: COLORS.oceanTeal },
-  otpText: { fontFamily: FONTS.headingBold, fontSize: 24, color: COLORS.textPrimary },
-  resend: { textAlign: 'center', fontFamily: FONTS.bodyMedium, fontSize: 13, color: COLORS.textMuted, marginBottom: 24 },
+  otpText: { fontFamily: FONTS.headingBold, fontSize: 29, color: COLORS.textPrimary },
+  resend: { textAlign: 'center', fontFamily: FONTS.bodyMedium, fontSize: 14, color: COLORS.textSecondary, marginBottom: 24 },
   keypad: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 26 },
   key: {
     width: '31%',
@@ -89,5 +91,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   keyEmpty: { width: '31%', height: 52 },
-  keyText: { fontFamily: FONTS.headingSemiBold, fontSize: 20, color: COLORS.textPrimary },
+  keyText: { fontFamily: FONTS.headingSemiBold, fontSize: 21, color: COLORS.textPrimary },
 });

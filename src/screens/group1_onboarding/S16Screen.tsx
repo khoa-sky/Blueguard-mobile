@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { AlertTriangle, ShieldAlert, Waves } from 'lucide-react-native';
 import { PrimaryButton, SafeScreen, ScreenHeader } from '@/components';
@@ -11,21 +11,21 @@ const RULES = [
     color: COLORS.danger,
     bg: COLORS.dangerSoft,
     title: 'Vật sắc nhọn',
-    desc: 'Tránh chạm tay vào kim tiêm, lưỡi câu hoặc mảnh kính vỡ. Báo vị trí cho điều phối viên xử lý.',
+    desc: 'Tránh chạm tay vào kim tiêm, lưỡi câu hoặc mảnh kính. Báo vị trí cho người điều phối.',
   },
   {
     icon: ShieldAlert,
     color: COLORS.warning,
     bg: COLORS.warningSoft,
     title: 'Hóa chất và thùng lạ',
-    desc: 'Không mở nắp hay di chuyển bình kín không rõ nhãn. Giữ khoảng cách an toàn.',
+    desc: 'Không mở nắp hay di chuyển. Giữ khoảng cách và báo ngay cho đội phụ trách.',
   },
   {
     icon: Waves,
     color: COLORS.oceanTeal,
     bg: COLORS.mintSoft,
     title: 'Thủy triều và ghềnh đá',
-    desc: 'Kiểm tra giờ nước lên, mang giày có độ bám tốt và luôn đi cùng nhóm.',
+    desc: 'Kiểm tra giờ nước lên, mang giày có độ bám và đi cùng nhóm.',
   },
 ];
 
@@ -42,7 +42,7 @@ export default function S16Screen() {
     >
       <ScreenHeader title="An toàn ven biển" />
       <Text style={styles.h1}>Trước khi xuống biển</Text>
-      <Text style={styles.sub}>Chỉ thu gom khi bạn thấy an toàn và đã có găng tay bảo hộ.</Text>
+      <Text style={styles.sub}>Chỉ thu gom khi bạn thấy an toàn.</Text>
 
       <View style={styles.list}>
         {RULES.map((r) => {
@@ -60,13 +60,17 @@ export default function S16Screen() {
           );
         })}
       </View>
+
+      <Pressable style={styles.guideLink} onPress={() => router.push('/s81')}>
+        <Text style={styles.guideLinkText}>Xem hướng dẫn an toàn đầy đủ</Text>
+      </Pressable>
     </SafeScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  h1: { fontFamily: FONTS.headingBold, fontSize: 26, color: COLORS.textPrimary, marginTop: 4 },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary, marginTop: 6, marginBottom: 22 },
+  h1: { fontFamily: FONTS.headingBold, fontSize: 29, color: COLORS.textPrimary, marginTop: 4 },
+  sub: { fontFamily: FONTS.bodyRegular, fontSize: 15, color: COLORS.textSecondary, marginTop: 6, marginBottom: 22 },
   list: { gap: 18 },
   row: {
     flexDirection: 'row',
@@ -82,7 +86,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { fontFamily: FONTS.headingSemiBold, fontSize: 15.5, color: COLORS.textPrimary },
-  desc: { fontFamily: FONTS.bodyRegular, fontSize: 13.5, lineHeight: 20, color: COLORS.textSecondary, marginTop: 4 },
+  title: { fontFamily: FONTS.headingSemiBold, fontSize: 16, color: COLORS.textPrimary },
+  desc: { fontFamily: FONTS.bodyRegular, fontSize: 13, lineHeight: 20, color: COLORS.textSecondary, marginTop: 4 },
+  guideLink: { alignItems: 'center', paddingVertical: 18 },
+  guideLinkText: { fontFamily: FONTS.headingSemiBold, fontSize: 14, color: COLORS.oceanTeal },
   footer: { paddingHorizontal: SPACING.xl, paddingVertical: 16 },
 });

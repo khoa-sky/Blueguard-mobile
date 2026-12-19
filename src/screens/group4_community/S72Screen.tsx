@@ -2,90 +2,90 @@ import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Check } from 'lucide-react-native';
-import { SafeScreen, ScreenHeader, PrimaryButton } from '@/components';
+import { SafeScreen, ScreenHeader, HeroPhotoCard, PrimaryButton } from '@/components';
 import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
+import { IMAGES } from '@/data/images';
 
-const TASKS = [
-  { id: 'bottle', title: 'Mang bình nước cá nhân thay chai nhựa', done: true },
-  { id: 'bag', title: 'Dùng túi vải khi đi chợ hoặc siêu thị', done: true },
-  { id: 'straw', title: 'Từ chối ống hút và ly nhựa dùng một lần', done: false },
+const ACTIONS = [
+  {
+    id: 'reusable',
+    title: 'Dùng bình cá nhân và túi vải',
+    subtitle: 'Thay chai và túi nhựa dùng một lần',
+  },
+  {
+    id: 'report',
+    title: 'Báo điểm rác mới',
+    subtitle: 'Chụp ảnh và đánh dấu trên bản đồ',
+  },
+  {
+    id: 'learn',
+    title: 'Tìm hiểu về biển',
+    subtitle: 'Hoàn thành một bài học trong thư viện',
+  },
 ];
 
 export default function S72Screen() {
   const router = useRouter();
-  const [checkedIds, setCheckedIds] = useState<string[]>(['bottle', 'bag']);
-
-  const toggle = (id: string) => {
-    setCheckedIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  };
+  const [selectedId, setSelectedId] = useState<string>('reusable');
 
   return (
     <SafeScreen
       footer={
         <View style={styles.footer}>
-          <PrimaryButton label="Xem bảng xếp hạng" onPress={() => router.push('/s75')} />
+          <PrimaryButton label="Đặt mục tiêu cho tuần" onPress={() => router.push('/s75')} />
         </View>
       }
     >
       <ScreenHeader title="Chi tiết thử thách" />
 
-      <Text style={styles.title}>7 ngày không nhựa dùng một lần</Text>
-      <Text style={styles.sub}>
-        Giảm thiểu rác nhựa ngay từ thói quen hằng ngày trước khi chúng trôi ra đại dương.
-      </Text>
+      <HeroPhotoCard
+        image={IMAGES.oceanSunset}
+        chipLabel="7 ngày"
+        title="Tuần lễ không nhựa"
+        subtitle="15 – 21/12  ·  20 điểm mỗi hành động"
+        height={220}
+      />
 
-      <View style={styles.progressCard}>
-        <View style={styles.progressTop}>
-          <Text style={styles.progressLabel}>Tiến độ của bạn</Text>
-          <Text style={styles.progressVal}>5 / 7 ngày</Text>
-        </View>
-        <View style={styles.track}>
-          <View style={[styles.fill, { width: '71%' }]} />
-        </View>
-      </View>
+      <Text style={styles.section}>Chọn một việc hôm nay</Text>
 
-      <Text style={styles.section}>Nhiệm vụ hôm nay</Text>
       <View style={styles.list}>
-        {TASKS.map((task) => {
-          const active = checkedIds.includes(task.id);
+        {ACTIONS.map((item) => {
+          const active = selectedId === item.id;
           return (
             <TouchableOpacity
-              key={task.id}
+              key={item.id}
               style={[styles.row, active && styles.rowActive]}
-              onPress={() => toggle(task.id)}
+              onPress={() => setSelectedId(item.id)}
               activeOpacity={0.85}
             >
-              <View style={[styles.box, active && styles.boxActive]}>
+              <View style={[styles.radio, active && styles.radioActive]}>
                 {active && <Check size={14} color={COLORS.white} />}
               </View>
-              <Text style={styles.rowText}>{task.title}</Text>
+              <View style={styles.rowBody}>
+                <Text style={styles.rowTitle}>{item.title}</Text>
+                <Text style={styles.rowSub}>{item.subtitle}</Text>
+              </View>
             </TouchableOpacity>
           );
         })}
+      </View>
+
+      <View style={styles.rewardCard}>
+        <Text style={styles.rewardTitle}>Hoàn thành 5 hành động</Text>
+        <Text style={styles.rewardSub}>Nhận 100 điểm và huy hiệu của tuần.</Text>
       </View>
     </SafeScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  title: { fontFamily: FONTS.headingBold, fontSize: 22, color: COLORS.textPrimary, marginTop: 4 },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary, marginTop: 6, lineHeight: 20 },
-  progressCard: {
-    marginTop: 18,
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: RADIUS.card,
-    padding: 16,
+  section: {
+    fontFamily: FONTS.headingSemiBold,
+    fontSize: 19,
+    color: COLORS.textPrimary,
+    marginTop: 22,
+    marginBottom: 12,
   },
-  progressTop: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10 },
-  progressLabel: { fontFamily: FONTS.headingSemiBold, fontSize: 14, color: COLORS.textPrimary },
-  progressVal: { fontFamily: FONTS.headingSemiBold, fontSize: 14, color: COLORS.oceanTeal },
-  track: { height: 7, borderRadius: RADIUS.full, backgroundColor: COLORS.mutedBar, overflow: 'hidden' },
-  fill: { height: '100%', backgroundColor: COLORS.oceanTeal, borderRadius: RADIUS.full },
-  section: { fontFamily: FONTS.headingSemiBold, fontSize: 15, color: COLORS.textPrimary, marginTop: 22, marginBottom: 10 },
   list: { gap: 10 },
   row: {
     flexDirection: 'row',
@@ -97,17 +97,51 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.card,
     padding: 14,
   },
-  rowActive: { backgroundColor: COLORS.mintSoft, borderColor: COLORS.oceanTeal },
-  box: {
+  rowActive: {
+    backgroundColor: COLORS.mintSoft,
+    borderColor: COLORS.oceanTeal,
+  },
+  radio: {
     width: 22,
     height: 22,
-    borderRadius: 6,
+    borderRadius: RADIUS.full,
     borderWidth: 1.5,
     borderColor: COLORS.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  boxActive: { backgroundColor: COLORS.oceanTeal, borderColor: COLORS.oceanTeal },
-  rowText: { flex: 1, fontFamily: FONTS.bodyMedium, fontSize: 14, color: COLORS.textPrimary },
+  radioActive: {
+    backgroundColor: COLORS.oceanTeal,
+    borderColor: COLORS.oceanTeal,
+  },
+  rowBody: { flex: 1 },
+  rowTitle: {
+    fontFamily: FONTS.headingSemiBold,
+    fontSize: 15,
+    color: COLORS.textPrimary,
+  },
+  rowSub: {
+    fontFamily: FONTS.bodyRegular,
+    fontSize: 13,
+    color: COLORS.textSecondary,
+    marginTop: 3,
+  },
+  rewardCard: {
+    marginTop: 18,
+    backgroundColor: COLORS.mintSurface,
+    borderRadius: RADIUS.card,
+    padding: 14,
+  },
+  rewardTitle: {
+    fontFamily: FONTS.headingSemiBold,
+    fontSize: 14,
+    color: COLORS.textPrimary,
+  },
+  rewardSub: {
+    fontFamily: FONTS.bodyRegular,
+    fontSize: 12,
+    color: COLORS.textSecondary,
+    marginTop: 3,
+  },
   footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
 });

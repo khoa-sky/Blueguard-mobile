@@ -4,8 +4,31 @@ import { useRouter } from 'expo-router';
 import { ChevronRight } from 'lucide-react-native';
 import { PrimaryButton, SafeScreen, ScreenHeader } from '@/components';
 import { IMAGES } from '@/data/images';
-import { POLLUTION_SPOTS } from '@/data/mockData';
 import { COLORS, FONTS, RADIUS, SPACING } from '@/theme/tokens';
+
+const SPOTS = [
+  {
+    id: 'bg-001',
+    title: 'Bờ Bắc Mỹ Khê',
+    subtitle: '400 m · Rác nhựa',
+    status: 'Chờ xác minh',
+    imageKey: 'pollutionBottles' as const,
+  },
+  {
+    id: 'bg-002',
+    title: 'Đường Võ Nguyên Giáp',
+    subtitle: '900 m · Lưới cá',
+    status: 'Đã xác minh',
+    imageKey: 'pollutionRocks' as const,
+  },
+  {
+    id: 'bg-003',
+    title: 'Lối xuống biển số 4',
+    subtitle: '1,6 km · 4,5 kg xốp',
+    status: 'Đã dọn sạch',
+    imageKey: 'pollutionShore' as const,
+  },
+];
 
 export default function S22Screen() {
   const router = useRouter();
@@ -28,20 +51,22 @@ export default function S22Screen() {
       </View>
 
       <Text style={styles.h2}>3 điểm đã ghi nhận</Text>
-      <Text style={styles.sub}>Cập nhật 15 phút trước</Text>
+      <Text style={styles.sub}>Cập nhật 10 phút trước</Text>
 
       <View style={{ marginTop: 10 }}>
-        {POLLUTION_SPOTS.map((spot, i) => (
+        {SPOTS.map((spot, i) => (
           <Pressable
             key={spot.id}
-            style={[styles.row, i < POLLUTION_SPOTS.length - 1 && styles.divider]}
+            style={[styles.row, i < SPOTS.length - 1 && styles.divider]}
             onPress={() => router.push('/s34')}
           >
             <Image source={IMAGES[spot.imageKey]} style={styles.thumb} />
             <View style={{ flex: 1 }}>
               <Text style={styles.title}>{spot.title}</Text>
               <Text style={styles.desc}>{spot.subtitle}</Text>
-              <Text style={styles.status}>{spot.status}</Text>
+              <View style={styles.statusPill}>
+                <Text style={styles.status}>{spot.status}</Text>
+              </View>
             </View>
             <ChevronRight size={17} color={COLORS.textMuted} />
           </Pressable>
@@ -73,10 +98,18 @@ const styles = StyleSheet.create({
   sub: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary, marginTop: 2 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14 },
   divider: { borderBottomWidth: 1, borderBottomColor: COLORS.border },
-  thumb: { width: 58, height: 58, borderRadius: 12 },
-  title: { fontFamily: FONTS.headingSemiBold, fontSize: 15, color: COLORS.textPrimary },
-  desc: { fontFamily: FONTS.bodyRegular, fontSize: 12.5, color: COLORS.textSecondary, marginTop: 2 },
-  status: { fontFamily: FONTS.headingSemiBold, fontSize: 12, color: COLORS.oceanTeal, marginTop: 4 },
+  thumb: { width: 72, height: 76, borderRadius: 12 },
+  title: { fontFamily: FONTS.headingSemiBold, fontSize: 16, color: COLORS.textPrimary },
+  desc: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary, marginTop: 2 },
+  statusPill: {
+    alignSelf: 'flex-start',
+    backgroundColor: COLORS.stone,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: RADIUS.full,
+    marginTop: 6,
+  },
+  status: { fontFamily: FONTS.headingSemiBold, fontSize: 11, color: COLORS.textPrimary },
   footer: { paddingHorizontal: SPACING.xl, paddingVertical: 16 },
 });
 

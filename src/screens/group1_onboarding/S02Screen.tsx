@@ -22,17 +22,17 @@ export default function S02Screen() {
       <View style={styles.heroWrap}>
         <Image source={IMAGES.mykheAerial} style={styles.heroImg} resizeMode="cover" />
         <View style={styles.chip}>
-          <Text style={styles.chipText}>Mỹ Khê · Đà Nẵng</Text>
+          <Text style={styles.chipText}>Mỹ Khê  ·  Đà Nẵng</Text>
         </View>
       </View>
 
       <Text style={styles.h1}>Chọn ngôn ngữ</Text>
-      <Text style={styles.sub}>Bạn có thể đổi lại bất cứ lúc nào trong phần Cài đặt.</Text>
+      <Text style={styles.sub}>Bạn có thể đổi lại trong phần Cài đặt.</Text>
 
       <View style={styles.list}>
         {[
-          { key: 'vi' as const, title: 'Tiếng Việt', desc: 'Mặc định · Cộng đồng ven biển Việt Nam' },
-          { key: 'en' as const, title: 'English', desc: 'International coastal community' },
+          { key: 'vi' as const, title: 'Tiếng Việt', desc: 'Mặc định · Cộng đồng biển Đà Nẵng' },
+          { key: 'en' as const, title: 'English', desc: 'Tình nguyện viên & du khách quốc tế' },
         ].map((item) => {
           const active = lang === item.key;
           return (
@@ -74,8 +74,8 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.chip,
   },
   chipText: { fontFamily: FONTS.headingSemiBold, fontSize: 12, color: COLORS.textPrimary },
-  h1: { fontFamily: FONTS.headingBold, fontSize: 26, color: COLORS.textPrimary },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary, marginTop: 6, marginBottom: 20 },
+  h1: { fontFamily: FONTS.headingBold, fontSize: 29, color: COLORS.textPrimary },
+  sub: { fontFamily: FONTS.bodyRegular, fontSize: 15, color: COLORS.textSecondary, marginTop: 6, marginBottom: 20 },
   list: { gap: 12 },
   card: {
     flexDirection: 'row',
@@ -87,8 +87,8 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   cardActive: { borderColor: COLORS.oceanTeal, backgroundColor: COLORS.mintSoft },
-  cardTitle: { fontFamily: FONTS.headingSemiBold, fontSize: 15.5, color: COLORS.textPrimary },
-  cardDesc: { fontFamily: FONTS.bodyRegular, fontSize: 12.5, color: COLORS.textSecondary, marginTop: 2 },
+  cardTitle: { fontFamily: FONTS.headingSemiBold, fontSize: 17, color: COLORS.textPrimary },
+  cardDesc: { fontFamily: FONTS.bodyRegular, fontSize: 12, color: COLORS.textSecondary, marginTop: 2 },
   radio: {
     width: 24,
     height: 24,

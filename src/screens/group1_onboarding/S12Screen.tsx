@@ -30,12 +30,13 @@ export default function S12Screen() {
       </View>
 
       <Text style={styles.h1}>Bãi biển Mỹ Khê</Text>
-      <Text style={styles.sub}>
-        Theo dõi điểm rác mới, cảnh báo thủy triều và lịch dọn biển cuối tuần ngay tại bãi biển quen thuộc của bạn.
-      </Text>
+      <Text style={styles.sub}>Theo dõi điểm rác và lịch dọn tại đây.</Text>
 
       <View style={styles.meta}>
-        <Text style={styles.metaText}>3 điểm rác đang theo dõi · 1 sự kiện cuối tuần này</Text>
+        <Text style={styles.metaText}>Sơn Trà, Đà Nẵng  ·  Bản đồ tham chiếu</Text>
+        <Text style={styles.metaSub}>
+          Nhận cảnh báo ô nhiễm và lịch dọn rác cộng đồng quanh khu vực bờ biển này.
+        </Text>
       </View>
     </SafeScreen>
   );
@@ -68,15 +69,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  h1: { fontFamily: FONTS.headingBold, fontSize: 26, color: COLORS.textPrimary },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 14, lineHeight: 22, color: COLORS.textSecondary, marginTop: 8 },
+  h1: { fontFamily: FONTS.headingBold, fontSize: 29, color: COLORS.textPrimary },
+  sub: { fontFamily: FONTS.bodyRegular, fontSize: 15, lineHeight: 22, color: COLORS.textSecondary, marginTop: 8 },
   meta: {
     marginTop: 18,
     backgroundColor: COLORS.mintSurface,
     borderRadius: RADIUS.card,
     padding: 14,
+    gap: 4,
   },
   metaText: { fontFamily: FONTS.headingSemiBold, fontSize: 13, color: COLORS.textPrimary },
+  metaSub: { fontFamily: FONTS.bodyRegular, fontSize: 13, lineHeight: 19, color: COLORS.textSecondary },
   footer: { paddingHorizontal: SPACING.xl, paddingVertical: 16 },
 });
 

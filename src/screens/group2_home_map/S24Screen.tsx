@@ -1,10 +1,10 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Award, TrendingUp } from 'lucide-react-native';
-import { HeroPhotoCard, ListRow, PrimaryButton, SafeScreen, ScreenHeader, StatStrip } from '@/components';
+import { Award, Leaf } from 'lucide-react-native';
+import { HeroPhotoCard, ListRow, PrimaryButton, SafeScreen, ScreenHeader } from '@/components';
 import { IMAGES } from '@/data/images';
-import { MONTHLY_WASTE, USER } from '@/data/mockData';
+import { MONTHLY_WASTE } from '@/data/mockData';
 import { COLORS, FONTS, SPACING } from '@/theme/tokens';
 
 export default function S24Screen() {
@@ -15,32 +15,30 @@ export default function S24Screen() {
     <SafeScreen
       footer={
         <View style={styles.footer}>
-          <PrimaryButton label="Xem chi tiết tác động" onPress={() => router.push('/s91')} />
+          <PrimaryButton label="Mở bảng tác động đầy đủ" onPress={() => router.push('/s91')} />
         </View>
       }
     >
-      <ScreenHeader title="Tác động của bạn" />
+      <ScreenHeader title="Tác động của tôi" />
 
       <HeroPhotoCard
         image={IMAGES.oceanCover}
-        chipLabel={USER.rank}
-        title={`${USER.stats.wasteKg} rác đã thu gom`}
-        subtitle={`Góp phần làm sạch ${USER.stats.cleanArea} bờ biển Mỹ Khê`}
-        height={176}
+        title="12 kg"
+        subtitle="rác đã thu gom qua 2 chiến dịch"
+        height={204}
       />
 
-      <StatStrip
-        items={[
-          { value: String(USER.stats.reports), label: 'Báo cáo' },
-          { value: String(USER.stats.cleanups), label: 'Chiến dịch' },
-          { value: `${USER.stats.points}`, label: 'Điểm xanh' },
-        ]}
-      />
+      <View style={styles.secRow}>
+        <Text style={styles.sec}>Lượng rác thu gom</Text>
+        <Pressable onPress={() => router.push('/s97')}>
+          <Text style={styles.secLink}>Chi tiết</Text>
+        </Pressable>
+      </View>
 
-      <Text style={styles.sec}>Lượng rác theo tháng</Text>
       <View style={styles.chart}>
         {MONTHLY_WASTE.map((m) => (
           <View key={m.month} style={styles.barCol}>
+            {m.active && <Text style={styles.barVal}>3,8 kg</Text>}
             <View
               style={[
                 styles.bar,
@@ -55,36 +53,47 @@ export default function S24Screen() {
         ))}
       </View>
 
-      <ListRow
-        title="Huy hiệu & ghi nhận"
-        subtitle="Người bảo vệ biển · Cấp 3"
-        leftIcon={<Award size={20} color={COLORS.iconSlate} />}
-        onPress={() => router.push('/s95')}
-      />
-      <ListRow
-        title="Xu hướng 6 tháng"
-        subtitle="Tăng 32% so với tháng trước"
-        leftIcon={<TrendingUp size={20} color={COLORS.iconSlate} />}
-        onPress={() => router.push('/s97')}
-        showDivider={false}
-      />
+      <View style={{ marginTop: 8 }}>
+        <ListRow
+          title="140 điểm thưởng"
+          subtitle="Lịch sử nhận điểm"
+          leftIcon={<Award size={20} color={COLORS.iconSlate} />}
+          onPress={() => router.push('/s95')}
+        />
+        <ListRow
+          title="Tuần lễ không nhựa"
+          subtitle="Đã làm 2 trong 5 hành động"
+          leftIcon={<Leaf size={20} color={COLORS.iconSlate} />}
+          onPress={() => router.push('/s91')}
+          showDivider={false}
+        />
+      </View>
     </SafeScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  sec: { fontFamily: FONTS.headingBold, fontSize: 16, color: COLORS.textPrimary, marginTop: 18, marginBottom: 10 },
+  secRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 22,
+    marginBottom: 12,
+  },
+  sec: { fontFamily: FONTS.headingBold, fontSize: 20, color: COLORS.textPrimary },
+  secLink: { fontFamily: FONTS.headingSemiBold, fontSize: 13, color: COLORS.oceanTeal },
   chart: {
     flexDirection: 'row',
     alignItems: 'flex-end',
     justifyContent: 'space-between',
-    height: 118,
+    height: 132,
     paddingBottom: 8,
     borderBottomWidth: 1,
     borderBottomColor: COLORS.border,
   },
   barCol: { flex: 1, alignItems: 'center', gap: 6 },
-  bar: { width: 24, borderRadius: 6 },
-  barLbl: { fontFamily: FONTS.bodyMedium, fontSize: 11.5, color: COLORS.textSecondary },
+  barVal: { fontFamily: FONTS.headingSemiBold, fontSize: 12, color: COLORS.oceanTeal },
+  bar: { width: 26, borderRadius: 6 },
+  barLbl: { fontFamily: FONTS.bodyMedium, fontSize: 12, color: COLORS.textSecondary },
   footer: { paddingHorizontal: SPACING.xl, paddingVertical: 16 },
 });

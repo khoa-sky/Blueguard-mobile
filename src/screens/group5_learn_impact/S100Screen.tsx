@@ -30,40 +30,40 @@ export default function S100Screen() {
         <Image source={IMAGES.avatarAlex} style={styles.avatar} />
         <View style={styles.mintBody}>
           <Text style={styles.name}>Alex Nguyễn</Text>
-          <Text style={styles.sub}>Mỹ Khê, Đà Nẵng · alex@blueguard.vn</Text>
+          <Text style={styles.sub}>Mỹ Khê, Đà Nẵng</Text>
         </View>
       </View>
 
-      <Text style={styles.section}>Quyền riêng tư & thông báo</Text>
+      <Text style={styles.section}>Quyền riêng tư và thông báo</Text>
       <ListRow
         title="Báo cáo ẩn danh"
-        subtitle="Ẩn tên của bạn trên bản đồ điểm rác công khai"
+        subtitle="Ẩn tên trên báo cáo công khai"
         rightElement={<Toggle value={anonymous} onValueChange={setAnonymous} />}
         showChevron={false}
       />
       <ListRow
         title="Điểm rác gần Mỹ Khê"
-        subtitle="Nhận cảnh báo khi có điểm rác mới trong 5 km"
+        subtitle="Nhận thông báo khi có điểm mới"
         rightElement={<Toggle value={nearbyAlert} onValueChange={setNearbyAlert} />}
         showChevron={false}
       />
       <ListRow
         title="Lưu nháp ngoại tuyến"
-        subtitle="Tự động lưu ảnh và GPS khi mất sóng biển"
+        subtitle="Giữ báo cáo khi mất kết nối"
         rightElement={<Toggle value={offlineDraft} onValueChange={setOfflineDraft} />}
         showChevron={false}
       />
 
-      <Text style={styles.section}>Ứng dụng</Text>
+      <Text style={styles.section}>Hiển thị và dữ liệu</Text>
       <ListRow
-        title="Ngôn ngữ & trợ năng"
-        subtitle="Tiếng Việt · Cỡ chữ tiêu chuẩn"
+        title="Ngôn ngữ và trợ năng"
+        subtitle="Tiếng Việt"
         leftIcon={<Globe size={19} color={COLORS.iconSlate} />}
         onPress={() => router.push('/s02')}
       />
       <ListRow
         title="Dữ liệu báo cáo"
-        subtitle="Quản lý bản nháp ngoại tuyến (2)"
+        subtitle="Xem bản nháp trên thiết bị"
         leftIcon={<Database size={19} color={COLORS.iconSlate} />}
         onPress={() => router.push('/s50')}
         showDivider={false}
@@ -82,10 +82,10 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.hero,
     padding: 16,
   },
-  avatar: { width: 52, height: 52, borderRadius: 26 },
+  avatar: { width: 58, height: 58, borderRadius: 29 },
   mintBody: { flex: 1 },
-  name: { fontFamily: FONTS.headingBold, fontSize: 16, color: COLORS.textPrimary },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 12.5, color: COLORS.textSecondary, marginTop: 2 },
-  section: { fontFamily: FONTS.headingSemiBold, fontSize: 15, color: COLORS.textPrimary, marginTop: 20, marginBottom: 4 },
+  name: { fontFamily: FONTS.headingBold, fontSize: 18, color: COLORS.textPrimary },
+  sub: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary, marginTop: 2 },
+  section: { fontFamily: FONTS.headingBold, fontSize: 18, color: COLORS.textPrimary, marginTop: 22, marginBottom: 4 },
   footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
 });

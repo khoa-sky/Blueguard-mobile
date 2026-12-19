@@ -15,41 +15,41 @@ export default function S23Screen() {
     <SafeScreen
       footer={
         <View style={styles.footer}>
-          <PrimaryButton label="Xem chi tiết sự kiện" onPress={() => router.push('/s62')} />
+          <PrimaryButton label="Xem chi tiết chiến dịch" onPress={() => router.push('/s62')} />
         </View>
       }
     >
-      <ScreenHeader title="Chiến dịch sắp tới" rightLabel="Tất cả" onRightPress={() => router.push('/s61')} />
+      <ScreenHeader title="Chiến dịch sắp tới" rightLabel="Tham gia" onRightPress={() => router.push('/s62')} />
 
       <HeroPhotoCard
         image={IMAGES.cleanupTeam}
         chipLabel={`Còn ${evt.spotsLeft} chỗ`}
-        title={evt.title}
-        subtitle={evt.date}
-        height={208}
+        title="Dọn biển Mỹ Khê"
+        subtitle="21/12 · 08:00 – 10:00"
+        height={224}
         onPress={() => router.push('/s62')}
       />
 
-      <Text style={styles.cap}>{evt.joined} / {evt.capacity} người đã đăng ký</Text>
+      <Text style={styles.cap}>28 / 40 người đã đăng ký</Text>
 
       <View style={{ marginTop: 8 }}>
         <ListRow
-          title={evt.meetingPoint}
-          subtitle="Tập trung lúc 07:30 tại điểm hẹn"
+          title="07:30 tại chòi cứu hộ số 2"
+          subtitle="Bãi biển Mỹ Khê, Đà Nẵng"
           leftIcon={<MapPin size={20} color={COLORS.iconSlate} />}
           onPress={() => router.push('/s33')}
         />
         <ListRow
-          title={evt.date}
-          subtitle="Thời lượng dự kiến 2 giờ 30 phút"
-          leftIcon={<CalendarDays size={20} color={COLORS.iconSlate} />}
-          showChevron={false}
-        />
-        <ListRow
-          title={evt.organizer}
-          subtitle={evt.gear}
+          title="Dụng cụ được phát tại chỗ"
+          subtitle="Găng tay, kẹp gắp và túi phân loại"
           leftIcon={<ShieldCheck size={20} color={COLORS.iconSlate} />}
           onPress={() => router.push('/s16')}
+        />
+        <ListRow
+          title="Thông tin chiến dịch"
+          subtitle="Xem lịch trình và đơn vị tổ chức"
+          leftIcon={<CalendarDays size={20} color={COLORS.iconSlate} />}
+          onPress={() => router.push('/s62')}
           showDivider={false}
         />
       </View>
@@ -58,6 +58,6 @@ export default function S23Screen() {
 }
 
 const styles = StyleSheet.create({
-  cap: { fontFamily: FONTS.headingSemiBold, fontSize: 13.5, color: COLORS.oceanTeal, marginTop: 16 },
+  cap: { fontFamily: FONTS.headingSemiBold, fontSize: 16, color: COLORS.textPrimary, marginTop: 18 },
   footer: { paddingHorizontal: SPACING.xl, paddingVertical: 16 },
 });

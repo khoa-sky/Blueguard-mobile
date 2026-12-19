@@ -3,14 +3,22 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeScreen, ScreenHeader, ListRow, PrimaryButton } from '@/components';
 import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
-import { MONTHLY_WASTE } from '@/data/mockData';
 
 const PERIODS = ['3 tháng', '6 tháng', 'Năm'];
+
+const BARS = [
+  { label: 'T7', kg: 1.2 },
+  { label: 'T8', kg: 1.4 },
+  { label: 'T9', kg: 2.1 },
+  { label: 'T10', kg: 1.8 },
+  { label: 'T11', kg: 2.9 },
+  { label: 'T12', kg: 3.8 },
+];
 
 export default function S97Screen() {
   const router = useRouter();
   const [period, setPeriod] = useState('6 tháng');
-  const maxVal = Math.max(...MONTHLY_WASTE.map((m) => m.kg));
+  const maxVal = 3.8;
 
   return (
     <SafeScreen
@@ -30,6 +38,7 @@ export default function S97Screen() {
               key={p}
               style={[styles.segBtn, active && styles.segActive]}
               onPress={() => setPeriod(p)}
+              activeOpacity={0.8}
             >
               <Text style={[styles.segText, active && styles.segTextActive]}>{p}</Text>
             </TouchableOpacity>
@@ -37,15 +46,23 @@ export default function S97Screen() {
         })}
       </View>
 
+      <View style={styles.heroStat}>
+        <Text style={styles.bigNum}>12 kg</Text>
+        <Text style={styles.bigSub}>rác đã thu gom trong {period.toLowerCase()}</Text>
+      </View>
+
       <View style={styles.chartCard}>
-        <Text style={styles.chartTitle}>Khối lượng rác thu gom ({period})</Text>
         <View style={styles.bars}>
-          {MONTHLY_WASTE.map((item) => {
+          {BARS.map((item) => {
             const h = Math.max(18, Math.round((item.kg / maxVal) * 110));
-            const isCurrent = item.month === 'Th12';
+            const isCurrent = item.label === 'T12';
             return (
-              <View key={item.month} style={styles.barCol}>
-                <Text style={styles.barVal}>{item.kg} kg</Text>
+              <View key={item.label} style={styles.barCol}>
+                {isCurrent ? (
+                  <Text style={styles.barPeak}>3,8 kg</Text>
+                ) : (
+                  <Text style={styles.barSpacer}> </Text>
+                )}
                 <View
                   style={[
                     styles.bar,
@@ -53,7 +70,7 @@ export default function S97Screen() {
                   ]}
                 />
                 <Text style={[styles.barLabel, isCurrent && styles.barLabelActive]}>
-                  {item.month}
+                  {item.label}
                 </Text>
               </View>
             );
@@ -61,10 +78,12 @@ export default function S97Screen() {
         </View>
       </View>
 
+      <Text style={styles.highlight}>Tháng 12 thu gom nhiều nhất.</Text>
+
       <View style={styles.summary}>
-        <ListRow title="Tổng rác đã xác minh" value="12 kg" showChevron={false} />
-        <ListRow title="Tháng cao nhất" value="Th12 · 4,2 kg" showChevron={false} />
-        <ListRow title="Khu vực đóng góp chính" value="Biển Mỹ Khê" showChevron={false} showDivider={false} />
+        <ListRow title="Báo cáo đã gửi" value="3" showChevron={false} />
+        <ListRow title="Chiến dịch tham gia" value="2" showChevron={false} />
+        <ListRow title="Rác đã xác minh" value="12 kg" showChevron={false} showDivider={false} />
       </View>
     </SafeScreen>
   );
@@ -79,24 +98,33 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   segBtn: { flex: 1, paddingVertical: 8, alignItems: 'center', borderRadius: RADIUS.full },
-  segActive: { backgroundColor: COLORS.white },
-  segText: { fontFamily: FONTS.bodyMedium, fontSize: 13, color: COLORS.textSecondary },
-  segTextActive: { color: COLORS.deepTeal, fontFamily: FONTS.bodySemiBold },
+  segActive: { backgroundColor: COLORS.deepTeal },
+  segText: { fontFamily: FONTS.bodyMedium, fontSize: 13, color: COLORS.textPrimary },
+  segTextActive: { color: COLORS.white, fontFamily: FONTS.bodySemiBold },
+  heroStat: { marginTop: 18 },
+  bigNum: { fontFamily: FONTS.headingBold, fontSize: 41, color: COLORS.textPrimary, lineHeight: 48 },
+  bigSub: { fontFamily: FONTS.bodyRegular, fontSize: 15, color: COLORS.textSecondary, marginTop: 4 },
   chartCard: {
-    marginTop: 18,
+    marginTop: 16,
     backgroundColor: COLORS.white,
     borderWidth: 1,
     borderColor: COLORS.border,
     borderRadius: RADIUS.card,
     padding: 16,
   },
-  chartTitle: { fontFamily: FONTS.headingSemiBold, fontSize: 14.5, color: COLORS.textPrimary, marginBottom: 16 },
-  bars: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', height: 150 },
+  bars: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', height: 154 },
   barCol: { alignItems: 'center', flex: 1, gap: 6 },
-  barVal: { fontFamily: FONTS.bodyMedium, fontSize: 10.5, color: COLORS.textSecondary },
+  barPeak: { fontFamily: FONTS.bodySemiBold, fontSize: 12, color: COLORS.oceanTeal },
+  barSpacer: { fontSize: 12 },
   bar: { width: 24, borderRadius: 6 },
-  barLabel: { fontFamily: FONTS.bodyRegular, fontSize: 11.5, color: COLORS.textMuted },
-  barLabelActive: { fontFamily: FONTS.bodySemiBold, color: COLORS.deepTeal },
-  summary: { marginTop: 16 },
+  barLabel: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary },
+  barLabelActive: { fontFamily: FONTS.bodySemiBold, color: COLORS.oceanTeal },
+  highlight: {
+    fontFamily: FONTS.headingSemiBold,
+    fontSize: 14,
+    color: COLORS.textPrimary,
+    marginTop: 16,
+  },
+  summary: { marginTop: 8 },
   footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
 });

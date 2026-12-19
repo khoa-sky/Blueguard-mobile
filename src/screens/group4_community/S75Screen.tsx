@@ -1,86 +1,142 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
+import { Check } from 'lucide-react-native';
 import { SafeScreen, ScreenHeader, PrimaryButton } from '@/components';
 import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
-import { LEADERBOARD } from '@/data/mockData';
+
+const LOG_ACTIONS = [
+  {
+    id: 'reusable',
+    title: 'Dùng bình cá nhân và túi vải',
+    subtitle: 'Thay đồ nhựa dùng một lần',
+  },
+  {
+    id: 'report',
+    title: 'Gửi báo cáo điểm rác',
+    subtitle: 'Chụp ảnh và ghi lại vị trí',
+  },
+  {
+    id: 'cleanup',
+    title: 'Tham gia dọn biển',
+    subtitle: 'Tìm buổi dọn biển gần bạn',
+  },
+  {
+    id: 'learn',
+    title: 'Học về đại dương',
+    subtitle: 'Đọc cẩm nang và làm trắc nghiệm',
+  },
+];
 
 export default function S75Screen() {
   const router = useRouter();
-  const [tab, setTab] = useState<'week' | 'month'>('month');
+  const [selectedId, setSelectedId] = useState<string>('reusable');
 
   return (
     <SafeScreen
       footer={
         <View style={styles.footer}>
-          <PrimaryButton label="Xem CLB Bờ Biển Xanh" onPress={() => router.push('/s78')} />
+          <PrimaryButton label="Xác nhận  ·  +20 điểm" onPress={() => router.push('/s78')} />
         </View>
       }
     >
-      <ScreenHeader title="Bảng xếp hạng" />
+      <ScreenHeader title="Ghi nhận hôm nay" />
 
-      <View style={styles.segment}>
-        <TouchableOpacity
-          style={[styles.segBtn, tab === 'week' && styles.segActive]}
-          onPress={() => setTab('week')}
-        >
-          <Text style={[styles.segText, tab === 'week' && styles.segTextActive]}>Tuần này</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.segBtn, tab === 'month' && styles.segActive]}
-          onPress={() => setTab('month')}
-        >
-          <Text style={[styles.segText, tab === 'month' && styles.segTextActive]}>Tháng này</Text>
-        </TouchableOpacity>
-      </View>
+      <Text style={styles.title}>Bạn đã làm gì hôm nay?</Text>
+      <Text style={styles.sub}>Tuần lễ không nhựa  ·  2/5 hành động</Text>
 
       <View style={styles.list}>
-        {LEADERBOARD.map((item) => {
-          const isUser = item.name.includes('Alex');
+        {LOG_ACTIONS.map((item) => {
+          const active = selectedId === item.id;
           return (
-            <View key={item.rank} style={[styles.row, isUser && styles.rowHighlight]}>
-              <Text style={styles.rank}>#{item.rank}</Text>
-              <View style={styles.body}>
-                <Text style={styles.name}>{item.name}</Text>
-                <Text style={styles.sub}>{item.area}</Text>
+            <TouchableOpacity
+              key={item.id}
+              style={[styles.card, active && styles.cardActive]}
+              onPress={() => setSelectedId(item.id)}
+              activeOpacity={0.85}
+            >
+              <View style={[styles.radio, active && styles.radioActive]}>
+                {active && <Check size={14} color={COLORS.white} />}
               </View>
-              <Text style={styles.score}>{item.kg} kg</Text>
-            </View>
+              <View style={styles.cardBody}>
+                <Text style={styles.cardTitle}>{item.title}</Text>
+                <Text style={styles.cardSub}>{item.subtitle}</Text>
+              </View>
+            </TouchableOpacity>
           );
         })}
       </View>
+
+      <Text style={styles.hint}>
+        Thói quen dùng bình và túi cá nhân được tính điểm một lần mỗi ngày.
+      </Text>
     </SafeScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  segment: {
-    marginTop: 8,
-    flexDirection: 'row',
-    backgroundColor: COLORS.stone,
-    borderRadius: RADIUS.full,
-    padding: 4,
+  title: {
+    fontFamily: FONTS.headingBold,
+    fontSize: 24,
+    color: COLORS.textPrimary,
+    marginTop: 6,
   },
-  segBtn: { flex: 1, paddingVertical: 9, alignItems: 'center', borderRadius: RADIUS.full },
-  segActive: { backgroundColor: COLORS.white },
-  segText: { fontFamily: FONTS.bodyMedium, fontSize: 13, color: COLORS.textSecondary },
-  segTextActive: { color: COLORS.deepTeal, fontFamily: FONTS.bodySemiBold },
-  list: { marginTop: 18, gap: 10 },
-  row: {
+  sub: {
+    fontFamily: FONTS.bodyRegular,
+    fontSize: 14,
+    color: COLORS.textSecondary,
+    marginTop: 6,
+  },
+  list: {
+    marginTop: 22,
+    gap: 12,
+  },
+  card: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: 12,
     backgroundColor: COLORS.white,
     borderWidth: 1,
     borderColor: COLORS.border,
     borderRadius: RADIUS.card,
-    padding: 14,
-    gap: 12,
+    padding: 16,
   },
-  rowHighlight: { backgroundColor: COLORS.mintSoft, borderColor: COLORS.oceanTeal },
-  rank: { fontFamily: FONTS.headingBold, fontSize: 16, color: COLORS.deepTeal, width: 32 },
-  body: { flex: 1 },
-  name: { fontFamily: FONTS.headingSemiBold, fontSize: 15, color: COLORS.textPrimary },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 12.5, color: COLORS.textSecondary, marginTop: 2 },
-  score: { fontFamily: FONTS.headingBold, fontSize: 15, color: COLORS.oceanTeal },
+  cardActive: {
+    backgroundColor: COLORS.mintSoft,
+    borderColor: COLORS.oceanTeal,
+  },
+  radio: {
+    width: 22,
+    height: 22,
+    borderRadius: RADIUS.full,
+    borderWidth: 1.5,
+    borderColor: COLORS.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  radioActive: {
+    backgroundColor: COLORS.oceanTeal,
+    borderColor: COLORS.oceanTeal,
+  },
+  cardBody: { flex: 1 },
+  cardTitle: {
+    fontFamily: FONTS.headingSemiBold,
+    fontSize: 15,
+    color: COLORS.textPrimary,
+  },
+  cardSub: {
+    fontFamily: FONTS.bodyRegular,
+    fontSize: 13,
+    color: COLORS.textSecondary,
+    marginTop: 4,
+  },
+  hint: {
+    fontFamily: FONTS.bodyRegular,
+    fontSize: 13,
+    color: COLORS.textSecondary,
+    textAlign: 'center',
+    marginTop: 22,
+    lineHeight: 19,
+  },
   footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
 });

@@ -1,9 +1,16 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
-import { SafeScreen, ScreenHeader, PrimaryButton } from '@/components';
+import { ChevronRight } from 'lucide-react-native';
+import { SafeScreen, ScreenHeader, HeroPhotoCard, PrimaryButton } from '@/components';
 import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
 import { IMAGES } from '@/data/images';
+
+const LESSONS = [
+  { num: '01', title: 'Sự sống ở rạn san hô', sub: 'Bài đọc  ·  4 phút', route: '/s84' as const },
+  { num: '02', title: 'Lặn ngắm san hô an toàn', sub: 'Hướng dẫn thực địa  ·  4 phút', route: '/s84' as const },
+  { num: '03', title: 'Trắc nghiệm bảo vệ san hô', sub: '3 câu hỏi  ·  2 phút', route: '/s86' as const },
+];
 
 export default function S82Screen() {
   const router = useRouter();
@@ -12,44 +19,79 @@ export default function S82Screen() {
     <SafeScreen
       footer={
         <View style={styles.footer}>
-          <PrimaryButton label="Làm trắc nghiệm nhanh" onPress={() => router.push('/s86')} />
+          <PrimaryButton label="Đọc bài đầu tiên" onPress={() => router.push('/s84')} />
         </View>
       }
     >
-      <ScreenHeader
-        title="Bài học"
-        rightLabel="Lưu"
-        onRightPress={() => {}}
+      <ScreenHeader title="Chuyên đề" />
+
+      <HeroPhotoCard
+        image={IMAGES.oceanSunset}
+        chipLabel="Thưởng 30 điểm"
+        title="Sinh thái rạn san hô"
+        subtitle="3 phần    ·    10 phút"
+        height={215}
       />
 
-      <Image source={IMAGES.oceanSunset} style={styles.hero} />
+      <Text style={styles.section}>Lộ trình của bạn</Text>
 
-      <Text style={styles.tag}>HỆ SINH THÁI · 4 PHÚT ĐỌC</Text>
-      <Text style={styles.title}>Rạn san hô Sơn Trà</Text>
+      <View style={styles.list}>
+        {LESSONS.map((item, idx) => (
+          <TouchableOpacity
+            key={item.num}
+            style={[styles.row, idx === LESSONS.length - 1 && styles.rowLast]}
+            onPress={() => router.push(item.route)}
+            activeOpacity={0.8}
+          >
+            <Text style={styles.num}>{item.num}</Text>
+            <View style={styles.rowBody}>
+              <Text style={styles.rowTitle}>{item.title}</Text>
+              <Text style={styles.rowSub}>{item.sub}</Text>
+            </View>
+            <ChevronRight size={18} color={COLORS.textMuted} />
+          </TouchableOpacity>
+        ))}
+      </View>
 
-      <Text style={styles.para}>
-        Bán đảo Sơn Trà sở hữu hơn 190 loài san hô cứng và mềm, là nơi cư trú và sinh sản của hàng trăm loài cá rạn, giáp xác và rùa biển quý hiếm tại miền Trung Việt Nam.
-      </Text>
-      <Text style={styles.para}>
-        Khi túi nilon hoặc mảnh lưới đánh cá trôi dạt mắc vào rạn, san hô bị che khuất ánh sáng và dễ tổn thương bởi vi khuẩn. Chỉ một buổi dọn rác ven bờ cũng giúp giảm đáng kể nguy cơ rác trôi xuống vùng nước nông.
-      </Text>
-      <Text style={styles.para}>
-        Khi lặn ngắm hoặc bơi gần rạn, giữ khoảng cách tối thiểu 1 mét, không giẫm đạp lên san hô và ưu tiên kem chống nắng thân thiện với đại dương.
-      </Text>
+      <Text style={styles.hint}>Hoàn thành chuyên đề để mở khóa huy hiệu.</Text>
     </SafeScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  hero: { width: '100%', height: 210, borderRadius: RADIUS.hero, marginTop: 6 },
-  tag: { fontFamily: FONTS.bodySemiBold, fontSize: 11, color: COLORS.oceanTeal, letterSpacing: 0.8, marginTop: 18 },
-  title: { fontFamily: FONTS.headingBold, fontSize: 24, color: COLORS.textPrimary, marginTop: 6 },
-  para: {
+  section: {
+    fontFamily: FONTS.headingBold,
+    fontSize: 19,
+    color: COLORS.textPrimary,
+    marginTop: 22,
+    marginBottom: 8,
+  },
+  list: {
+    backgroundColor: COLORS.white,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    borderRadius: RADIUS.card,
+    paddingHorizontal: 14,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    paddingVertical: 15,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.divider,
+  },
+  rowLast: { borderBottomWidth: 0 },
+  num: { fontFamily: FONTS.headingBold, fontSize: 19, color: COLORS.oceanTeal, width: 28 },
+  rowBody: { flex: 1 },
+  rowTitle: { fontFamily: FONTS.headingSemiBold, fontSize: 15, color: COLORS.textPrimary },
+  rowSub: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary, marginTop: 3 },
+  hint: {
     fontFamily: FONTS.bodyRegular,
-    fontSize: 15,
-    color: COLORS.textInk,
-    lineHeight: 24,
-    marginTop: 14,
+    fontSize: 13,
+    color: COLORS.textSecondary,
+    textAlign: 'center',
+    marginTop: 18,
   },
   footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
 });

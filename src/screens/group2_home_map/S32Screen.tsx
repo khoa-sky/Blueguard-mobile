@@ -1,38 +1,64 @@
 ﻿import React, { useState } from 'react';
-import { ScrollView, View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
+import { ScrollView, View, Text, Image, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
-import { MapPin, Check } from 'lucide-react-native';
+import { Check, Search } from 'lucide-react-native';
 import { SafeScreen, ScreenHeader, PrimaryButton } from '@/components';
 import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
 import { IMAGES } from '@/data/images';
 
 const BEACHES = [
-  { id: 'mykhe', name: 'Bãi biển Mỹ Khê', sub: 'Sơn Trà, Đà Nẵng · Cách 1,2 km', spots: '2 điểm rác cần xử lý' },
-  { id: 'sontra', name: 'Bán đảo Sơn Trà', sub: 'Bãi Đá Đen · Cách 4,8 km', spots: '1 điểm rác chờ xác minh' },
-  { id: 'manthai', name: 'Bãi biển Mân Thái', sub: 'Sơn Trà, Đà Nẵng · Cách 2,6 km', spots: 'Đã dọn sạch tuần này' },
+  {
+    id: 'mykhe',
+    name: 'Mỹ Khê, Đà Nẵng',
+    cta: 'Chọn Biển Mỹ Khê',
+    sub: '200 m · Vị trí hiện tại',
+    image: IMAGES.mykheAerial,
+  },
+  {
+    id: 'nonnuoc',
+    name: 'Non Nước, Đà Nẵng',
+    cta: 'Chọn Biển Non Nước',
+    sub: '5,4 km · 2 báo cáo gần đây',
+    image: IMAGES.pollutionShore,
+  },
+  {
+    id: 'anbang',
+    name: 'An Bàng, Hội An',
+    cta: 'Chọn Biển An Bàng',
+    sub: '18,2 km · Trạm tình nguyện',
+    image: IMAGES.beachClean,
+  },
 ];
 
 export default function S32Screen() {
   const router = useRouter();
+  const [query, setQuery] = useState('');
   const [selected, setSelected] = useState('mykhe');
   const activeBeach = BEACHES.find((b) => b.id === selected) ?? BEACHES[0];
 
   return (
-    <SafeScreen>
-      <ScreenHeader title="Chọn vị trí" />
+    <SafeScreen scroll={false}>
+      <ScreenHeader title="Chọn vị trí" rightLabel="Bản đồ" onRightPress={() => router.push('/s33')} />
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        <Text style={styles.title}>Khu vực biển theo dõi</Text>
-        <Text style={styles.sub}>
-          BLUEGUARD sẽ ưu tiên hiển thị điểm rác và chiến dịch dọn biển gần khu vực này.
-        </Text>
+        <View style={styles.searchWrap}>
+          <Search size={18} color={COLORS.iconSlate} />
+          <TextInput
+            value={query}
+            onChangeText={setQuery}
+            placeholder="Tìm bãi biển, vịnh hoặc bán đảo"
+            placeholderTextColor={COLORS.textSecondary}
+            style={styles.input}
+          />
+        </View>
 
         <View style={styles.mapWrap}>
           <Image source={IMAGES.mykheAerial} style={styles.mapImg} />
           <View style={styles.pinBadge}>
-            <MapPin size={14} color={COLORS.white} />
-            <Text style={styles.pinText}>{activeBeach.name}</Text>
+            <Text style={styles.pinText}>GPS · Mỹ Khê</Text>
           </View>
         </View>
+
+        <Text style={styles.secTitle}>Bãi biển đã lưu</Text>
 
         <View style={styles.list}>
           {BEACHES.map((beach) => {
@@ -44,10 +70,10 @@ export default function S32Screen() {
                 onPress={() => setSelected(beach.id)}
                 activeOpacity={0.85}
               >
+                <Image source={beach.image} style={styles.thumb} />
                 <View style={styles.cardBody}>
                   <Text style={styles.cardTitle}>{beach.name}</Text>
                   <Text style={styles.cardSub}>{beach.sub}</Text>
-                  <Text style={styles.cardMeta}>{beach.spots}</Text>
                 </View>
                 <View style={[styles.radio, isSelected && styles.radioActive]}>
                   {isSelected && <Check size={14} color={COLORS.white} />}
@@ -60,7 +86,7 @@ export default function S32Screen() {
 
       <View style={styles.footer}>
         <PrimaryButton
-          label={`Chọn ${activeBeach.name}`}
+          label={activeBeach.cta}
           onPress={() => router.push('/s21')}
         />
       </View>
@@ -70,11 +96,22 @@ export default function S32Screen() {
 
 const styles = StyleSheet.create({
   scroll: { paddingHorizontal: 20, paddingBottom: 24 },
-  title: { fontFamily: FONTS.headingBold, fontSize: 22, color: COLORS.textPrimary, marginTop: 4 },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary, marginTop: 6, lineHeight: 20 },
+  searchWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: COLORS.white,
+    borderWidth: 1,
+    borderColor: COLORS.inputBorder,
+    borderRadius: RADIUS.input,
+    paddingHorizontal: 14,
+    height: 46,
+    marginTop: 6,
+  },
+  input: { flex: 1, fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textPrimary },
   mapWrap: {
-    marginTop: 16,
-    height: 170,
+    marginTop: 14,
+    height: 176,
     borderRadius: RADIUS.hero,
     overflow: 'hidden',
     position: 'relative',
@@ -84,33 +121,32 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 12,
     left: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: COLORS.deepTeal,
+    backgroundColor: COLORS.softIvory,
     paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingVertical: 5,
     borderRadius: RADIUS.full,
   },
-  pinText: { fontFamily: FONTS.bodySemiBold, fontSize: 12, color: COLORS.white },
-  list: { marginTop: 16, gap: 10 },
+  pinText: { fontFamily: FONTS.headingSemiBold, fontSize: 11, color: COLORS.textPrimary },
+  secTitle: { fontFamily: FONTS.headingBold, fontSize: 20, color: COLORS.textPrimary, marginTop: 22 },
+  list: { marginTop: 12, gap: 10 },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: 12,
     backgroundColor: COLORS.white,
     borderWidth: 1,
     borderColor: COLORS.border,
     borderRadius: RADIUS.card,
-    padding: 14,
+    padding: 12,
   },
   cardActive: {
     borderColor: COLORS.oceanTeal,
     backgroundColor: COLORS.mintSoft,
   },
+  thumb: { width: 64, height: 64, borderRadius: 12 },
   cardBody: { flex: 1 },
-  cardTitle: { fontFamily: FONTS.bodySemiBold, fontSize: 15, color: COLORS.textPrimary },
-  cardSub: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary, marginTop: 2 },
-  cardMeta: { fontFamily: FONTS.bodyMedium, fontSize: 12, color: COLORS.oceanTeal, marginTop: 4 },
+  cardTitle: { fontFamily: FONTS.headingSemiBold, fontSize: 15, color: COLORS.textPrimary },
+  cardSub: { fontFamily: FONTS.bodyRegular, fontSize: 12, color: COLORS.textSecondary, marginTop: 3 },
   radio: {
     width: 24,
     height: 24,

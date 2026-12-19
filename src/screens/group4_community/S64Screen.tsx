@@ -1,9 +1,10 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
-import { QrCode, MapPin, Clock } from 'lucide-react-native';
-import { SafeScreen, ScreenHeader, ListRow, PrimaryButton } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
+import { Calendar, MapPin, UserMinus } from 'lucide-react-native';
+import { SafeScreen, ScreenHeader, HeroPhotoCard, ListRow, PrimaryButton } from '@/components';
+import { COLORS, FONTS } from '@/theme/tokens';
+import { IMAGES } from '@/data/images';
 
 export default function S64Screen() {
   const router = useRouter();
@@ -12,67 +13,59 @@ export default function S64Screen() {
     <SafeScreen
       footer={
         <View style={styles.footer}>
-          <PrimaryButton label="Điểm danh tại bãi biển" onPress={() => router.push('/s66')} />
+          <PrimaryButton label="Mở vé QR điểm danh" onPress={() => router.push('/s66')} />
         </View>
       }
     >
       <ScreenHeader
-        title="Vé tham gia"
-        rightLabel="Dọn biển"
-        onRightPress={() => router.replace('/s61')}
+        title="Vé của tôi"
+        rightLabel="Trang chủ"
+        onRightPress={() => router.replace('/s21')}
       />
 
-      <View style={styles.ticket}>
-        <Text style={styles.ticketTag}>VÉ TÌNH NGUYỆN VIÊN</Text>
-        <Text style={styles.ticketTitle}>Dọn biển Mỹ Khê</Text>
-        <Text style={styles.ticketCode}>Mã vé: BG-MK-2112</Text>
-
-        <View style={styles.qrBox}>
-          <QrCode size={136} color={COLORS.deepTeal} strokeWidth={1.5} />
-        </View>
-
-        <Text style={styles.ticketHint}>Xuất trình mã QR này cho đội trưởng khi đến điểm hẹn.</Text>
-      </View>
+      <HeroPhotoCard
+        image={IMAGES.beachClean}
+        chipLabel="Mã vé  MK-1208"
+        title="Bạn đã có chỗ!"
+        subtitle="Hẹn Alex lúc 07:30  ·  Ngày 21/12"
+        height={236}
+      />
 
       <View style={styles.info}>
         <ListRow
-          title="Chòi cứu hộ số 2, Mỹ Khê"
-          subtitle="Đà Nẵng · Điểm tập trung chính"
-          leftIcon={<MapPin size={19} color={COLORS.iconSlate} />}
-          showChevron={false}
+          title="Dọn biển Mỹ Khê"
+          subtitle="08:00 – 10:00  ·  1 tình nguyện viên"
+          leftIcon={<Calendar size={19} color={COLORS.iconSlate} />}
+          onPress={() => router.push('/s62')}
         />
         <ListRow
-          title="Chủ nhật, 21/12 · 08:00 – 10:00"
-          subtitle="Có mặt trước 15 phút để nhận dụng cụ"
-          leftIcon={<Clock size={19} color={COLORS.iconSlate} />}
-          showChevron={false}
+          title="Chòi cứu hộ số 2"
+          subtitle="Xem bản đồ điểm tập trung"
+          leftIcon={<MapPin size={19} color={COLORS.iconSlate} />}
+          onPress={() => router.push('/s33')}
+        />
+        <ListRow
+          title="Bạn không thể tham gia?"
+          subtitle="Nhường suất cho người đang chờ"
+          leftIcon={<UserMinus size={19} color={COLORS.iconSlate} />}
+          onPress={() => router.replace('/s61')}
           showDivider={false}
         />
       </View>
+
+      <Text style={styles.hint}>Xuất trình vé QR để nhận dụng cụ tại điểm hẹn.</Text>
     </SafeScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  ticket: {
-    marginTop: 10,
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: RADIUS.hero,
-    padding: 22,
-    alignItems: 'center',
-  },
-  ticketTag: { fontFamily: FONTS.bodySemiBold, fontSize: 11, color: COLORS.oceanTeal, letterSpacing: 1 },
-  ticketTitle: { fontFamily: FONTS.headingBold, fontSize: 20, color: COLORS.textPrimary, marginTop: 6 },
-  ticketCode: { fontFamily: FONTS.bodyMedium, fontSize: 13, color: COLORS.textSecondary, marginTop: 4 },
-  qrBox: {
-    marginVertical: 20,
-    padding: 18,
-    backgroundColor: COLORS.softIvory,
-    borderRadius: RADIUS.card,
-  },
-  ticketHint: { fontFamily: FONTS.bodyRegular, fontSize: 12.5, color: COLORS.textMuted, textAlign: 'center' },
   info: { marginTop: 16 },
+  hint: {
+    fontFamily: FONTS.bodyRegular,
+    fontSize: 13,
+    color: COLORS.textSecondary,
+    textAlign: 'center',
+    marginTop: 22,
+  },
   footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
 });

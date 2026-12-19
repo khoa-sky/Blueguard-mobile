@@ -30,8 +30,8 @@ export default function S41Screen() {
           image={IMAGES.pollutionBottles}
           chipLabel="Sửa ảnh"
           title="Bắc Mỹ Khê"
-          subtitle="Chòi cứu hộ số 2 · 2 ảnh"
-          height={185}
+          subtitle="Chòi cứu hộ số 2   ·   2 ảnh"
+          height={160}
           onPress={() => router.push('/s37')}
         />
       </View>
@@ -44,7 +44,7 @@ export default function S41Screen() {
         <ListRow title="Hiển thị" value="Ẩn danh" showChevron={false} />
         <ListRow
           title="Ghi chú"
-          subtitle="Rác dọc mép triều sau đợt sóng lớn sáng nay"
+          value="Rác dọc mép triều…"
           showChevron={false}
           showDivider={false}
         />
@@ -54,7 +54,7 @@ export default function S41Screen() {
 }
 
 const styles = StyleSheet.create({
-  title: { fontFamily: FONTS.headingBold, fontSize: 24, color: COLORS.textPrimary, marginTop: 16 },
+  title: { fontFamily: FONTS.headingBold, fontSize: 26, color: COLORS.textPrimary, marginTop: 16 },
   heroWrap: { marginTop: 14 },
   rows: { marginTop: 12 },
   footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },

@@ -2,12 +2,12 @@
 import { ScrollView, View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Search, Check } from 'lucide-react-native';
-import { SafeScreen, ScreenHeader, PrimaryButton } from '@/components';
+import { SafeScreen, ScreenHeader, PrimaryButton, ListRow } from '@/components';
 import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
 
 const AREAS = ['Mỹ Khê', 'Sơn Trà', 'Mân Thái'];
 const STATUSES = ['Chờ xác minh', 'Đã xác minh', 'Đã dọn sạch'];
-const DISTANCES = ['1 km', '5 km', '10 km'];
+const DISTANCES = ['1 km', '5 km', '10 km', 'Tất cả'];
 
 export default function S35Screen() {
   const router = useRouter();
@@ -30,21 +30,21 @@ export default function S35Screen() {
   };
 
   return (
-    <SafeScreen>
+    <SafeScreen scroll={false}>
       <ScreenHeader title="Bộ lọc bản đồ" rightLabel="Đặt lại" onRightPress={resetAll} />
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         <View style={styles.searchWrap}>
           <Search size={18} color={COLORS.iconSlate} />
           <TextInput
             style={styles.input}
-            placeholder="Tìm bãi biển hoặc mã điểm rác..."
-            placeholderTextColor={COLORS.textMuted}
+            placeholder="Khu vực hoặc mã báo cáo"
+            placeholderTextColor={COLORS.textSecondary}
             value={query}
             onChangeText={setQuery}
           />
         </View>
 
-        <Text style={styles.label}>Khu vực bờ biển</Text>
+        <Text style={styles.label}>Khu vực</Text>
         <View style={styles.chipRow}>
           {AREAS.map((item) => {
             const active = area === item;
@@ -60,14 +60,14 @@ export default function S35Screen() {
           })}
         </View>
 
-        <Text style={styles.label}>Trạng thái điểm rác</Text>
+        <Text style={styles.label}>Tình trạng</Text>
         <View style={styles.checkList}>
-          {STATUSES.map((item) => {
+          {STATUSES.map((item, idx) => {
             const checked = statuses.includes(item);
             return (
               <TouchableOpacity
                 key={item}
-                style={styles.checkRow}
+                style={[styles.checkRow, idx === STATUSES.length - 1 && { borderBottomWidth: 0 }]}
                 onPress={() => toggleStatus(item)}
               >
                 <Text style={styles.checkLabel}>{item}</Text>
@@ -79,7 +79,7 @@ export default function S35Screen() {
           })}
         </View>
 
-        <Text style={styles.label}>Bán kính tìm kiếm</Text>
+        <Text style={styles.label}>Khoảng cách</Text>
         <View style={styles.chipRow}>
           {DISTANCES.map((item) => {
             const active = distance === item;
@@ -94,10 +94,19 @@ export default function S35Screen() {
             );
           })}
         </View>
+
+        <View style={{ marginTop: 18 }}>
+          <ListRow
+            title="Xem danh sách điểm rác"
+            subtitle="Nhựa, lưới, ngư cụ và xốp"
+            onPress={() => router.push('/s22')}
+            showDivider={false}
+          />
+        </View>
       </ScrollView>
 
       <View style={styles.footer}>
-        <PrimaryButton label="Áp dụng bộ lọc" onPress={() => router.push('/s33')} />
+        <PrimaryButton label="Hiển thị 3 điểm phù hợp" onPress={() => router.push('/s33')} />
       </View>
     </SafeScreen>
   );
@@ -119,8 +128,8 @@ const styles = StyleSheet.create({
   },
   input: { flex: 1, fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textPrimary },
   label: {
-    fontFamily: FONTS.bodySemiBold,
-    fontSize: 14,
+    fontFamily: FONTS.headingBold,
+    fontSize: 20,
     color: COLORS.textPrimary,
     marginTop: 22,
     marginBottom: 10,

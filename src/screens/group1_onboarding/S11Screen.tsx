@@ -10,7 +10,7 @@ const TOPICS = [
   { id: 'cleanup', title: 'Dọn biển', sub: 'Sự kiện cuối tuần', img: IMAGES.cleanupTeam },
   { id: 'marine', title: 'Sinh vật biển', sub: 'Rùa & rạn san hô', img: IMAGES.oceanCover },
   { id: 'learn', title: 'Khám phá biển', sub: 'Cẩm nang thực địa', img: IMAGES.beachClean },
-  { id: 'plastic', title: 'Giảm rác nhựa', sub: 'Thử thách hàng tuần', img: IMAGES.pollutionBottles },
+  { id: 'plastic', title: 'Giảm rác nhựa', sub: 'Thử thách xanh', img: IMAGES.pollutionBottles },
 ];
 
 export default function S11Screen() {
@@ -31,7 +31,7 @@ export default function S11Screen() {
     >
       <ScreenHeader title="Sở thích" rightLabel="Bỏ qua" onRightPress={() => router.push('/s12')} />
       <Text style={styles.h1}>Bạn thích hoạt động gì?</Text>
-      <Text style={styles.sub}>Chọn chủ đề để xem gợi ý phù hợp quanh vùng biển của bạn.</Text>
+      <Text style={styles.sub}>Chọn chủ đề để xem gợi ý phù hợp.</Text>
 
       <View style={styles.grid}>
         {TOPICS.map((t) => {
@@ -55,8 +55,8 @@ export default function S11Screen() {
 }
 
 const styles = StyleSheet.create({
-  h1: { fontFamily: FONTS.headingBold, fontSize: 25, color: COLORS.textPrimary, marginTop: 4 },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary, marginTop: 6, marginBottom: 20 },
+  h1: { fontFamily: FONTS.headingBold, fontSize: 29, color: COLORS.textPrimary, marginTop: 4 },
+  sub: { fontFamily: FONTS.bodyRegular, fontSize: 15, color: COLORS.textSecondary, marginTop: 6, marginBottom: 20 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 14 },
   item: { width: '47.5%' },
   photoWrap: {

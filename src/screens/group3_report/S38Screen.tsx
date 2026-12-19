@@ -1,15 +1,16 @@
 ﻿import React, { useState } from 'react';
-import { ScrollView, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { ScrollView, View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Sparkles, Check, ShieldAlert } from 'lucide-react-native';
-import { SafeScreen, ScreenHeader, StepProgress, ListRow, PrimaryButton } from '@/components';
+import { Check, ShieldAlert } from 'lucide-react-native';
+import { SafeScreen, ScreenHeader, StepProgress, PrimaryButton } from '@/components';
 import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
+import { IMAGES } from '@/data/images';
 
 const CATEGORIES = [
-  { id: 'plastic', title: 'Rác nhựa', sub: 'Chai nhựa, túi nilon, hộp xốp, ống hút' },
-  { id: 'nets', title: 'Lưới & ngư cụ', sub: 'Lưới đánh cá, dây thừng, phao xốp' },
-  { id: 'metal', title: 'Kim loại & thủy tinh', sub: 'Lon nước, mảnh chai vỡ, sắt gỉ' },
-  { id: 'mixed', title: 'Rác hỗn hợp', sub: 'Vải vụn, gỗ mục, rác sinh hoạt trôi dạt' },
+  { id: 'plastic', title: 'Rác nhựa', sub: 'Chai lọ, túi nilon, hộp xốp' },
+  { id: 'nets', title: 'Lưới và ngư cụ', sub: 'Lưới cá, dây câu, phao' },
+  { id: 'metal', title: 'Kim loại và thủy tinh', sub: 'Lon, mảnh kính, nắp chai' },
+  { id: 'mixed', title: 'Rác hỗn hợp', sub: 'Vải, cao su, gỗ vụn' },
 ];
 
 export default function S38Screen() {
@@ -29,12 +30,14 @@ export default function S38Screen() {
         <StepProgress current={2} total={5} />
 
         <Text style={styles.title}>Bạn thấy loại rác nào?</Text>
+        <Text style={styles.sub}>Kiểm tra các loại rác nhận diện từ ảnh.</Text>
 
-        <View style={styles.aiBanner}>
-          <Sparkles size={16} color={COLORS.oceanTeal} />
-          <Text style={styles.aiBannerText}>
-            AI gợi ý: Nhựa và lưới đánh cá · Độ tin cậy 94%
-          </Text>
+        <View style={styles.aiCard}>
+          <Image source={IMAGES.pollutionBottles} style={styles.aiThumb} />
+          <View style={styles.aiBody}>
+            <Text style={styles.aiTitle}>Nhựa và lưới đánh cá</Text>
+            <Text style={styles.aiSub}>Gợi ý từ ảnh  ·  Chọn nhiều loại</Text>
+          </View>
         </View>
 
         <View style={styles.list}>
@@ -59,18 +62,20 @@ export default function S38Screen() {
           })}
         </View>
 
-        <View style={styles.safetyWrap}>
-          <ListRow
-            title="Lưu ý an toàn khi gặp vật sắc nhọn"
-            subtitle="Xem hướng dẫn nhận biết mảnh thủy tinh, hóa chất"
-            leftIcon={<ShieldAlert size={20} color={COLORS.warning} />}
-            onPress={() => router.push('/s16')}
-          />
-        </View>
+        <TouchableOpacity
+          style={styles.safetyBox}
+          onPress={() => router.push('/s16')}
+          activeOpacity={0.85}
+        >
+          <ShieldAlert size={18} color={COLORS.warning} />
+          <Text style={styles.safetyText}>
+            {'Có vật sắc nhọn hoặc hóa chất?\nXem hướng dẫn an toàn.'}
+          </Text>
+        </TouchableOpacity>
       </ScrollView>
 
       <View style={styles.footer}>
-        <PrimaryButton label="Ước tính lượng rác" onPress={() => router.push('/s39')} />
+        <PrimaryButton label="Tiếp tục" onPress={() => router.push('/s39')} />
       </View>
     </SafeScreen>
   );
@@ -78,18 +83,21 @@ export default function S38Screen() {
 
 const styles = StyleSheet.create({
   scroll: { paddingHorizontal: 20, paddingBottom: 24 },
-  title: { fontFamily: FONTS.headingBold, fontSize: 24, color: COLORS.textPrimary, marginTop: 18 },
-  aiBanner: {
-    marginTop: 14,
+  title: { fontFamily: FONTS.headingBold, fontSize: 26, color: COLORS.textPrimary, marginTop: 18 },
+  sub: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary, marginTop: 6, lineHeight: 20 },
+  aiCard: {
+    marginTop: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 12,
     backgroundColor: COLORS.mintSoft,
     borderRadius: RADIUS.card,
-    paddingHorizontal: 14,
-    paddingVertical: 11,
+    padding: 12,
   },
-  aiBannerText: { fontFamily: FONTS.bodyMedium, fontSize: 13, color: COLORS.textPrimary, flex: 1 },
+  aiThumb: { width: 64, height: 64, borderRadius: RADIUS.sm },
+  aiBody: { flex: 1 },
+  aiTitle: { fontFamily: FONTS.bodySemiBold, fontSize: 15, color: COLORS.textPrimary },
+  aiSub: { fontFamily: FONTS.bodyRegular, fontSize: 12, color: COLORS.textSecondary, marginTop: 4 },
   list: { marginTop: 16, gap: 10 },
   card: {
     flexDirection: 'row',
@@ -103,7 +111,7 @@ const styles = StyleSheet.create({
   cardActive: { borderColor: COLORS.oceanTeal, backgroundColor: COLORS.mintSoft },
   cardBody: { flex: 1 },
   cardTitle: { fontFamily: FONTS.bodySemiBold, fontSize: 15, color: COLORS.textPrimary },
-  cardSub: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary, marginTop: 2 },
+  cardSub: { fontFamily: FONTS.bodyRegular, fontSize: 12, color: COLORS.textSecondary, marginTop: 2 },
   check: {
     width: 24,
     height: 24,
@@ -114,7 +122,21 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   checkActive: { backgroundColor: COLORS.oceanTeal, borderColor: COLORS.oceanTeal },
-  safetyWrap: { marginTop: 16 },
+  safetyBox: {
+    marginTop: 16,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 10,
+    backgroundColor: COLORS.warningSoft,
+    borderRadius: RADIUS.card,
+    padding: 14,
+  },
+  safetyText: {
+    flex: 1,
+    fontFamily: FONTS.bodyMedium,
+    fontSize: 13,
+    color: COLORS.warning,
+    lineHeight: 19,
+  },
   footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
 });
-

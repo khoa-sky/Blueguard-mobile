@@ -22,8 +22,8 @@ export default function S49Screen() {
         onRightPress={() => router.push('/s33')}
       />
 
-      <Text style={styles.title}>Bờ Bắc Mỹ Khê đã sạch</Text>
-      <Text style={styles.sub}>Báo cáo #BG-001 · Hoàn thành ngày 21/12</Text>
+      <Text style={styles.title}>Bắc Mỹ Khê</Text>
+      <Text style={styles.sub}>BG-001    ·    3 người xác minh đã sạch</Text>
 
       <View style={styles.compareRow}>
         <View style={styles.compareCard}>
@@ -34,8 +34,8 @@ export default function S49Screen() {
         </View>
         <View style={styles.compareCard}>
           <Image source={IMAGES.beachClean} style={styles.compareImg} />
-          <View style={[styles.tag, styles.tagAfter]}>
-            <Text style={[styles.tagText, styles.tagAfterText]}>Sau</Text>
+          <View style={styles.tag}>
+            <Text style={styles.tagText}>Sau</Text>
           </View>
         </View>
       </View>
@@ -43,28 +43,30 @@ export default function S49Screen() {
       <View style={styles.statWrap}>
         <StatStrip
           items={[
-            { value: '12 kg', label: 'Rác thu gom' },
-            { value: '18 TNV', label: 'Tham gia' },
-            { value: '250 m', label: 'Bờ biển sạch' },
+            { value: '12 kg', label: 'Rác đã thu gom' },
+            { value: '18', label: 'Tình nguyện viên' },
+            { value: '250 m', label: 'Bờ biển đã dọn' },
           ]}
         />
       </View>
 
       <View style={styles.noteCard}>
-        <Text style={styles.noteTitle}>Ghi chú từ CLB Bờ Biển Xanh Đà Nẵng</Text>
+        <Text style={styles.noteTitle}>Ghi chú của đội dọn biển</Text>
         <Text style={styles.noteBody}>
-          Toàn bộ rác nhựa và mảnh lưới đánh cá tại Chòi cứu hộ số 2 đã được phân loại và bàn giao cho đơn vị tái chế địa phương.
+          Đã thu gom chai nhựa và lưới đánh cá dọc bờ biển, gần chòi cứu hộ số 2.
         </Text>
       </View>
+
+      <Text style={styles.shareHint}>Công khai ảnh và tên bãi biển</Text>
     </SafeScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  title: { fontFamily: FONTS.headingBold, fontSize: 22, color: COLORS.textPrimary, marginTop: 6 },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary, marginTop: 4 },
-  compareRow: { flexDirection: 'row', gap: 10, marginTop: 16 },
-  compareCard: { flex: 1, height: 190, borderRadius: RADIUS.card, overflow: 'hidden', position: 'relative' },
+  title: { fontFamily: FONTS.headingBold, fontSize: 27, color: COLORS.textPrimary, marginTop: 6 },
+  sub: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary, marginTop: 4 },
+  compareRow: { flexDirection: 'row', gap: 10, marginTop: 18 },
+  compareCard: { flex: 1, height: 210, borderRadius: RADIUS.card, overflow: 'hidden', position: 'relative' },
   compareImg: { width: '100%', height: '100%' },
   tag: {
     position: 'absolute',
@@ -75,19 +77,23 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: RADIUS.full,
   },
-  tagAfter: { backgroundColor: COLORS.deepTeal },
-  tagText: { fontFamily: FONTS.bodySemiBold, fontSize: 11, color: COLORS.textPrimary },
-  tagAfterText: { color: COLORS.white },
-  statWrap: { marginTop: 18 },
+  tagText: { fontFamily: FONTS.bodySemiBold, fontSize: 12, color: COLORS.textPrimary },
+  statWrap: { marginTop: 20 },
   noteCard: {
-    marginTop: 18,
+    marginTop: 20,
     backgroundColor: COLORS.white,
     borderWidth: 1,
     borderColor: COLORS.border,
     borderRadius: RADIUS.card,
     padding: 16,
   },
-  noteTitle: { fontFamily: FONTS.headingSemiBold, fontSize: 14, color: COLORS.textPrimary },
-  noteBody: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary, marginTop: 6, lineHeight: 20 },
+  noteTitle: { fontFamily: FONTS.headingSemiBold, fontSize: 18, color: COLORS.textPrimary },
+  noteBody: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary, marginTop: 8, lineHeight: 21 },
+  shareHint: {
+    fontFamily: FONTS.bodyRegular,
+    fontSize: 13,
+    color: COLORS.textSecondary,
+    marginTop: 16,
+  },
   footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
 });

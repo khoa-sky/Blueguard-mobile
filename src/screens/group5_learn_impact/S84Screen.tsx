@@ -1,9 +1,27 @@
 import React from 'react';
 import { View, Text, Image, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
-import { SafeScreen, ScreenHeader, StatStrip, PrimaryButton } from '@/components';
+import { SafeScreen, ScreenHeader, PrimaryButton } from '@/components';
 import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
 import { IMAGES } from '@/data/images';
+
+const STEPS = [
+  {
+    num: '01',
+    title: 'Giữ cơ thể nổi ngang',
+    body: 'Nhìn phía dưới và để chân vịt cách xa những nhánh san hô.',
+  },
+  {
+    num: '02',
+    title: 'Đừng đứng lên rạn',
+    body: 'Khi cần nghỉ, hãy rời khu vực có san hô theo hướng dẫn của nhóm.',
+  },
+  {
+    num: '03',
+    title: 'Để sinh vật ở lại biển',
+    body: 'Không nhặt san hô hay kéo lưới mắc trong rạn. Báo cho người phụ trách.',
+  },
+];
 
 export default function S84Screen() {
   const router = useRouter();
@@ -12,51 +30,91 @@ export default function S84Screen() {
     <SafeScreen
       footer={
         <View style={styles.footer}>
-          <PrimaryButton label="Về thư viện" onPress={() => router.push('/s81')} />
+          <PrimaryButton label="Làm trắc nghiệm" onPress={() => router.push('/s86')} />
         </View>
       }
     >
-      <ScreenHeader title="Sinh vật biển" />
+      <ScreenHeader title="Bài học thực địa" />
+
+      <View style={styles.metaRow}>
+        <Text style={styles.partLabel}>Phần 2 / 3</Text>
+        <Text style={styles.timeLabel}>4 phút</Text>
+      </View>
+      <View style={styles.track}>
+        <View style={styles.fill} />
+      </View>
 
       <Image source={IMAGES.oceanCover} style={styles.hero} />
 
-      <Text style={styles.title}>Rùa biển xanh (Chelonia mydas)</Text>
-      <Text style={styles.sub}>Loài ăn cỏ biển giữ cân bằng cho rạn san hô và thảm cỏ biển.</Text>
+      <Text style={styles.title}>Lặn ngắm san hô an toàn</Text>
 
-      <View style={styles.statWrap}>
-        <StatStrip
-          items={[
-            { value: 'Nguy cấp', label: 'Tình trạng' },
-            { value: 'Rạn san hô', label: 'Môi trường' },
-            { value: 'Biển Đông', label: 'Phân bố' },
-          ]}
-        />
-      </View>
-
-      <View style={styles.noteCard}>
-        <Text style={styles.noteTitle}>Ghi chú bảo tồn</Text>
-        <Text style={styles.noteBody}>
-          Rùa biển thường nhầm túi nilon trôi nổi là sứa biển. Việc thu gom rác nhựa tại Mỹ Khê và Sơn Trà trực tiếp bảo vệ nguồn thức ăn tự nhiên của loài này.
-        </Text>
+      <View style={styles.stepList}>
+        {STEPS.map((step, idx) => (
+          <View
+            key={step.num}
+            style={[styles.stepRow, idx === STEPS.length - 1 && styles.stepRowLast]}
+          >
+            <Text style={styles.stepNum}>{step.num}</Text>
+            <View style={styles.stepBody}>
+              <Text style={styles.stepTitle}>{step.title}</Text>
+              <Text style={styles.stepText}>{step.body}</Text>
+            </View>
+          </View>
+        ))}
       </View>
     </SafeScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  hero: { width: '100%', height: 210, borderRadius: RADIUS.hero, marginTop: 6 },
-  title: { fontFamily: FONTS.headingBold, fontSize: 22, color: COLORS.textPrimary, marginTop: 18 },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary, marginTop: 6, lineHeight: 20 },
-  statWrap: { marginTop: 18 },
-  noteCard: {
-    marginTop: 18,
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: RADIUS.card,
-    padding: 16,
+  metaRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 6,
   },
-  noteTitle: { fontFamily: FONTS.headingSemiBold, fontSize: 14, color: COLORS.textPrimary },
-  noteBody: { fontFamily: FONTS.bodyRegular, fontSize: 13.5, color: COLORS.textSecondary, marginTop: 6, lineHeight: 20 },
+  partLabel: { fontFamily: FONTS.bodySemiBold, fontSize: 14, color: COLORS.oceanTeal },
+  timeLabel: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary },
+  track: {
+    height: 6,
+    borderRadius: RADIUS.full,
+    backgroundColor: COLORS.mutedBar,
+    marginTop: 10,
+    overflow: 'hidden',
+  },
+  fill: {
+    width: '66%',
+    height: '100%',
+    backgroundColor: COLORS.oceanTeal,
+    borderRadius: RADIUS.full,
+  },
+  hero: { width: '100%', height: 183, borderRadius: RADIUS.hero, marginTop: 16 },
+  title: {
+    fontFamily: FONTS.headingBold,
+    fontSize: 23,
+    color: COLORS.textPrimary,
+    marginTop: 18,
+    marginBottom: 8,
+  },
+  stepList: { marginTop: 4 },
+  stepRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 14,
+    paddingVertical: 14,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.divider,
+  },
+  stepRowLast: { borderBottomWidth: 0 },
+  stepNum: { fontFamily: FONTS.headingBold, fontSize: 19, color: COLORS.oceanTeal, width: 28 },
+  stepBody: { flex: 1 },
+  stepTitle: { fontFamily: FONTS.headingSemiBold, fontSize: 15, color: COLORS.textPrimary },
+  stepText: {
+    fontFamily: FONTS.bodyRegular,
+    fontSize: 13,
+    color: COLORS.textSecondary,
+    marginTop: 4,
+    lineHeight: 19,
+  },
   footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
 });

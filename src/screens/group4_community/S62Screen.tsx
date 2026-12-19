@@ -27,8 +27,8 @@ export default function S62Screen() {
         image={IMAGES.cleanupTeam}
         chipLabel="Còn 12 chỗ"
         title="Dọn biển Mỹ Khê"
-        subtitle="21/12 · 08:00 – 10:00 · Đà Nẵng"
-        height={200}
+        subtitle="21/12  ·  08:00 – 10:00  ·  Đà Nẵng"
+        height={217}
       />
 
       <View style={styles.progressWrap}>
@@ -67,14 +67,28 @@ export default function S62Screen() {
 
 const styles = StyleSheet.create({
   progressWrap: { marginTop: 18 },
-  progressText: { fontFamily: FONTS.headingSemiBold, fontSize: 15, color: COLORS.textPrimary, marginBottom: 8 },
-  track: { height: 7, borderRadius: RADIUS.full, backgroundColor: COLORS.mutedBar, overflow: 'hidden' },
-  fill: { height: '100%', backgroundColor: COLORS.oceanTeal, borderRadius: RADIUS.full },
+  progressText: {
+    fontFamily: FONTS.headingSemiBold,
+    fontSize: 16,
+    color: COLORS.textPrimary,
+    marginBottom: 8,
+  },
+  track: {
+    height: 7,
+    borderRadius: RADIUS.full,
+    backgroundColor: COLORS.mutedBar,
+    overflow: 'hidden',
+  },
+  fill: {
+    height: '100%',
+    backgroundColor: COLORS.oceanTeal,
+    borderRadius: RADIUS.full,
+  },
   list: { marginTop: 14 },
   hint: {
     fontFamily: FONTS.bodyRegular,
     fontSize: 13,
-    color: COLORS.textMuted,
+    color: COLORS.textSecondary,
     textAlign: 'center',
     marginTop: 18,
   },

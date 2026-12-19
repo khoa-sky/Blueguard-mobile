@@ -29,13 +29,13 @@ export default function S08Screen() {
           <MapPin size={18} color={COLORS.deepTeal} />
         </View>
         <View style={styles.chip}>
-          <Text style={styles.chipText}>Đà Nẵng · Mỹ Khê</Text>
+          <Text style={styles.chipText}>Đà Nẵng  ·  Mỹ Khê</Text>
         </View>
       </View>
 
       <Text style={styles.h1}>Có gì gần bạn?</Text>
       <Text style={styles.sub}>
-        Dùng vị trí để tìm buổi dọn biển gần nhất và ghim đúng nơi bạn phát hiện rác. Bạn vẫn có thể chọn vị trí bằng tay.
+        Dùng vị trí để tìm buổi dọn biển gần nhất{'\n'}và ghim đúng nơi bạn phát hiện rác.{'\n'}Bạn vẫn có thể chọn vị trí bằng tay.
       </Text>
     </SafeScreen>
   );
@@ -70,10 +70,10 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.chip,
   },
   chipText: { fontFamily: FONTS.headingSemiBold, fontSize: 12, color: COLORS.textPrimary },
-  h1: { fontFamily: FONTS.headingBold, fontSize: 28, color: COLORS.textPrimary },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 14.5, lineHeight: 22, color: COLORS.textSecondary, marginTop: 10 },
+  h1: { fontFamily: FONTS.headingBold, fontSize: 29, color: COLORS.textPrimary },
+  sub: { fontFamily: FONTS.bodyRegular, fontSize: 15, lineHeight: 23, color: COLORS.textSecondary, marginTop: 10 },
   footer: { paddingHorizontal: SPACING.xl, paddingBottom: 16, gap: 6 },
   skipBtn: { paddingVertical: 12, alignItems: 'center' },
-  skipText: { fontFamily: FONTS.headingSemiBold, fontSize: 14, color: COLORS.textPrimary },
+  skipText: { fontFamily: FONTS.headingSemiBold, fontSize: 14, color: COLORS.oceanTeal },
 });
 

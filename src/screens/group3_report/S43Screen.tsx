@@ -1,9 +1,9 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
-import { CheckCircle2, MapPin, Clock } from 'lucide-react-native';
-import { SafeScreen, ScreenHeader, ListRow, PrimaryButton } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
+import { Clock, Share2 } from 'lucide-react-native';
+import { SafeScreen, ScreenHeader, HeroPhotoCard, ListRow, PrimaryButton } from '@/components';
+import { COLORS, FONTS } from '@/theme/tokens';
 import { IMAGES } from '@/data/images';
 
 export default function S43Screen() {
@@ -23,31 +23,33 @@ export default function S43Screen() {
         onRightPress={() => router.replace('/s21')}
       />
 
-      <View style={styles.imgWrap}>
-        <Image source={IMAGES.pollutionBottles} style={styles.img} />
-        <View style={styles.badge}>
-          <CheckCircle2 size={15} color={COLORS.success} />
-          <Text style={styles.badgeText}>Đã ghi nhận trên bản đồ</Text>
-        </View>
+      <View style={styles.heroWrap}>
+        <HeroPhotoCard
+          image={IMAGES.beachClean}
+          chipLabel="BG-001"
+          title="Đã gửi báo cáo"
+          subtitle="Bắc Mỹ Khê   ·   Chòi cứu hộ số 2"
+          height={240}
+        />
       </View>
 
-      <Text style={styles.title}>Đã gửi báo cáo #BG-001</Text>
+      <Text style={styles.title}>Tiếp theo là gì?</Text>
       <Text style={styles.sub}>
-        Cảm ơn bạn đã góp phần bảo vệ bờ biển Đà Nẵng. Đội tình nguyện khu vực Mỹ Khê sẽ xác minh trong 30 phút tới.
+        Người ở gần sẽ xác nhận điểm rác. Bạn sẽ nhận thông báo khi có cập nhật.
       </Text>
 
       <View style={styles.summary}>
         <ListRow
-          title="Vị trí báo cáo"
-          subtitle="Bờ Bắc Mỹ Khê · Chòi cứu hộ số 2"
-          leftIcon={<MapPin size={19} color={COLORS.iconSlate} />}
-          showChevron={false}
+          title="Tiến trình xử lý"
+          subtitle="Đã tiếp nhận lúc 08:15"
+          leftIcon={<Clock size={19} color={COLORS.oceanTeal} />}
+          onPress={() => router.push('/s48')}
         />
         <ListRow
-          title="Trạng thái hiện tại"
-          subtitle="Chờ xác minh · Dự kiến dọn cuối tuần này"
-          leftIcon={<Clock size={19} color={COLORS.oceanTeal} />}
-          showChevron={false}
+          title="Xem trước bản chia sẻ"
+          subtitle="Ảnh và vị trí, không kèm tên bạn"
+          leftIcon={<Share2 size={19} color={COLORS.iconSlate} />}
+          onPress={() => router.push('/s49')}
           showDivider={false}
         />
       </View>
@@ -56,28 +58,8 @@ export default function S43Screen() {
 }
 
 const styles = StyleSheet.create({
-  imgWrap: {
-    marginTop: 8,
-    height: 200,
-    borderRadius: RADIUS.hero,
-    overflow: 'hidden',
-    position: 'relative',
-  },
-  img: { width: '100%', height: '100%' },
-  badge: {
-    position: 'absolute',
-    bottom: 12,
-    left: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: COLORS.white,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: RADIUS.full,
-  },
-  badgeText: { fontFamily: FONTS.bodySemiBold, fontSize: 12, color: COLORS.success },
-  title: { fontFamily: FONTS.headingBold, fontSize: 24, color: COLORS.textPrimary, marginTop: 20 },
+  heroWrap: { marginTop: 8 },
+  title: { fontFamily: FONTS.headingBold, fontSize: 22, color: COLORS.textPrimary, marginTop: 22 },
   sub: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary, marginTop: 8, lineHeight: 21 },
   summary: { marginTop: 18 },
   footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
