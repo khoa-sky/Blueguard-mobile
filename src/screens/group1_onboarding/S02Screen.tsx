@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Check } from 'lucide-react-native';
@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     padding: 14,
   },
-  heroImg: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
+  heroImg: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, width: '100%', height: '100%' },
   chip: {
     alignSelf: 'flex-start',
     backgroundColor: COLORS.softIvory,
@@ -101,3 +101,4 @@ const styles = StyleSheet.create({
   radioActive: { backgroundColor: COLORS.oceanTeal, borderColor: COLORS.oceanTeal },
   footer: { paddingHorizontal: SPACING.xl, paddingVertical: 16 },
 });
+

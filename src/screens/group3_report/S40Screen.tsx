@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  mapImg: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
+  mapImg: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, width: '100%', height: '100%' },
   centerPin: {
     width: 44,
     height: 44,
@@ -128,4 +128,5 @@ const styles = StyleSheet.create({
   },
   footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
 });
+
 

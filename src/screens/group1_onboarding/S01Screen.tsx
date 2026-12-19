@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -39,8 +39,8 @@ export default function S01Screen() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: COLORS.deepTeal },
-  bg: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
-  scrim: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(10, 32, 36, 0.56)' },
+  bg: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, width: '100%', height: '100%' },
+  scrim: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(10, 32, 36, 0.56)' },
   safe: {
     flex: 1,
     maxWidth: 430,
@@ -78,3 +78,4 @@ const styles = StyleSheet.create({
     color: COLORS.white,
   },
 });
+

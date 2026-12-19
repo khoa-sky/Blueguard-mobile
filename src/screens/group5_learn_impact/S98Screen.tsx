@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeScreen, ScreenHeader, PrimaryButton } from '@/components';
@@ -62,8 +62,8 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     position: 'relative',
   },
-  storyImg: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
-  scrim: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(16, 63, 67, 0.42)' },
+  storyImg: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, width: '100%', height: '100%' },
+  scrim: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(16, 63, 67, 0.42)' },
   storyContent: {
     flex: 1,
     padding: 22,
@@ -87,3 +87,4 @@ const styles = StyleSheet.create({
   chipTextActive: { color: COLORS.white },
   footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
 });
+

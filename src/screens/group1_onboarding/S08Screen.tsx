@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { MapPin } from 'lucide-react-native';
@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 24,
   },
-  mapImg: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
+  mapImg: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, width: '100%', height: '100%' },
   pinBadge: {
     alignSelf: 'center',
     marginTop: 76,
@@ -76,3 +76,4 @@ const styles = StyleSheet.create({
   skipBtn: { paddingVertical: 12, alignItems: 'center' },
   skipText: { fontFamily: FONTS.headingSemiBold, fontSize: 14, color: COLORS.textPrimary },
 });
+

@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
   mapContainer: { flex: 1, position: 'relative' },
   mapBg: { width: '100%', height: '100%' },
   mapTint: {
-    ...StyleSheet.absoluteFillObject,
+    position: 'absolute', top: 0, right: 0, bottom: 0, left: 0,
     backgroundColor: 'rgba(16, 63, 67, 0.14)',
   },
   topOverlay: {
@@ -185,4 +185,5 @@ const styles = StyleSheet.create({
   previewTitle: { fontFamily: FONTS.bodySemiBold, fontSize: 15, color: COLORS.textPrimary, marginTop: 2 },
   previewSub: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary, marginTop: 2 },
 });
+
 
