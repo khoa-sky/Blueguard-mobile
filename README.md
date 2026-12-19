@@ -1,45 +1,46 @@
-# BLUEGUARD Mobile — React Native (Expo + TypeScript)
+# BLUEGUARD Mobile
 
-Ứng dụng di động **BLUEGUARD** (*SDG 14 · Life Below Water*) triển khai giao diện **50 màn hình Mobile** khớp hệ thống thiết kế **Ocean Editorial v6.0** từ Figma (`390×844px`, font `Be Vietnam Pro + Inter`, bộ icon `Lucide`).
+Nguyên mẫu ứng dụng bảo vệ biển tại Mỹ Khê, Đà Nẵng. Người dùng có thể xem luồng báo điểm rác, theo dõi xử lý và đăng ký dọn biển. Bản Expo triển khai **50 màn hình** trong bộ thiết kế 100 màn hình, dùng dữ liệu mô phỏng.
 
----
+[Hiện trạng và việc cần bổ sung](docs/HIEN-TRANG.md) · [Video demo](docs/demo/) · [Phác thảo và đặc tả](docs/design/) · [Đối chiếu Figma](docs/FIGMA-PARITY.md)
 
-## 1. Cấu trúc thư mục chuẩn
+## Chạy trên máy cá nhân
 
-```text
-blueguard-mobile/
-├── app/                          # Expo Router (định tuyến & 5 tab chính)
-│   └── (tabs)/                   # Trang chủ · Dọn rác · Báo cáo · Tác động · Cá nhân
-├── src/
-│   ├── theme/                    # Design tokens (màu sắc, typography, spacing, radius)
-│   ├── components/               # Thành phần UI dùng chung (Button, Input, Toggle, ListRow, Header)
-│   ├── data/                     # Dữ liệu mẫu thống nhất (Alex Nguyễn, Mỹ Khê, BG-001, MK-1208)
-│   └── screens/                  # 50 màn hình chia đều 5 nhóm
-│       ├── group1_onboarding/    # 10 màn: S01, S02, S03, S04, S05, S08, S11, S12, S16, S20
-│       ├── group2_home_map/      # 10 màn: S21, S22, S23, S24, S29, S31, S32, S33, S34, S35
-│       ├── group3_report/        # 10 màn: S36, S37, S38, S39, S40, S41, S43, S48, S49, S50
-│       ├── group4_community/     # 10 màn: S61, S62, S63, S64, S66, S67, S71, S72, S75, S78
-│       └── group5_edu_impact/    # 10 màn: S81, S83, S85, S86, S91, S95, S97, S98, S99, S100
-├── assets/
-│   └── images/                   # Ảnh chụp thực địa từ Figma (0% ảnh AI)
-├── app.json
-├── babel.config.js
-├── package.json
-└── tsconfig.json
-```
+Dùng Git, Node.js 24.22.3 và npm 11.19.1 để tái lập môi trường kiểm tra. Không cần tài khoản Figma hoặc khóa API để chạy giao diện.
 
----
+~~~bash
+git clone https://github.com/khoa-sky/Blueguard-mobile.git
+cd Blueguard-mobile
+npm ci
+npm run web
+~~~
 
-## 2. Hướng dẫn chạy dự án
+Mở địa chỉ Expo in trong terminal. Để so sánh với Figma, đặt khung trình duyệt ở 390 × 844 px. Nhấn giữ giữa mép trên màn hình để mở danh mục 50 màn. Có thể mở trực tiếp các đường dẫn /s21 (trang chủ), /s36 (báo rác) và /s61 (dọn biển) trên cùng địa chỉ.
 
-```bash
-# 1. Cài đặt thư viện
-npm install
-# (Trên PowerShell nếu bị chặn script: npm.cmd install)
+Chạy npm start để mở Expo và chọn thiết bị tương thích với SDK 58. Trên Windows, nếu PowerShell chặn npm.ps1, dùng npm.cmd thay cho npm.
 
-# 2. Chạy Expo (quét mã QR bằng app Expo Go trên iOS/Android)
-npx expo start
+## Cấu trúc kho
 
-# Hoặc mở bản Web trên trình duyệt
-npx expo start --web
-```
+~~~text
+app/                 Expo Router, trang đầu và tuyến động [screenId]
+src/
+  screens/           5 nhóm màn hình và 2 tệp đăng ký tuyến
+  components/        Bộ dựng giao diện, menu chuyển màn và thành phần dùng chung
+  data/              Dữ liệu mẫu, danh mục màn, bảng ảnh và biểu tượng
+  theme/             Màu, phông chữ và khoảng cách
+assets/images/       Ảnh cục bộ, gồm bộ ảnh Figma
+scripts/             Kiểm tra màn hình và tài nguyên
+  fixtures/          Dữ liệu Figma dùng khi kiểm tra
+docs/                Hiện trạng, kết quả đối chiếu, tài liệu thiết kế và video
+~~~
+
+## Kiểm tra trước khi bàn giao
+
+~~~bash
+npm run check
+npx expo export --platform web
+~~~
+
+Lệnh đầu kiểm tra TypeScript và đối chiếu dữ liệu màn hình, ảnh, biểu tượng, tuyến điều hướng. Lệnh sau xuất bản web vào dist/. Không đưa node_modules, .expo, dist hoặc thông tin đăng nhập vào Git.
+
+Giữ .npmrc và package-lock.json trong kho. Bản Lucide hiện tại khai báo phạm vi React cũ, nên dự án dùng legacy-peer-deps để cài theo tệp khóa.
