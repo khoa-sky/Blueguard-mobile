@@ -1,141 +1,28 @@
-﻿import React from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
-import { SafeScreen, ScreenHeader } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
-import { IMAGES } from '@/data/images';
+import React from 'react';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
+
+// Figma 19:839 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 37","x":0,"y":0,"w":390,"h":844,"c":"#111618ff"},
+  {"x":112.5,"y":59,"w":165,"h":24,"c":"#ffffffff","t":"Mỹ Khê  ·  GPS ±4 m","z":17,"l":24,"align":"CENTER","sp":-0.102,"font":"BeVietnamPro_700Bold"},
+  {"n":"Pexels · Ron Lach / 9034663","x":0,"y":106,"w":390,"h":500,"image":"059d9ac1b100"},
+  {"n":"Divider","x":0,"y":106,"w":390,"h":500,"gradient":[[0,"#00283208"],[1,"#0028328f"]]},
+  {"n":"1 / 5   ·   Ảnh hiện trường","x":19,"y":123,"w":160,"h":27,"c":"#f9f8f2ff","r":14},
+  {"x":30,"y":128,"w":138,"h":17,"c":"#103f43ff","t":"1 / 5   ·   Ảnh hiện trường","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_600SemiBold"},
+  {"x":22,"y":556,"w":220,"h":21,"c":"#ffffffff","t":"Giữ điểm rác trong khung hình","z":15,"l":21,"sp":-0.09,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Chụp ảnh","x":155,"y":634,"w":80,"h":80,"b":"#ffffffff","bw":3,"r":40,"to":"s38"},
+  {"n":"Divider","x":162,"y":641,"w":66,"h":66,"c":"#ffffffff","r":33},
+  {"n":"Pexels · A R T / 34765804","x":25,"y":645,"w":56,"h":56,"r":11,"to":"s38","image":"b7ac8f19c355"},
+  {"n":"Dùng ảnh","x":277,"y":649,"w":96,"h":47,"c":"#ffffffff","r":24,"to":"s38"},
+  {"x":294.5,"y":663,"w":61,"h":18,"c":"#103f43ff","t":"Dùng ảnh","z":13,"l":18,"align":"CENTER","sp":-0.078,"font":"BeVietnamPro_600SemiBold"},
+  {"x":124.5,"y":754,"w":141,"h":20,"c":"#ffffffff","t":"Chọn ảnh từ thư viện","z":14,"l":20,"align":"CENTER","sp":-0.084,"to":"s38","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#fffffff0","r":999,"to":"BACK"},
+  {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#ffffff73","r":99},
+];
 
 export default function S37Screen() {
-  const router = useRouter();
-
-  return (
-    <SafeScreen backgroundColor={COLORS.cameraDark}>
-      <ScreenHeader title="Mỹ Khê  ·  GPS ±4 m" dark />
-
-      <View style={styles.viewfinder}>
-        <Image source={IMAGES.pollutionBottles} style={styles.photo} />
-
-        <View style={styles.topChip}>
-          <Text style={styles.topChipText}>1 / 5   ·   Ảnh hiện trường</Text>
-        </View>
-
-        <View style={styles.bottomCaptionWrap}>
-          <Text style={styles.bottomCaption}>Giữ điểm rác trong khung hình</Text>
-        </View>
-      </View>
-
-      <View style={styles.deck}>
-        <TouchableOpacity onPress={() => router.push('/s38')} activeOpacity={0.8}>
-          <Image source={IMAGES.pollutionShore} style={styles.thumb} />
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.shutterOuter}
-          onPress={() => router.push('/s38')}
-          activeOpacity={0.85}
-        >
-          <View style={styles.shutterInner} />
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.useBtn}
-          onPress={() => router.push('/s38')}
-          activeOpacity={0.85}
-        >
-          <Text style={styles.useText}>Dùng ảnh</Text>
-        </TouchableOpacity>
-      </View>
-
-      <TouchableOpacity
-        style={styles.libraryWrap}
-        onPress={() => router.push('/s38')}
-        activeOpacity={0.8}
-      >
-        <Text style={styles.libraryText}>Chọn ảnh từ thư viện</Text>
-      </TouchableOpacity>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S37" layers={layers} tone="light" />;
 }
-
-const styles = StyleSheet.create({
-  viewfinder: {
-    flex: 1,
-    marginHorizontal: 16,
-    marginVertical: 8,
-    borderRadius: RADIUS.hero,
-    overflow: 'hidden',
-    position: 'relative',
-  },
-  photo: { width: '100%', height: '100%' },
-  topChip: {
-    position: 'absolute',
-    top: 14,
-    left: 14,
-    backgroundColor: COLORS.white,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: RADIUS.full,
-  },
-  topChipText: { fontFamily: FONTS.bodySemiBold, fontSize: 12, color: COLORS.textPrimary },
-  bottomCaptionWrap: {
-    position: 'absolute',
-    bottom: 18,
-    left: 16,
-    right: 16,
-    alignItems: 'center',
-  },
-  bottomCaption: {
-    fontFamily: FONTS.bodyMedium,
-    fontSize: 15,
-    color: COLORS.white,
-    backgroundColor: 'rgba(17, 22, 24, 0.55)',
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: RADIUS.full,
-    overflow: 'hidden',
-  },
-  deck: {
-    height: 96,
-    backgroundColor: COLORS.cameraBar,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 28,
-  },
-  thumb: {
-    width: 52,
-    height: 52,
-    borderRadius: 10,
-    borderWidth: 1.5,
-    borderColor: COLORS.white,
-  },
-  shutterOuter: {
-    width: 70,
-    height: 70,
-    borderRadius: 35,
-    borderWidth: 4,
-    borderColor: COLORS.white,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  shutterInner: {
-    width: 54,
-    height: 54,
-    borderRadius: 27,
-    backgroundColor: COLORS.white,
-  },
-  useBtn: {
-    backgroundColor: COLORS.white,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: RADIUS.full,
-  },
-  useText: { fontFamily: FONTS.bodySemiBold, fontSize: 13, color: COLORS.textPrimary },
-  libraryWrap: {
-    backgroundColor: COLORS.cameraBar,
-    alignItems: 'center',
-    paddingBottom: 16,
-    paddingTop: 2,
-  },
-  libraryText: { fontFamily: FONTS.bodyMedium, fontSize: 14, color: COLORS.white },
-});

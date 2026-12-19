@@ -1,99 +1,42 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
-import { SafeScreen, ScreenHeader, StatStrip, PrimaryButton } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
-import { IMAGES } from '@/data/images';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
+
+// Figma 26:686 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 49","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
+  {"x":132.5,"y":59,"w":125,"h":21,"c":"#103f43ff","t":"Kết quả dọn biển","z":15,"l":21,"align":"CENTER","sp":-0.09,"font":"BeVietnamPro_700Bold"},
+  {"n":"Bản đồ","x":289,"y":50,"w":83,"h":44,"to":"s33"},
+  {"x":324,"y":62,"w":46,"h":18,"c":"#006e69ff","t":"Bản đồ","z":13,"l":18,"align":"RIGHT","sp":-0.078,"font":"BeVietnamPro_600SemiBold"},
+  {"x":20,"y":118,"w":152,"h":38,"c":"#103f43ff","t":"Bắc Mỹ Khê","z":27,"l":38,"sp":-0.81,"font":"BeVietnamPro_700Bold"},
+  {"x":21,"y":164,"w":255,"h":20,"c":"#526a6cff","t":"BG-001    ·    3 người xác minh đã sạch","z":14,"l":20,"sp":-0.084,"font":"BeVietnamPro_500Medium"},
+  {"n":"Pexels · Ron Lach / 9034663","x":20,"y":208,"w":171,"h":221,"r":17,"image":"059d9ac1b100"},
+  {"n":"Trước","x":31,"y":220,"w":57,"h":27,"c":"#f9f8f2ff","r":14},
+  {"x":42,"y":225,"w":35,"h":17,"c":"#103f43ff","t":"Trước","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Pexels · Quang Nguyen Vinh / 6875504","x":199,"y":208,"w":171,"h":221,"r":17,"image":"d9e74754c65f"},
+  {"n":"Sau","x":210,"y":220,"w":45,"h":27,"c":"#c9eee0ff","r":14},
+  {"x":221,"y":225,"w":23,"h":17,"c":"#103f43ff","t":"Sau","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_600SemiBold"},
+  {"x":48.833,"y":457,"w":59,"h":34,"c":"#103f43ff","t":"12 kg","z":24,"l":34,"align":"CENTER","sp":-0.72,"font":"BeVietnamPro_700Bold"},
+  {"x":32.333,"y":494,"w":92,"h":17,"c":"#526a6cff","t":"Rác đã thu gom","z":12,"l":17,"align":"CENTER","sp":-0.072,"font":"BeVietnamPro_500Medium"},
+  {"n":"Divider","x":136.667,"y":465,"w":1,"h":44,"c":"#d6e1dbff"},
+  {"x":182,"y":457,"w":26,"h":34,"c":"#103f43ff","t":"18","z":24,"l":34,"align":"CENTER","sp":-0.72,"font":"BeVietnamPro_700Bold"},
+  {"x":146,"y":494,"w":98,"h":17,"c":"#526a6cff","t":"Tình nguyện viên","z":12,"l":17,"align":"CENTER","sp":-0.072,"font":"BeVietnamPro_500Medium"},
+  {"n":"Divider","x":253.333,"y":465,"w":1,"h":44,"c":"#d6e1dbff"},
+  {"x":274.667,"y":457,"w":74,"h":34,"c":"#103f43ff","t":"250 m","z":24,"l":34,"align":"CENTER","sp":-0.72,"font":"BeVietnamPro_700Bold"},
+  {"x":267.667,"y":494,"w":88,"h":17,"c":"#526a6cff","t":"Bờ biển đã dọn","z":12,"l":17,"align":"CENTER","sp":-0.072,"font":"BeVietnamPro_500Medium"},
+  {"n":"Divider","x":20,"y":545,"w":350,"h":1,"c":"#d6e1dbff"},
+  {"x":20,"y":573,"w":219,"h":25,"c":"#103f43ff","t":"Ghi chú của đội dọn biển","z":18,"l":25,"sp":-0.108,"font":"BeVietnamPro_700Bold"},
+  {"x":21,"y":612,"w":348,"h":42,"c":"#526a6cff","t":"Đã thu gom chai nhựa và lưới đánh cá dọc bờ biển, gần chòi cứu hộ số 2.","z":14,"l":21,"sp":-0.084,"font":"BeVietnamPro_400Regular"},
+  {"x":21,"y":692,"w":187,"h":18,"c":"#526a6cff","t":"Công khai ảnh và tên bãi biển","z":13,"l":18,"sp":-0.078,"font":"BeVietnamPro_500Medium"},
+  {"n":"Chia sẻ kết quả","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s98"},
+  {"x":138,"y":762,"w":114,"h":21,"c":"#ffffffff","t":"Chia sẻ kết quả","z":15,"l":21,"align":"CENTER","sp":-0.09,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Lucide / share-2","x":329,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"Share2"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999,"to":"s48"},
+  {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#103f4333","r":99},
+];
 
 export default function S49Screen() {
-  const router = useRouter();
-
-  return (
-    <SafeScreen
-      footer={
-        <View style={styles.footer}>
-          <PrimaryButton label="Chia sẻ kết quả" onPress={() => router.push('/s98')} />
-        </View>
-      }
-    >
-      <ScreenHeader
-        title="Kết quả dọn biển"
-        rightLabel="Bản đồ"
-        onRightPress={() => router.push('/s33')}
-      />
-
-      <Text style={styles.title}>Bắc Mỹ Khê</Text>
-      <Text style={styles.sub}>BG-001    ·    3 người xác minh đã sạch</Text>
-
-      <View style={styles.compareRow}>
-        <View style={styles.compareCard}>
-          <Image source={IMAGES.pollutionBottles} style={styles.compareImg} />
-          <View style={styles.tag}>
-            <Text style={styles.tagText}>Trước</Text>
-          </View>
-        </View>
-        <View style={styles.compareCard}>
-          <Image source={IMAGES.beachClean} style={styles.compareImg} />
-          <View style={styles.tag}>
-            <Text style={styles.tagText}>Sau</Text>
-          </View>
-        </View>
-      </View>
-
-      <View style={styles.statWrap}>
-        <StatStrip
-          items={[
-            { value: '12 kg', label: 'Rác đã thu gom' },
-            { value: '18', label: 'Tình nguyện viên' },
-            { value: '250 m', label: 'Bờ biển đã dọn' },
-          ]}
-        />
-      </View>
-
-      <View style={styles.noteCard}>
-        <Text style={styles.noteTitle}>Ghi chú của đội dọn biển</Text>
-        <Text style={styles.noteBody}>
-          Đã thu gom chai nhựa và lưới đánh cá dọc bờ biển, gần chòi cứu hộ số 2.
-        </Text>
-      </View>
-
-      <Text style={styles.shareHint}>Công khai ảnh và tên bãi biển</Text>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S49" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  title: { fontFamily: FONTS.headingBold, fontSize: 27, color: COLORS.textPrimary, marginTop: 6 },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary, marginTop: 4 },
-  compareRow: { flexDirection: 'row', gap: 10, marginTop: 18 },
-  compareCard: { flex: 1, height: 210, borderRadius: RADIUS.card, overflow: 'hidden', position: 'relative' },
-  compareImg: { width: '100%', height: '100%' },
-  tag: {
-    position: 'absolute',
-    top: 10,
-    left: 10,
-    backgroundColor: COLORS.softIvory,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: RADIUS.full,
-  },
-  tagText: { fontFamily: FONTS.bodySemiBold, fontSize: 12, color: COLORS.textPrimary },
-  statWrap: { marginTop: 20 },
-  noteCard: {
-    marginTop: 20,
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: RADIUS.card,
-    padding: 16,
-  },
-  noteTitle: { fontFamily: FONTS.headingSemiBold, fontSize: 18, color: COLORS.textPrimary },
-  noteBody: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary, marginTop: 8, lineHeight: 21 },
-  shareHint: {
-    fontFamily: FONTS.bodyRegular,
-    fontSize: 13,
-    color: COLORS.textSecondary,
-    marginTop: 16,
-  },
-  footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
-});

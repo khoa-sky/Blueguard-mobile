@@ -1,162 +1,47 @@
-﻿import React, { useState } from 'react';
-import { ScrollView, View, Text, Image, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
-import { Check, Search } from 'lucide-react-native';
-import { SafeScreen, ScreenHeader, PrimaryButton } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
-import { IMAGES } from '@/data/images';
+import React from 'react';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
-const BEACHES = [
-  {
-    id: 'mykhe',
-    name: 'Mỹ Khê, Đà Nẵng',
-    cta: 'Chọn Biển Mỹ Khê',
-    sub: '200 m · Vị trí hiện tại',
-    image: IMAGES.mykheAerial,
-  },
-  {
-    id: 'nonnuoc',
-    name: 'Non Nước, Đà Nẵng',
-    cta: 'Chọn Biển Non Nước',
-    sub: '5,4 km · 2 báo cáo gần đây',
-    image: IMAGES.pollutionShore,
-  },
-  {
-    id: 'anbang',
-    name: 'An Bàng, Hội An',
-    cta: 'Chọn Biển An Bàng',
-    sub: '18,2 km · Trạm tình nguyện',
-    image: IMAGES.beachClean,
-  },
+// Figma 19:1214 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 32","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
+  {"x":151,"y":59,"w":88,"h":24,"c":"#103f43ff","t":"Chọn vị trí","z":17,"l":24,"font":"BeVietnamPro_700Bold"},
+  {"x":323,"y":62,"w":46,"h":18,"c":"#006e69ff","t":"Bản đồ","z":13,"l":18,"to":"s33","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Tìm kiếm","x":20,"y":110,"w":350,"h":50,"c":"#ffffffff","b":"#d7e4deff","bw":1,"r":16,"to":"s29"},
+  {"n":"Lucide / search","x":35,"y":125,"w":20,"h":20,"c":"#344b52ff","icon":"Search"},
+  {"x":66,"y":125,"w":220,"h":20,"c":"#51696bff","t":"Tìm bãi biển, vịnh hoặc bán đảo","z":14,"l":20,"font":"BeVietnamPro_500Medium"},
+  {"n":"Map Strip","x":18,"y":180,"w":354,"h":181,"r":17,"to":"s33","image":"c1cf433258c6"},
+  {"n":"GPS  ·  Mỹ Khê","x":33,"y":319,"w":99,"h":26,"c":"#ffffffff","r":13},
+  {"x":44,"y":324,"w":77,"h":15,"c":"#103f43ff","t":"GPS  ·  Mỹ Khê","z":11,"l":15,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"locate-fixed","x":314,"y":303,"w":44,"h":44,"c":"#ffffffff","r":22,"to":"s33"},
+  {"n":"Lucide / locate-fixed","x":325,"y":314,"w":22,"h":22,"c":"#344b52ff","icon":"LocateFixed"},
+  {"x":20,"y":388,"w":149,"h":28,"c":"#103f43ff","t":"Bãi biển đã lưu","z":20,"l":28,"font":"BeVietnamPro_700Bold"},
+  {"n":"Mỹ Khê, Đà Nẵng","x":20,"y":434,"w":350,"h":83,"to":"s21"},
+  {"n":"Pexels · Tugce Turan · 40479440","x":20,"y":443,"w":64,"h":64,"r":12,"image":"8e9b9b8482fa"},
+  {"x":98,"y":453.5,"w":128,"h":21,"c":"#103f43ff","t":"Mỹ Khê, Đà Nẵng","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":98,"y":479.5,"w":127,"h":17,"c":"#51696bff","t":"200 m  ·  Vị trí hiện tại","z":12,"l":17,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lucide / circle-check","x":345,"y":465,"w":22,"h":22,"c":"#176b65ff","icon":"CircleCheck"},
+  {"n":"Detail","x":98,"y":522,"w":270,"h":1,"c":"#d7e4deff"},
+  {"n":"Non Nước, Đà Nẵng","x":20,"y":527,"w":350,"h":83,"to":"s33"},
+  {"n":"Photo / beach · Pham Huynh Tuan Vy · Pexels 38190183","x":20,"y":536,"w":64,"h":64,"r":12,"image":"641c5f33c9fb"},
+  {"x":98,"y":546.5,"w":146,"h":21,"c":"#103f43ff","t":"Non Nước, Đà Nẵng","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":98,"y":572.5,"w":166,"h":17,"c":"#51696bff","t":"5,4 km  ·  2 báo cáo gần đây","z":12,"l":17,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lucide / chevron-right","x":353,"y":560.5,"w":16,"h":16,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Detail","x":98,"y":615,"w":270,"h":1,"c":"#d7e4deff"},
+  {"n":"An Bàng, Hội An","x":20,"y":620,"w":350,"h":83,"to":"s33"},
+  {"n":"Photo / foam · Marina Zvada · Pexels 39337597","x":20,"y":629,"w":64,"h":64,"r":12,"image":"0bf62e100bfa"},
+  {"x":98,"y":639.5,"w":120,"h":21,"c":"#103f43ff","t":"An Bàng, Hội An","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":98,"y":665.5,"w":160,"h":17,"c":"#51696bff","t":"18,2 km  ·  Trạm tình nguyện","z":12,"l":17,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lucide / chevron-right","x":353,"y":653.5,"w":16,"h":16,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Chọn biển Mỹ Khê","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s21"},
+  {"x":128.5,"y":762,"w":133,"h":21,"c":"#ffffffff","t":"Chọn biển Mỹ Khê","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Lucide / check","x":328,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"Check"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999,"to":"BACK"},
+  {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#103f4333","r":99},
 ];
 
 export default function S32Screen() {
-  const router = useRouter();
-  const [query, setQuery] = useState('');
-  const [selected, setSelected] = useState('mykhe');
-  const activeBeach = BEACHES.find((b) => b.id === selected) ?? BEACHES[0];
-
-  return (
-    <SafeScreen scroll={false}>
-      <ScreenHeader title="Chọn vị trí" rightLabel="Bản đồ" onRightPress={() => router.push('/s33')} />
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        <View style={styles.searchWrap}>
-          <Search size={18} color={COLORS.iconSlate} />
-          <TextInput
-            value={query}
-            onChangeText={setQuery}
-            placeholder="Tìm bãi biển, vịnh hoặc bán đảo"
-            placeholderTextColor={COLORS.textSecondary}
-            style={styles.input}
-          />
-        </View>
-
-        <View style={styles.mapWrap}>
-          <Image source={IMAGES.mykheAerial} style={styles.mapImg} />
-          <View style={styles.pinBadge}>
-            <Text style={styles.pinText}>GPS · Mỹ Khê</Text>
-          </View>
-        </View>
-
-        <Text style={styles.secTitle}>Bãi biển đã lưu</Text>
-
-        <View style={styles.list}>
-          {BEACHES.map((beach) => {
-            const isSelected = beach.id === selected;
-            return (
-              <TouchableOpacity
-                key={beach.id}
-                style={[styles.card, isSelected && styles.cardActive]}
-                onPress={() => setSelected(beach.id)}
-                activeOpacity={0.85}
-              >
-                <Image source={beach.image} style={styles.thumb} />
-                <View style={styles.cardBody}>
-                  <Text style={styles.cardTitle}>{beach.name}</Text>
-                  <Text style={styles.cardSub}>{beach.sub}</Text>
-                </View>
-                <View style={[styles.radio, isSelected && styles.radioActive]}>
-                  {isSelected && <Check size={14} color={COLORS.white} />}
-                </View>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-      </ScrollView>
-
-      <View style={styles.footer}>
-        <PrimaryButton
-          label={activeBeach.cta}
-          onPress={() => router.push('/s21')}
-        />
-      </View>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S32" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  scroll: { paddingHorizontal: 20, paddingBottom: 24 },
-  searchWrap: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.inputBorder,
-    borderRadius: RADIUS.input,
-    paddingHorizontal: 14,
-    height: 46,
-    marginTop: 6,
-  },
-  input: { flex: 1, fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textPrimary },
-  mapWrap: {
-    marginTop: 14,
-    height: 176,
-    borderRadius: RADIUS.hero,
-    overflow: 'hidden',
-    position: 'relative',
-  },
-  mapImg: { width: '100%', height: '100%' },
-  pinBadge: {
-    position: 'absolute',
-    bottom: 12,
-    left: 12,
-    backgroundColor: COLORS.softIvory,
-    paddingHorizontal: 12,
-    paddingVertical: 5,
-    borderRadius: RADIUS.full,
-  },
-  pinText: { fontFamily: FONTS.headingSemiBold, fontSize: 11, color: COLORS.textPrimary },
-  secTitle: { fontFamily: FONTS.headingBold, fontSize: 20, color: COLORS.textPrimary, marginTop: 22 },
-  list: { marginTop: 12, gap: 10 },
-  card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: RADIUS.card,
-    padding: 12,
-  },
-  cardActive: {
-    borderColor: COLORS.oceanTeal,
-    backgroundColor: COLORS.mintSoft,
-  },
-  thumb: { width: 64, height: 64, borderRadius: 12 },
-  cardBody: { flex: 1 },
-  cardTitle: { fontFamily: FONTS.headingSemiBold, fontSize: 15, color: COLORS.textPrimary },
-  cardSub: { fontFamily: FONTS.bodyRegular, fontSize: 12, color: COLORS.textSecondary, marginTop: 3 },
-  radio: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: COLORS.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  radioActive: { backgroundColor: COLORS.oceanTeal, borderColor: COLORS.oceanTeal },
-  footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
-});
-

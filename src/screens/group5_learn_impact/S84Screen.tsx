@@ -1,120 +1,41 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
-import { SafeScreen, ScreenHeader, PrimaryButton } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
-import { IMAGES } from '@/data/images';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
-const STEPS = [
-  {
-    num: '01',
-    title: 'Giữ cơ thể nổi ngang',
-    body: 'Nhìn phía dưới và để chân vịt cách xa những nhánh san hô.',
-  },
-  {
-    num: '02',
-    title: 'Đừng đứng lên rạn',
-    body: 'Khi cần nghỉ, hãy rời khu vực có san hô theo hướng dẫn của nhóm.',
-  },
-  {
-    num: '03',
-    title: 'Để sinh vật ở lại biển',
-    body: 'Không nhặt san hô hay kéo lưới mắc trong rạn. Báo cho người phụ trách.',
-  },
+// Figma 30:1034 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 84","x":0,"y":0,"w":390,"h":844,"c":"#f1f6faff"},
+  {"x":125,"y":59,"w":140,"h":24,"c":"#103f43ff","t":"Bài học thực địa","z":17,"l":24,"align":"CENTER","font":"BeVietnamPro_700Bold"},
+  {"x":20,"y":111,"w":71,"h":20,"c":"#006e69ff","t":"Phần 2 / 3","z":14,"l":20,"font":"BeVietnamPro_600SemiBold"},
+  {"x":324,"y":111,"w":45,"h":20,"c":"#51696bff","t":"4 phút","z":14,"l":20,"align":"RIGHT","font":"BeVietnamPro_500Medium"},
+  {"n":"Detail","x":20,"y":144,"w":350,"h":7,"c":"#d0e2dbff","r":4},
+  {"n":"Detail","x":20,"y":144,"w":233.333,"h":7,"c":"#006e69ff","r":4},
+  {"n":"Pexels / 2405643","x":20,"y":177,"w":350,"h":183,"r":18,"image":"7fe8195eec62"},
+  {"x":20,"y":384,"w":273,"h":33,"c":"#103f43ff","t":"Lặn ngắm san hô an toàn","z":23,"l":33,"sp":-0.69,"font":"BeVietnamPro_700Bold"},
+  {"n":"Giữ cơ thể nổi ngang","x":20,"y":439,"w":350,"h":84},
+  {"x":20,"y":452,"w":22,"h":27,"c":"#006e69ff","t":"01","z":19,"l":27,"font":"BeVietnamPro_700Bold"},
+  {"x":64,"y":451,"w":153,"h":21,"c":"#103f43ff","t":"Giữ cơ thể nổi ngang","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":64,"y":476,"w":284,"h":1,"c":"#51696bff","t":"Nhìn phía dưới và để chân vịt cách xa những nhánh san hô.","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
+  {"n":"Detail","x":64,"y":521,"w":306,"h":1,"c":"#d8e3ddff"},
+  {"n":"Đừng đứng lên rạn","x":20,"y":531,"w":350,"h":84},
+  {"x":20,"y":544,"w":26,"h":27,"c":"#006e69ff","t":"02","z":19,"l":27,"font":"BeVietnamPro_700Bold"},
+  {"x":64,"y":543,"w":136,"h":21,"c":"#103f43ff","t":"Đừng đứng lên rạn","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":64,"y":568,"w":284,"h":1,"c":"#51696bff","t":"Khi cần nghỉ, hãy rời khu vực có san hô theo hướng dẫn của nhóm.","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
+  {"n":"Detail","x":64,"y":613,"w":306,"h":1,"c":"#d8e3ddff"},
+  {"n":"Để sinh vật ở lại biển","x":20,"y":623,"w":350,"h":84},
+  {"x":20,"y":636,"w":27,"h":27,"c":"#006e69ff","t":"03","z":19,"l":27,"font":"BeVietnamPro_700Bold"},
+  {"x":64,"y":635,"w":154,"h":21,"c":"#103f43ff","t":"Để sinh vật ở lại biển","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":64,"y":660,"w":284,"h":1,"c":"#51696bff","t":"Không nhặt san hô hay kéo lưới mắc trong rạn. Báo cho người phụ trách.","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
+  {"n":"Detail","x":64,"y":705,"w":306,"h":1,"c":"#d8e3ddff"},
+  {"n":"Làm trắc nghiệm","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s86"},
+  {"x":132,"y":762,"w":126,"h":21,"c":"#ffffffff","t":"Làm trắc nghiệm","z":15,"l":21,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Lucide / arrow-right","x":329,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"ArrowRight"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999,"to":"s82"},
+  {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#103f4333","r":99},
 ];
 
 export default function S84Screen() {
-  const router = useRouter();
-
-  return (
-    <SafeScreen
-      footer={
-        <View style={styles.footer}>
-          <PrimaryButton label="Làm trắc nghiệm" onPress={() => router.push('/s86')} />
-        </View>
-      }
-    >
-      <ScreenHeader title="Bài học thực địa" />
-
-      <View style={styles.metaRow}>
-        <Text style={styles.partLabel}>Phần 2 / 3</Text>
-        <Text style={styles.timeLabel}>4 phút</Text>
-      </View>
-      <View style={styles.track}>
-        <View style={styles.fill} />
-      </View>
-
-      <Image source={IMAGES.oceanCover} style={styles.hero} />
-
-      <Text style={styles.title}>Lặn ngắm san hô an toàn</Text>
-
-      <View style={styles.stepList}>
-        {STEPS.map((step, idx) => (
-          <View
-            key={step.num}
-            style={[styles.stepRow, idx === STEPS.length - 1 && styles.stepRowLast]}
-          >
-            <Text style={styles.stepNum}>{step.num}</Text>
-            <View style={styles.stepBody}>
-              <Text style={styles.stepTitle}>{step.title}</Text>
-              <Text style={styles.stepText}>{step.body}</Text>
-            </View>
-          </View>
-        ))}
-      </View>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S84" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  metaRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: 6,
-  },
-  partLabel: { fontFamily: FONTS.bodySemiBold, fontSize: 14, color: COLORS.oceanTeal },
-  timeLabel: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary },
-  track: {
-    height: 6,
-    borderRadius: RADIUS.full,
-    backgroundColor: COLORS.mutedBar,
-    marginTop: 10,
-    overflow: 'hidden',
-  },
-  fill: {
-    width: '66%',
-    height: '100%',
-    backgroundColor: COLORS.oceanTeal,
-    borderRadius: RADIUS.full,
-  },
-  hero: { width: '100%', height: 183, borderRadius: RADIUS.hero, marginTop: 16 },
-  title: {
-    fontFamily: FONTS.headingBold,
-    fontSize: 23,
-    color: COLORS.textPrimary,
-    marginTop: 18,
-    marginBottom: 8,
-  },
-  stepList: { marginTop: 4 },
-  stepRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 14,
-    paddingVertical: 14,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.divider,
-  },
-  stepRowLast: { borderBottomWidth: 0 },
-  stepNum: { fontFamily: FONTS.headingBold, fontSize: 19, color: COLORS.oceanTeal, width: 28 },
-  stepBody: { flex: 1 },
-  stepTitle: { fontFamily: FONTS.headingSemiBold, fontSize: 15, color: COLORS.textPrimary },
-  stepText: {
-    fontFamily: FONTS.bodyRegular,
-    fontSize: 13,
-    color: COLORS.textSecondary,
-    marginTop: 4,
-    lineHeight: 19,
-  },
-  footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
-});

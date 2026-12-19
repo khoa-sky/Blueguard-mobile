@@ -1,104 +1,31 @@
-﻿import React, { useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
-import { Check } from 'lucide-react-native';
-import { PrimaryButton, SafeScreen, ScreenHeader } from '@/components';
-import { IMAGES } from '@/data/images';
-import { COLORS, FONTS, RADIUS, SPACING } from '@/theme/tokens';
+import React from 'react';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
+
+// Figma 6:39 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Journal · S02","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
+  {"n":"Pexels / 39289566 · city","x":0,"y":0,"w":390,"h":338,"image":"74b10ccb84df"},
+  {"n":"Surface","x":0,"y":0,"w":390,"h":338,"gradient":[[0,"#00283047"],[1,"#00272d59"]]},
+  {"n":"Mỹ Khê  ·  Đà Nẵng","x":21,"y":278,"w":134,"h":29,"c":"#ffffffff","r":14},
+  {"x":33,"y":284,"w":110,"h":18,"c":"#103f43ff","t":"Mỹ Khê  ·  Đà Nẵng","z":12,"l":18,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Quay lại","x":19,"y":49,"w":44,"h":44,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":22,"to":"BACK"},
+  {"n":"Icon / ChevronLeft","x":31,"y":61,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"x":22,"y":372,"w":206,"h":37,"c":"#103f43ff","t":"Chọn ngôn ngữ","z":29,"l":37,"sp":-0.87,"font":"BeVietnamPro_700Bold"},
+  {"x":23,"y":427,"w":274,"h":22,"c":"#526b6aff","t":"Bạn có thể đổi lại trong phần Cài đặt.","z":15,"l":22,"font":"BeVietnamPro_400Regular"},
+  {"n":"Tiếng Việt","x":20,"y":491,"w":350,"h":69,"c":"#dcefe6ff","b":"#006e69ff","bw":1,"r":16},
+  {"x":38,"y":513,"w":87,"h":25,"c":"#103f43ff","t":"Tiếng Việt","z":17,"l":25,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Sélection","x":325,"y":512,"w":27,"h":27,"c":"#ffffffff","r":13.5},
+  {"n":"Lucide / check · 0.468.0","x":330,"y":517,"w":17,"h":17,"c":"#176b65ff","icon":"Check"},
+  {"n":"English","x":20,"y":574,"w":350,"h":69,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":16},
+  {"x":38,"y":596,"w":61,"h":25,"c":"#103f43ff","t":"English","z":17,"l":25,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Radio","x":327,"y":598,"w":22,"h":22,"b":"#d1e1d9ff","bw":1,"r":11},
+  {"n":"Tiếp tục","x":20,"y":745,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s03"},
+  {"x":164,"y":761,"w":62,"h":22,"c":"#ffffffff","t":"Tiếp tục","z":15,"l":22,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#1c2e3133","r":99},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+];
 
 export default function S02Screen() {
-  const router = useRouter();
-  const [lang, setLang] = useState<'vi' | 'en'>('vi');
-
-  return (
-    <SafeScreen
-      footer={
-        <View style={styles.footer}>
-          <PrimaryButton label="Tiếp tục" onPress={() => router.push('/s03')} />
-        </View>
-      }
-    >
-      <ScreenHeader />
-      <View style={styles.heroWrap}>
-        <Image source={IMAGES.mykheAerial} style={styles.heroImg} resizeMode="cover" />
-        <View style={styles.chip}>
-          <Text style={styles.chipText}>Mỹ Khê  ·  Đà Nẵng</Text>
-        </View>
-      </View>
-
-      <Text style={styles.h1}>Chọn ngôn ngữ</Text>
-      <Text style={styles.sub}>Bạn có thể đổi lại trong phần Cài đặt.</Text>
-
-      <View style={styles.list}>
-        {[
-          { key: 'vi' as const, title: 'Tiếng Việt', desc: 'Mặc định · Cộng đồng biển Đà Nẵng' },
-          { key: 'en' as const, title: 'English', desc: 'Tình nguyện viên & du khách quốc tế' },
-        ].map((item) => {
-          const active = lang === item.key;
-          return (
-            <Pressable
-              key={item.key}
-              onPress={() => setLang(item.key)}
-              style={[styles.card, active && styles.cardActive]}
-            >
-              <View style={{ flex: 1 }}>
-                <Text style={styles.cardTitle}>{item.title}</Text>
-                <Text style={styles.cardDesc}>{item.desc}</Text>
-              </View>
-              <View style={[styles.radio, active && styles.radioActive]}>
-                {active ? <Check size={14} color={COLORS.white} strokeWidth={2.5} /> : null}
-              </View>
-            </Pressable>
-          );
-        })}
-      </View>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S02" layers={layers} tone="light" />;
 }
-
-const styles = StyleSheet.create({
-  heroWrap: {
-    height: 196,
-    borderRadius: RADIUS.hero,
-    overflow: 'hidden',
-    marginBottom: 22,
-    justifyContent: 'flex-end',
-    padding: 14,
-  },
-  heroImg: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, width: '100%', height: '100%' },
-  chip: {
-    alignSelf: 'flex-start',
-    backgroundColor: COLORS.softIvory,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: RADIUS.chip,
-  },
-  chipText: { fontFamily: FONTS.headingSemiBold, fontSize: 12, color: COLORS.textPrimary },
-  h1: { fontFamily: FONTS.headingBold, fontSize: 29, color: COLORS.textPrimary },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 15, color: COLORS.textSecondary, marginTop: 6, marginBottom: 20 },
-  list: { gap: 12 },
-  card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: COLORS.white,
-    borderRadius: RADIUS.card,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    padding: 16,
-  },
-  cardActive: { borderColor: COLORS.oceanTeal, backgroundColor: COLORS.mintSoft },
-  cardTitle: { fontFamily: FONTS.headingSemiBold, fontSize: 17, color: COLORS.textPrimary },
-  cardDesc: { fontFamily: FONTS.bodyRegular, fontSize: 12, color: COLORS.textSecondary, marginTop: 2 },
-  radio: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: COLORS.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  radioActive: { backgroundColor: COLORS.oceanTeal, borderColor: COLORS.oceanTeal },
-  footer: { paddingHorizontal: SPACING.xl, paddingVertical: 16 },
-});
-

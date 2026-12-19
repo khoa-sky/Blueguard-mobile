@@ -1,115 +1,54 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
-import { Award } from 'lucide-react-native';
-import { SafeScreen, ScreenHeader, PrimaryButton } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
-const BADGES = [
-  { title: 'Người bảo vệ biển', sub: 'Dọn biển 2 lần', status: 'Đã đạt', progress: 1 },
-  { title: 'Độc giả đại dương', sub: 'Đọc 3 bài về hệ sinh thái', status: '2 / 3', progress: 0.67 },
-  { title: 'Người giữ bờ biển', sub: 'Dọn biển 5 lần', status: '2 / 5', progress: 0.4 },
+// Figma 30:1429 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 95","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
+  {"x":127,"y":59,"w":136,"h":24,"c":"#103f43ff","t":"Huy hiệu của tôi","z":17,"l":24,"font":"BeVietnamPro_700Bold"},
+  {"n":"Cá voi lưng gù / Mỹ Khê","x":16,"y":108,"w":358,"h":296,"r":24,"to":"s98"},
+  {"x":92.5,"y":297,"w":205,"h":33,"c":"#103f43ff","t":"Người bảo vệ biển","z":24,"l":33,"sp":-0.72,"font":"BeVietnamPro_700Bold"},
+  {"x":126,"y":338,"w":138,"h":18,"c":"#51696bff","t":"Đạt ngày 12/12/2026","z":13,"l":18,"font":"BeVietnamPro_500Medium"},
+  {"x":146,"y":369,"w":104,"h":18,"c":"#006e69ff","t":"Xem huy hiệu  →","z":13,"l":18,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Humpback Whale · Braw Paper Co.","x":129.188,"y":118,"w":131.625,"h":162},
+  {"n":"Mặt nạ ảnh","x":9.713,"y":-1.272,"w":364.5,"h":364.5},
+  {"n":"Vector","x":132.022,"y":120.629,"w":126.736,"h":156.408,"c":"#000000ff","vector":["M 0 14.786394810556393 C 0 8.711394816483036 5.062499981714476 8.30639404440195 9.314999966354636 7.901394044797059 L 46.3724998325046 4.2563940483530445 C 54.337499546243315 3.4463940491432634 62.032499518449306 4.728894176638116 69.4574997491226 8.103894044599505 C 71.07749974327123 4.593893919277754 74.45249960233487 2.703894251033307 79.58249971255157 2.4338942432500863 C 84.0374996964603 0.40889424522563367 87.88499968256329 0.2063942454231884 91.12499967086056 1.8263942438427505 L 97.60499964745509 3.041394242657422 C 99.49499957625548 -0.06360568994038918 102.26249963063242 -0.4011057539841474 105.90749961746684 2.0288942436451958 L 112.58999959332995 2.4338942432500863 C 119.74499930999434 -0.9411056247113021 123.86249952042766 -0.8061057535890379 124.94249954871326 2.838894242854977 C 125.21249955578466 5.4038943047256325 122.44499942898808 7.766393980555746 116.63999957870152 9.926394042821512 L 91.7324996686663 19.848894805617526 L 99.22499964160373 28.55639325217028 C 104.08499962404963 30.581393250194733 107.72999961088405 31.05389328192028 110.15999960210699 29.9738932507874 C 112.8599995279817 29.298893267539167 115.28999951920464 30.04139318634853 117.44999957577583 32.201393248614295 C 123.38999968306685 33.55139321511076 126.0899995606618 36.04889324486076 125.549999546519 39.69389324130477 C 125.41499954298331 40.63889320819634 124.06499961625578 41.04389324401105 121.49999956114742 40.90889324011944 L 108.53999960795836 39.28889324169988 C 116.63999957870152 54.67889322668572 119.74499950311339 71.48639321028868 117.854999574313 89.71139319250875 C 116.8424995779701 99.22889318322368 107.72999961088405 117.2513931656413 111.17249959844989 123.52889315951711 C 118.25999957285015 133.65389314963937 130.61249952823349 146.61389313699587 125.549999546519 155.52389312830346 C 125.00999953237621 157.14389312672301 123.52499955383321 156.53639312731568 121.09499956261027 153.70139313008144 C 115.42499958309006 153.161393114515 110.69999947141051 151.60889319649587 106.91999961380974 149.04389313462522 L 96.38999965184362 141.95639314153962 C 88.82999993664207 144.92639320301518 82.55249957307802 145.73639310566543 77.55749971986577 144.38639313916897 C 74.3174997315685 143.71139315592075 71.00999961476901 144.18389313936652 67.6349997557054 145.80389313778608 C 65.744999826905 145.26389312221963 67.3649996279346 142.02389327021982 72.4949997381513 136.08389314726872 C 75.59999966256315 133.11389308579317 83.90250021193205 127.71389341292638 97.40249964818652 119.8838931630731 C 101.24999963428952 102.4688931800628 93.35249966281494 71.89139320989356 69.4574997491226 55.691393225697944 L 42.32249984713302 37.668893243280316 C 39.48749985737291 36.72389327638874 35.909999999040714 36.18389324875237 31.58999988589833 36.04889324486076 C 29.56499989321254 35.77889323707754 28.01249993100661 34.69889318180477 26.932499902721013 32.80889324802163 C 10.32749996269753 27.273893124675432 1.3499999629373522 21.266394804234643 0 14.786394810556393 Z"]},
+  {"n":"Nguồn ảnh · Braw Paper Co. / Purple Leaf Collective","x":9.713,"y":-1.272,"w":364.5,"h":364.5,"image":"dc57fca20201"},
+  {"x":20,"y":431,"w":108,"h":28,"c":"#103f43ff","t":"Bộ sưu tập","z":20,"l":28,"font":"BeVietnamPro_700Bold"},
+  {"x":285,"y":437,"w":84,"h":18,"c":"#006e69ff","t":"1 / 3 huy hiệu","z":13,"l":18,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Người bảo vệ biển","x":20,"y":476,"w":350,"h":78,"to":"s98"},
+  {"x":79,"y":480,"w":135,"h":21,"c":"#103f43ff","t":"Người bảo vệ biển","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":79,"y":505,"w":83,"h":17,"c":"#51696bff","t":"Dọn biển 2 lần","z":12,"l":17,"font":"BeVietnamPro_400Regular"},
+  {"x":326,"y":484,"w":42,"h":17,"c":"#006e69ff","t":"Đã đạt","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Detail","x":79,"y":533,"w":289,"h":5,"c":"#d7e4deff","r":3},
+  {"n":"Detail","x":79,"y":533,"w":289,"h":5,"c":"#006e69ff","r":3},
+  {"n":"Humpback Whale · Braw Paper Co.","x":23.688,"y":481,"w":40.625,"h":50},
+  {"n":"Mặt nạ ảnh","x":-13.187,"y":444.188,"w":112.5,"h":112.5},
+  {"n":"Vector","x":24.563,"y":481.811,"w":39.116,"h":48.274,"c":"#000000ff","vector":["M 0 4.56370210647583 C 0 2.68870210647583 1.5625 2.563701868057251 2.875 2.438701868057251 L 14.3125 1.313701868057251 C 16.770833253860474 1.063701868057251 19.145833253860474 1.4595352411270142 21.4375 2.501201868057251 C 21.9375 1.4178684949874878 22.979166626930237 0.834535263478756 24.5625 0.7512019276618958 C 25.9375 0.12620192766189575 27.125 0.06370192766189575 28.125 0.5637019276618958 L 30.125 0.9387019276618958 C 30.70833331346512 -0.019631385803222656 31.5625 -0.12379807233810425 32.6875 0.6262019276618958 L 34.75 0.7512019276618958 C 36.958333253860474 -0.29046469926834106 38.22916665673256 -0.24879807233810425 38.5625 0.8762019276618958 C 38.64583333581686 1.6678686141967773 37.79166662693024 2.3970351815223694 36 3.063701868057251 L 28.3125 6.12620210647583 L 30.625 8.813701629638672 C 32.125 9.438701629638672 33.25 9.584534972906113 34 9.251201629638672 C 34.83333331346512 9.042868301272392 35.58333331346512 9.27203494310379 36.25 9.938701629638672 C 38.08333337306976 10.355368286371231 38.91666667163372 11.126201629638672 38.75 12.251201629638672 C 38.70833333209157 12.542868286371231 38.29166668653488 12.667868297547102 37.5 12.626201629638672 L 33.5 12.126201629638672 C 36 16.876201629638672 36.95833331346512 22.063701629638672 36.375 27.688701629638672 C 36.0625 30.626201629638672 33.25 36.18870162963867 34.3125 38.12620162963867 C 36.5 41.25120162963867 40.3125 45.25120162963867 38.75 48.00120162963867 C 38.58333332836628 48.50120162963867 38.125 48.31370162963867 37.375 47.43870162963867 C 35.625 47.27203495800495 34.16666662693024 46.79286831617355 33 46.00120162963867 L 29.75 43.81370162963867 C 27.416666746139526 44.73036831617355 25.479166626930237 44.98036828637123 23.9375 44.56370162963867 C 22.9375 44.35536830127239 21.916666626930237 44.50120162963867 20.875 45.00120162963867 C 20.29166668653488 44.83453495800495 20.791666626930237 43.834535002708435 22.375 42.00120162963867 C 23.33333331346512 41.08453494310379 25.895833492279053 39.4178683757782 30.0625 37.00120162963867 C 31.25 31.626201629638672 28.8125 22.188701629638672 21.4375 17.188701629638672 L 13.0625 11.626201629638672 C 12.1875 11.334534972906113 11.083333373069763 11.167868297547102 9.75 11.126201629638672 C 9.125 11.042868293821812 8.64583334326744 10.70953494310379 8.3125 10.126201629638672 C 3.1875 8.417868256568909 0.4166666567325592 6.56370210647583 0 4.56370210647583 Z"]},
+  {"n":"Nguồn ảnh · Braw Paper Co. / Purple Leaf Collective","x":-13.187,"y":444.188,"w":112.5,"h":112.5,"image":"dc57fca20201"},
+  {"n":"Độc giả đại dương","x":20,"y":557,"w":350,"h":78,"to":"s71"},
+  {"x":79,"y":561,"w":138,"h":21,"c":"#103f43ff","t":"Độc giả đại dương","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":79,"y":586,"w":143,"h":17,"c":"#51696bff","t":"Đọc 3 bài về hệ sinh thái","z":12,"l":17,"font":"BeVietnamPro_400Regular"},
+  {"x":340,"y":565,"w":28,"h":17,"c":"#006e69ff","t":"2 / 3","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Detail","x":79,"y":614,"w":289,"h":5,"c":"#d7e4deff","r":3},
+  {"n":"Detail","x":79,"y":614,"w":192.667,"h":5,"c":"#006e69ff","r":3},
+  {"n":"Lucide / book-open · 0.468.0","x":30,"y":572,"w":27,"h":27,"c":"#344b52ff","icon":"BookOpen"},
+  {"n":"Người giữ bờ biển","x":20,"y":638,"w":350,"h":78,"to":"s71"},
+  {"x":79,"y":642,"w":130,"h":21,"c":"#103f43ff","t":"Người giữ bờ biển","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":79,"y":667,"w":83,"h":17,"c":"#51696bff","t":"Dọn biển 5 lần","z":12,"l":17,"font":"BeVietnamPro_400Regular"},
+  {"x":340,"y":646,"w":28,"h":17,"c":"#006e69ff","t":"2 / 5","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Detail","x":79,"y":695,"w":289,"h":5,"c":"#d7e4deff","r":3},
+  {"n":"Detail","x":79,"y":695,"w":115.6,"h":5,"c":"#006e69ff","r":3},
+  {"n":"Lucide / waves · 0.468.0","x":30,"y":653,"w":27,"h":27,"c":"#344b52ff","icon":"Waves"},
+  {"n":"Khám phá thử thách","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s71"},
+  {"x":119.5,"y":762,"w":151,"h":21,"c":"#ffffffff","t":"Khám phá thử thách","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Lucide / arrow-right · 0.468.0","x":328,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"ArrowRight"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999,"to":"s91"},
+  {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#103f4333","r":99},
 ];
 
 export default function S95Screen() {
-  const router = useRouter();
-
-  return (
-    <SafeScreen
-      footer={
-        <View style={styles.footer}>
-          <PrimaryButton label="Khám phá thử thách" onPress={() => router.push('/s71')} />
-        </View>
-      }
-    >
-      <ScreenHeader title="Huy hiệu của tôi" />
-
-      <View style={styles.medalCard}>
-        <View style={styles.medalCircle}>
-          <Award size={40} color={COLORS.deepTeal} />
-        </View>
-        <Text style={styles.medalTitle}>Người bảo vệ biển</Text>
-        <Text style={styles.medalSub}>Đạt ngày 12/12/2026</Text>
-        <TouchableOpacity
-          style={styles.medalLink}
-          onPress={() => router.push('/s98')}
-          activeOpacity={0.7}
-        >
-          <Text style={styles.medalLinkText}>Xem huy hiệu  →</Text>
-        </TouchableOpacity>
-      </View>
-
-      <View style={styles.sectionHeader}>
-        <Text style={styles.section}>Bộ sưu tập</Text>
-        <Text style={styles.sectionMeta}>1 / 3 huy hiệu</Text>
-      </View>
-
-      <View style={styles.list}>
-        {BADGES.map((b) => (
-          <View key={b.title} style={styles.row}>
-            <View style={styles.rowTop}>
-              <Text style={styles.rowTitle}>{b.title}</Text>
-              <Text style={styles.rowStatus}>{b.status}</Text>
-            </View>
-            <Text style={styles.rowSub}>{b.sub}</Text>
-            <View style={styles.track}>
-              <View style={[styles.fill, { width: `${Math.round(b.progress * 100)}%` }]} />
-            </View>
-          </View>
-        ))}
-      </View>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S95" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  medalCard: {
-    marginTop: 8,
-    backgroundColor: COLORS.mintSurface,
-    borderRadius: RADIUS.hero,
-    padding: 24,
-    alignItems: 'center',
-  },
-  medalCircle: {
-    width: 76,
-    height: 76,
-    borderRadius: 38,
-    backgroundColor: COLORS.white,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  medalTitle: { fontFamily: FONTS.headingBold, fontSize: 24, color: COLORS.textPrimary, marginTop: 14 },
-  medalSub: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary, marginTop: 4 },
-  medalLink: { marginTop: 10, paddingVertical: 4 },
-  medalLinkText: { fontFamily: FONTS.bodySemiBold, fontSize: 13, color: COLORS.oceanTeal },
-  sectionHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: 22,
-    marginBottom: 10,
-  },
-  section: { fontFamily: FONTS.headingBold, fontSize: 20, color: COLORS.textPrimary },
-  sectionMeta: { fontFamily: FONTS.bodySemiBold, fontSize: 13, color: COLORS.oceanTeal },
-  list: { gap: 10 },
-  row: {
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: RADIUS.card,
-    padding: 14,
-  },
-  rowTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  rowTitle: { fontFamily: FONTS.headingSemiBold, fontSize: 15, color: COLORS.textPrimary },
-  rowStatus: { fontFamily: FONTS.bodySemiBold, fontSize: 12, color: COLORS.oceanTeal },
-  rowSub: { fontFamily: FONTS.bodyRegular, fontSize: 12, color: COLORS.textSecondary, marginTop: 4 },
-  track: {
-    height: 6,
-    borderRadius: RADIUS.full,
-    backgroundColor: COLORS.mutedBar,
-    marginTop: 10,
-    overflow: 'hidden',
-  },
-  fill: { height: '100%', backgroundColor: COLORS.oceanTeal, borderRadius: RADIUS.full },
-  footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
-});

@@ -1,142 +1,56 @@
-﻿import React, { useState } from 'react';
-import { ScrollView, View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
-import { Check, ShieldAlert } from 'lucide-react-native';
-import { SafeScreen, ScreenHeader, StepProgress, PrimaryButton } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
-import { IMAGES } from '@/data/images';
+import React from 'react';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
-const CATEGORIES = [
-  { id: 'plastic', title: 'Rác nhựa', sub: 'Chai lọ, túi nilon, hộp xốp' },
-  { id: 'nets', title: 'Lưới và ngư cụ', sub: 'Lưới cá, dây câu, phao' },
-  { id: 'metal', title: 'Kim loại và thủy tinh', sub: 'Lon, mảnh kính, nắp chai' },
-  { id: 'mixed', title: 'Rác hỗn hợp', sub: 'Vải, cao su, gỗ vụn' },
+// Figma 19:946 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 38","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
+  {"x":151,"y":59,"w":88,"h":24,"c":"#103f43ff","t":"Bước 2 / 5","z":17,"l":24,"align":"CENTER","sp":-0.102,"font":"BeVietnamPro_700Bold"},
+  {"n":"Divider","x":20,"y":103,"w":65,"h":4,"c":"#006e69ff","r":2},
+  {"n":"Divider","x":91,"y":103,"w":65,"h":4,"c":"#006e69ff","r":2},
+  {"n":"Divider","x":162,"y":103,"w":65,"h":4,"c":"#d6e1dbff","r":2},
+  {"n":"Divider","x":233,"y":103,"w":65,"h":4,"c":"#d6e1dbff","r":2},
+  {"n":"Divider","x":304,"y":103,"w":65,"h":4,"c":"#d6e1dbff","r":2},
+  {"x":20,"y":134,"w":279,"h":36,"c":"#103f43ff","t":"Bạn thấy loại rác nào?","z":26,"l":36,"sp":-0.78,"font":"BeVietnamPro_700Bold"},
+  {"x":21,"y":178,"w":348,"h":21,"c":"#526a6cff","t":"Kiểm tra các loại rác nhận diện từ ảnh.","z":14,"l":21,"sp":-0.084,"font":"BeVietnamPro_400Regular"},
+  {"n":"Nhựa và lưới đánh cá","x":20,"y":221,"w":350,"h":88,"to":"s37"},
+  {"n":"Pexels · Ron Lach / 9034663","x":20,"y":225,"w":76,"h":76,"r":13,"image":"059d9ac1b100"},
+  {"x":110,"y":240,"w":155,"h":21,"c":"#103f43ff","t":"Nhựa và lưới đánh cá","z":15,"l":21,"sp":-0.09,"font":"BeVietnamPro_600SemiBold"},
+  {"x":110,"y":266,"w":171,"h":17,"c":"#526a6cff","t":"Gợi ý từ ảnh  ·  Chọn nhiều loại","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_400Regular"},
+  {"n":"Lucide / chevron-right","x":352,"y":255.5,"w":18,"h":18,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Rác nhựa","x":20,"y":326,"w":350,"h":67,"c":"#e0f0e8ff","r":14},
+  {"n":"Lucide / recycle","x":33,"y":347,"w":23,"h":23,"c":"#344b52ff","icon":"Recycle"},
+  {"x":71,"y":337,"w":69,"h":21,"c":"#103f43ff","t":"Rác nhựa","z":15,"l":21,"sp":-0.09,"font":"BeVietnamPro_600SemiBold"},
+  {"x":71,"y":361,"w":145,"h":17,"c":"#526a6cff","t":"Chai lọ, túi nilon, hộp xốp","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_400Regular"},
+  {"n":"Lucide / circle-check","x":335,"y":348,"w":22,"h":22,"c":"#176b65ff","icon":"CircleCheck"},
+  {"n":"Lưới và ngư cụ","x":20,"y":401,"w":350,"h":67,"c":"#e0f0e8ff","r":14},
+  {"n":"Lucide / fish","x":33,"y":422,"w":23,"h":23,"c":"#344b52ff","icon":"Fish"},
+  {"x":71,"y":412,"w":106,"h":21,"c":"#103f43ff","t":"Lưới và ngư cụ","z":15,"l":21,"sp":-0.09,"font":"BeVietnamPro_600SemiBold"},
+  {"x":71,"y":436,"w":132,"h":17,"c":"#526a6cff","t":"Lưới cá, dây câu, phao","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_400Regular"},
+  {"n":"Lucide / circle-check","x":335,"y":423,"w":22,"h":22,"c":"#176b65ff","icon":"CircleCheck"},
+  {"n":"Kim loại và thủy tinh","x":20,"y":476,"w":350,"h":67,"r":14},
+  {"n":"Lucide / trash-2","x":33,"y":497,"w":23,"h":23,"c":"#344b52ff","icon":"Trash2"},
+  {"x":71,"y":487,"w":149,"h":21,"c":"#103f43ff","t":"Kim loại và thủy tinh","z":15,"l":21,"sp":-0.09,"font":"BeVietnamPro_600SemiBold"},
+  {"x":71,"y":511,"w":143,"h":17,"c":"#526a6cff","t":"Lon, mảnh kính, nắp chai","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_400Regular"},
+  {"n":"Divider","x":337,"y":500,"w":18,"h":18,"c":"#f9f8f2ff","b":"#89a69fff","bw":1.5,"r":9},
+  {"n":"Rác hỗn hợp","x":20,"y":551,"w":350,"h":67,"r":14},
+  {"n":"Lucide / circle-help","x":33,"y":572,"w":23,"h":23,"c":"#344b52ff","icon":"CircleHelp"},
+  {"x":71,"y":562,"w":92,"h":21,"c":"#103f43ff","t":"Rác hỗn hợp","z":15,"l":21,"sp":-0.09,"font":"BeVietnamPro_600SemiBold"},
+  {"x":71,"y":586,"w":108,"h":17,"c":"#526a6cff","t":"Vải, cao su, gỗ vụn","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_400Regular"},
+  {"n":"Divider","x":337,"y":575,"w":18,"h":18,"c":"#f9f8f2ff","b":"#89a69fff","bw":1.5,"r":9},
+  {"n":"Có vật sắc nhọn hoặc hóa chất?\nXem hướng dẫn an toàn.","x":20,"y":650,"w":350,"h":73,"r":14,"to":"s16"},
+  {"n":"Lucide / info","x":34,"y":676.5,"w":20,"h":20,"c":"#a83b36ff","icon":"Info"},
+  {"x":66,"y":666.5,"w":272,"h":40,"c":"#8a431cff","t":"Có vật sắc nhọn hoặc hóa chất?\nXem hướng dẫn an toàn.","z":13,"l":20,"sp":-0.078,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lucide / chevron-right","x":340,"y":678,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Ước tính lượng rác","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s39"},
+  {"x":127.5,"y":762,"w":135,"h":21,"c":"#ffffffff","t":"Ước tính lượng rác","z":15,"l":21,"align":"CENTER","sp":-0.09,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Lucide / arrow-right","x":329,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"ArrowRight"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999,"to":"BACK"},
+  {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#103f4333","r":99},
 ];
 
 export default function S38Screen() {
-  const router = useRouter();
-  const [selected, setSelected] = useState<string[]>(['plastic', 'nets']);
-
-  const toggle = (id: string) => {
-    setSelected((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  };
-
-  return (
-    <SafeScreen>
-      <ScreenHeader title="Bước 2 / 5" />
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        <StepProgress current={2} total={5} />
-
-        <Text style={styles.title}>Bạn thấy loại rác nào?</Text>
-        <Text style={styles.sub}>Kiểm tra các loại rác nhận diện từ ảnh.</Text>
-
-        <View style={styles.aiCard}>
-          <Image source={IMAGES.pollutionBottles} style={styles.aiThumb} />
-          <View style={styles.aiBody}>
-            <Text style={styles.aiTitle}>Nhựa và lưới đánh cá</Text>
-            <Text style={styles.aiSub}>Gợi ý từ ảnh  ·  Chọn nhiều loại</Text>
-          </View>
-        </View>
-
-        <View style={styles.list}>
-          {CATEGORIES.map((cat) => {
-            const active = selected.includes(cat.id);
-            return (
-              <TouchableOpacity
-                key={cat.id}
-                style={[styles.card, active && styles.cardActive]}
-                onPress={() => toggle(cat.id)}
-                activeOpacity={0.85}
-              >
-                <View style={styles.cardBody}>
-                  <Text style={styles.cardTitle}>{cat.title}</Text>
-                  <Text style={styles.cardSub}>{cat.sub}</Text>
-                </View>
-                <View style={[styles.check, active && styles.checkActive]}>
-                  {active && <Check size={14} color={COLORS.white} />}
-                </View>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-
-        <TouchableOpacity
-          style={styles.safetyBox}
-          onPress={() => router.push('/s16')}
-          activeOpacity={0.85}
-        >
-          <ShieldAlert size={18} color={COLORS.warning} />
-          <Text style={styles.safetyText}>
-            {'Có vật sắc nhọn hoặc hóa chất?\nXem hướng dẫn an toàn.'}
-          </Text>
-        </TouchableOpacity>
-      </ScrollView>
-
-      <View style={styles.footer}>
-        <PrimaryButton label="Tiếp tục" onPress={() => router.push('/s39')} />
-      </View>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S38" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  scroll: { paddingHorizontal: 20, paddingBottom: 24 },
-  title: { fontFamily: FONTS.headingBold, fontSize: 26, color: COLORS.textPrimary, marginTop: 18 },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary, marginTop: 6, lineHeight: 20 },
-  aiCard: {
-    marginTop: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    backgroundColor: COLORS.mintSoft,
-    borderRadius: RADIUS.card,
-    padding: 12,
-  },
-  aiThumb: { width: 64, height: 64, borderRadius: RADIUS.sm },
-  aiBody: { flex: 1 },
-  aiTitle: { fontFamily: FONTS.bodySemiBold, fontSize: 15, color: COLORS.textPrimary },
-  aiSub: { fontFamily: FONTS.bodyRegular, fontSize: 12, color: COLORS.textSecondary, marginTop: 4 },
-  list: { marginTop: 16, gap: 10 },
-  card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: RADIUS.card,
-    padding: 14,
-  },
-  cardActive: { borderColor: COLORS.oceanTeal, backgroundColor: COLORS.mintSoft },
-  cardBody: { flex: 1 },
-  cardTitle: { fontFamily: FONTS.bodySemiBold, fontSize: 15, color: COLORS.textPrimary },
-  cardSub: { fontFamily: FONTS.bodyRegular, fontSize: 12, color: COLORS.textSecondary, marginTop: 2 },
-  check: {
-    width: 24,
-    height: 24,
-    borderRadius: 6,
-    borderWidth: 1.5,
-    borderColor: COLORS.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  checkActive: { backgroundColor: COLORS.oceanTeal, borderColor: COLORS.oceanTeal },
-  safetyBox: {
-    marginTop: 16,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 10,
-    backgroundColor: COLORS.warningSoft,
-    borderRadius: RADIUS.card,
-    padding: 14,
-  },
-  safetyText: {
-    flex: 1,
-    fontFamily: FONTS.bodyMedium,
-    fontSize: 13,
-    color: COLORS.warning,
-    lineHeight: 19,
-  },
-  footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
-});

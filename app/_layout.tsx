@@ -1,3 +1,4 @@
+import { Lora_400Regular_Italic } from '@expo-google-fonts/lora';
 import React from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { Stack } from 'expo-router';
@@ -9,6 +10,7 @@ import {
   BeVietnamPro_500Medium,
   BeVietnamPro_600SemiBold,
   BeVietnamPro_700Bold,
+  BeVietnamPro_800ExtraBold,
 } from '@expo-google-fonts/be-vietnam-pro';
 import {
   Inter_400Regular,
@@ -24,6 +26,8 @@ export default function RootLayout() {
     BeVietnamPro_500Medium,
     BeVietnamPro_600SemiBold,
     BeVietnamPro_700Bold,
+    BeVietnamPro_800ExtraBold,
+    Lora_400Regular_Italic,
     Inter_400Regular,
     Inter_500Medium,
     Inter_600SemiBold,

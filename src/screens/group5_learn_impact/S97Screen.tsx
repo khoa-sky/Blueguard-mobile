@@ -1,130 +1,63 @@
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
-import { SafeScreen, ScreenHeader, ListRow, PrimaryButton } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
+import React from 'react';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
-const PERIODS = ['3 tháng', '6 tháng', 'Năm'];
-
-const BARS = [
-  { label: 'T7', kg: 1.2 },
-  { label: 'T8', kg: 1.4 },
-  { label: 'T9', kg: 2.1 },
-  { label: 'T10', kg: 1.8 },
-  { label: 'T11', kg: 2.9 },
-  { label: 'T12', kg: 3.8 },
+// Figma 30:1499 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 97","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
+  {"x":114.5,"y":59,"w":161,"h":24,"c":"#103f43ff","t":"Xu hướng tác động","z":17,"l":24,"font":"BeVietnamPro_700Bold"},
+  {"n":"Khoảng thời gian","x":20,"y":107,"w":350,"h":42,"c":"#e5ece6ff","r":14},
+  {"n":"3 tháng","x":24,"y":111,"w":114,"h":34,"r":11},
+  {"x":56,"y":119,"w":50,"h":18,"c":"#103f43ff","t":"3 tháng","z":13,"l":18,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"6 tháng","x":138,"y":111,"w":114,"h":34,"c":"#103f43ff","r":11},
+  {"x":169.5,"y":119,"w":51,"h":18,"c":"#ffffffff","t":"6 tháng","z":13,"l":18,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Năm","x":252,"y":111,"w":114,"h":34,"r":11},
+  {"x":294,"y":119,"w":30,"h":18,"c":"#103f43ff","t":"Năm","z":13,"l":18,"font":"BeVietnamPro_600SemiBold"},
+  {"x":19,"y":154,"w":100,"h":56,"c":"#103f43ff","t":"12 kg","z":41,"l":56,"sp":-1.23,"font":"BeVietnamPro_700Bold"},
+  {"x":22,"y":215,"w":217,"h":21,"c":"#51696bff","t":"rác đã thu gom trong 6 tháng","z":15,"l":21,"font":"BeVietnamPro_500Medium"},
+  {"n":"Biểu đồ thu gom","x":20,"y":266,"w":350,"h":213},
+  {"n":"Detail","x":20,"y":288,"w":350,"h":1,"c":"#d7e4deff"},
+  {"n":"Detail","x":20,"y":357,"w":350,"h":1,"c":"#d7e4deff"},
+  {"n":"Detail","x":20,"y":426,"w":350,"h":1,"c":"#d7e4deff"},
+  {"n":"Detail","x":28,"y":392,"w":40,"h":34,"c":"#abcdc1ff","r":8},
+  {"x":39.5,"y":440,"w":17,"h":18,"c":"#51696bff","t":"T7","z":13,"l":18,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Detail","x":86,"y":380,"w":40,"h":46,"c":"#abcdc1ff","r":8},
+  {"x":97,"y":440,"w":18,"h":18,"c":"#51696bff","t":"T8","z":13,"l":18,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Detail","x":144,"y":367,"w":40,"h":59,"c":"#abcdc1ff","r":8},
+  {"x":155,"y":440,"w":18,"h":18,"c":"#51696bff","t":"T9","z":13,"l":18,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Detail","x":202,"y":343,"w":40,"h":83,"c":"#abcdc1ff","r":8},
+  {"x":210,"y":440,"w":24,"h":18,"c":"#51696bff","t":"T10","z":13,"l":18,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Detail","x":260,"y":321,"w":40,"h":105,"c":"#abcdc1ff","r":8},
+  {"x":270,"y":440,"w":20,"h":18,"c":"#51696bff","t":"T11","z":13,"l":18,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Detail","x":318,"y":289,"w":40,"h":137,"c":"#006e69ff","r":8},
+  {"x":326.5,"y":440,"w":23,"h":18,"c":"#006e69ff","t":"T12","z":13,"l":18,"font":"BeVietnamPro_600SemiBold"},
+  {"x":319,"y":266,"w":38,"h":17,"c":"#006e69ff","t":"3,8 kg","z":12,"l":17,"font":"BeVietnamPro_700Bold"},
+  {"n":"Đỉnh thu gom","x":20,"y":478,"w":350,"h":50,"c":"#e1efe6ff","r":12},
+  {"x":67,"y":493,"w":203,"h":20,"c":"#103f43ff","t":"Tháng 12 thu gom nhiều nhất.","z":14,"l":20,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Lucide / waves · 0.468.0","x":34,"y":493,"w":20,"h":20,"c":"#344b52ff","icon":"Waves"},
+  {"n":"Báo cáo đã gửi","x":20,"y":548,"w":350,"h":54,"to":"s48"},
+  {"x":21,"y":563,"w":113,"h":21,"c":"#103f43ff","t":"Báo cáo đã gửi","z":15,"l":21,"font":"BeVietnamPro_500Medium"},
+  {"x":329,"y":563,"w":11,"h":21,"c":"#103f43ff","t":"3","z":15,"l":21,"font":"BeVietnamPro_700Bold"},
+  {"n":"Lucide / chevron-right · 0.468.0","x":353,"y":565,"w":16,"h":16,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Detail","x":22,"y":602,"w":346,"h":1,"c":"#d7e4deff"},
+  {"n":"Chiến dịch tham gia","x":20,"y":603,"w":350,"h":54,"to":"s61"},
+  {"x":21,"y":618,"w":148,"h":21,"c":"#103f43ff","t":"Chiến dịch tham gia","z":15,"l":21,"font":"BeVietnamPro_500Medium"},
+  {"x":330,"y":618,"w":10,"h":21,"c":"#103f43ff","t":"2","z":15,"l":21,"font":"BeVietnamPro_700Bold"},
+  {"n":"Lucide / chevron-right · 0.468.0","x":353,"y":620,"w":16,"h":16,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Detail","x":22,"y":657,"w":346,"h":1,"c":"#d7e4deff"},
+  {"n":"Rác đã xác minh","x":20,"y":658,"w":350,"h":54,"to":"s91"},
+  {"x":21,"y":673,"w":122,"h":21,"c":"#103f43ff","t":"Rác đã xác minh","z":15,"l":21,"font":"BeVietnamPro_500Medium"},
+  {"x":301,"y":673,"w":39,"h":21,"c":"#103f43ff","t":"12 kg","z":15,"l":21,"font":"BeVietnamPro_700Bold"},
+  {"n":"Lucide / chevron-right · 0.468.0","x":353,"y":675,"w":16,"h":16,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Tạo thẻ chia sẻ","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s98"},
+  {"x":138.5,"y":762,"w":113,"h":21,"c":"#ffffffff","t":"Tạo thẻ chia sẻ","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Lucide / arrow-right · 0.468.0","x":328,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"ArrowRight"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999,"to":"s91"},
+  {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#103f4333","r":99},
 ];
 
 export default function S97Screen() {
-  const router = useRouter();
-  const [period, setPeriod] = useState('6 tháng');
-  const maxVal = 3.8;
-
-  return (
-    <SafeScreen
-      footer={
-        <View style={styles.footer}>
-          <PrimaryButton label="Tạo thẻ chia sẻ" onPress={() => router.push('/s98')} />
-        </View>
-      }
-    >
-      <ScreenHeader title="Xu hướng tác động" />
-
-      <View style={styles.segment}>
-        {PERIODS.map((p) => {
-          const active = period === p;
-          return (
-            <TouchableOpacity
-              key={p}
-              style={[styles.segBtn, active && styles.segActive]}
-              onPress={() => setPeriod(p)}
-              activeOpacity={0.8}
-            >
-              <Text style={[styles.segText, active && styles.segTextActive]}>{p}</Text>
-            </TouchableOpacity>
-          );
-        })}
-      </View>
-
-      <View style={styles.heroStat}>
-        <Text style={styles.bigNum}>12 kg</Text>
-        <Text style={styles.bigSub}>rác đã thu gom trong {period.toLowerCase()}</Text>
-      </View>
-
-      <View style={styles.chartCard}>
-        <View style={styles.bars}>
-          {BARS.map((item) => {
-            const h = Math.max(18, Math.round((item.kg / maxVal) * 110));
-            const isCurrent = item.label === 'T12';
-            return (
-              <View key={item.label} style={styles.barCol}>
-                {isCurrent ? (
-                  <Text style={styles.barPeak}>3,8 kg</Text>
-                ) : (
-                  <Text style={styles.barSpacer}> </Text>
-                )}
-                <View
-                  style={[
-                    styles.bar,
-                    { height: h, backgroundColor: isCurrent ? COLORS.deepTeal : COLORS.mutedBar },
-                  ]}
-                />
-                <Text style={[styles.barLabel, isCurrent && styles.barLabelActive]}>
-                  {item.label}
-                </Text>
-              </View>
-            );
-          })}
-        </View>
-      </View>
-
-      <Text style={styles.highlight}>Tháng 12 thu gom nhiều nhất.</Text>
-
-      <View style={styles.summary}>
-        <ListRow title="Báo cáo đã gửi" value="3" showChevron={false} />
-        <ListRow title="Chiến dịch tham gia" value="2" showChevron={false} />
-        <ListRow title="Rác đã xác minh" value="12 kg" showChevron={false} showDivider={false} />
-      </View>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S97" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  segment: {
-    marginTop: 8,
-    flexDirection: 'row',
-    backgroundColor: COLORS.stone,
-    borderRadius: RADIUS.full,
-    padding: 4,
-  },
-  segBtn: { flex: 1, paddingVertical: 8, alignItems: 'center', borderRadius: RADIUS.full },
-  segActive: { backgroundColor: COLORS.deepTeal },
-  segText: { fontFamily: FONTS.bodyMedium, fontSize: 13, color: COLORS.textPrimary },
-  segTextActive: { color: COLORS.white, fontFamily: FONTS.bodySemiBold },
-  heroStat: { marginTop: 18 },
-  bigNum: { fontFamily: FONTS.headingBold, fontSize: 41, color: COLORS.textPrimary, lineHeight: 48 },
-  bigSub: { fontFamily: FONTS.bodyRegular, fontSize: 15, color: COLORS.textSecondary, marginTop: 4 },
-  chartCard: {
-    marginTop: 16,
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: RADIUS.card,
-    padding: 16,
-  },
-  bars: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', height: 154 },
-  barCol: { alignItems: 'center', flex: 1, gap: 6 },
-  barPeak: { fontFamily: FONTS.bodySemiBold, fontSize: 12, color: COLORS.oceanTeal },
-  barSpacer: { fontSize: 12 },
-  bar: { width: 24, borderRadius: 6 },
-  barLabel: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary },
-  barLabelActive: { fontFamily: FONTS.bodySemiBold, color: COLORS.oceanTeal },
-  highlight: {
-    fontFamily: FONTS.headingSemiBold,
-    fontSize: 14,
-    color: COLORS.textPrimary,
-    marginTop: 16,
-  },
-  summary: { marginTop: 8 },
-  footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
-});

@@ -15,7 +15,7 @@ export const IMAGES = {
 } as const;
 
 /**
- * Exact 20 original images exported directly from Figma (`02 · Biểu tượng & Hình ảnh` / High-Fi).
+ * Original images exported directly from Figma (`02 · Biểu tượng & Hình ảnh` / High-Fi).
  * Keyed by the first 12 characters of each Figma `imageHash` in `figma-assets-and-icons.json`.
  */
 export const FIGMA_IMAGES: Record<string, ImageSourcePropType> = {
@@ -39,4 +39,28 @@ export const FIGMA_IMAGES: Record<string, ImageSourcePropType> = {
   '9ec69295932f': require('../../assets/images/figma/fig_9ec69295932f.jpg'),
   '8e9b9b8482fa': require('../../assets/images/figma/fig_8e9b9b8482fa.jpg'),
   'be9d2740d11b': require('../../assets/images/figma/fig_be9d2740d11b.jpg'),
+  '4016d430e07d': require('../../assets/images/figma/fig_4016d430e07d.jpg'),
+  '7e641c706703': require('../../assets/images/figma/fig_7e641c706703.jpg'),
+  '3d4f6be8781e': require('../../assets/images/figma/fig_3d4f6be8781e.jpg'),
+  '641c5f33c9fb': require('../../assets/images/figma/fig_641c5f33c9fb.jpg'),
+  'e9e21ca30278': require('../../assets/images/figma/fig_e9e21ca30278.jpg'),
+  '1d2a477f764c': require('../../assets/images/figma/fig_1d2a477f764c.jpg'),
+  'd046cb5066ec': require('../../assets/images/figma/fig_d046cb5066ec.jpg'),
+  '0b920c95bdb8': require('../../assets/images/figma/fig_0b920c95bdb8.jpg'),
+  'e668d2321987': require('../../assets/images/figma/fig_e668d2321987.jpg'),
+  '1e96b7dcb8ed': require('../../assets/images/figma/fig_1e96b7dcb8ed.jpg'),
+  'e67d2af85864': require('../../assets/images/figma/fig_e67d2af85864.jpg'),
+  '21f3768194fe': require('../../assets/images/figma/fig_21f3768194fe.jpg'),
+  '141cb9f2fa33': require('../../assets/images/figma/fig_141cb9f2fa33.jpg'),
+  '63b31dc9b838': require('../../assets/images/figma/fig_63b31dc9b838.jpg'),
+  '02753b5cf562': require('../../assets/images/figma/fig_02753b5cf562.jpg'),
+  'fc70e48e0677': require('../../assets/images/figma/fig_fc70e48e0677.jpg'),
+  'e665deb84d16': require('../../assets/images/figma/fig_e665deb84d16.jpg'),
+  'ba328e358b81': require('../../assets/images/figma/fig_ba328e358b81.jpg'),
+  '7fe8195eec62': require('../../assets/images/figma/fig_7fe8195eec62.jpg'),
+  '8dc07f03ebe0': require('../../assets/images/figma/fig_8dc07f03ebe0.jpg'),
+  '7d72f17c0377': require('../../assets/images/figma/fig_7d72f17c0377.jpg'),
+  'e79667a5b408': require('../../assets/images/figma/fig_e79667a5b408.jpg'),
+  'dc57fca20201': require('../../assets/images/figma/fig_dc57fca20201.jpg'),
+  'ef9717548af4': require('../../assets/images/figma/fig_ef9717548af4.jpg'),
 };

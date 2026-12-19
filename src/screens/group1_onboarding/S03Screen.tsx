@@ -1,143 +1,41 @@
-import React, { useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useRouter } from 'expo-router';
-import { PrimaryButton, SafeScreen, ScreenHeader } from '@/components';
-import { IMAGES } from '@/data/images';
-import { USER } from '@/data/mockData';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
+import React from 'react';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
+
+// Figma 6:90 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Journal · S03","x":0,"y":0,"w":390,"h":844,"c":"#fcfdfbff"},
+  {"n":"Bờ biển · Pexels 5560869","x":0,"y":96,"w":390,"h":128,"image":"4016d430e07d","gradient":[[0,"#04242cc7"],[1,"#05263252"]]},
+  {"n":"Quay lại","x":19,"y":49,"w":44,"h":44,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":22,"to":"BACK"},
+  {"n":"Icon / ChevronLeft","x":31,"y":61,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"x":143.5,"y":60,"w":103,"h":23,"c":"#103f43ff","t":"BLUEGUARD","z":16,"l":23,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
+  {"x":22,"y":126,"w":224,"h":37,"c":"#ffffffff","t":"Mừng bạn trở lại","z":29,"l":37,"sp":-0.87,"font":"BeVietnamPro_700Bold"},
+  {"x":23,"y":179,"w":284,"h":22,"c":"#ffffffff","t":"Đăng nhập để xem hoạt động của bạn.","z":15,"l":22,"font":"BeVietnamPro_400Regular"},
+  {"x":22,"y":244,"w":39,"h":21,"c":"#103f43ff","t":"Email","z":14,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Email","x":20,"y":273,"w":350,"h":56,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":13},
+  {"x":36,"y":289,"w":143,"h":22,"c":"#526b6aff","t":"alex@blueguard.vn","z":15,"l":22,"font":"BeVietnamPro_500Medium"},
+  {"x":22,"y":354,"w":65,"h":21,"c":"#103f43ff","t":"Mật khẩu","z":14,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Mật khẩu","x":20,"y":383,"w":350,"h":56,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":13},
+  {"x":36,"y":399,"w":84,"h":22,"c":"#526b6aff","t":"••••••••••","z":15,"l":22,"font":"BeVietnamPro_500Medium"},
+  {"x":324,"y":400,"w":29,"h":19,"c":"#006e69ff","t":"Hiện","z":13,"l":19,"font":"BeVietnamPro_600SemiBold"},
+  {"x":254,"y":463,"w":113,"h":21,"c":"#006e69ff","t":"Quên mật khẩu?","z":14,"l":21,"to":"s05","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Đăng nhập","x":20,"y":517,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s21"},
+  {"x":154,"y":533,"w":82,"h":22,"c":"#ffffffff","t":"Đăng nhập","z":15,"l":22,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Surface","x":22,"y":621,"w":346,"h":1,"c":"#d1e1d9ff"},
+  {"n":"Tài khoản liên kết","x":119,"y":609,"w":152,"h":26,"c":"#f9f8f2ff"},
+  {"x":140,"y":612,"w":110,"h":19,"c":"#526b6aff","t":"Hoặc tiếp tục với","z":13,"l":19,"align":"CENTER","font":"BeVietnamPro_500Medium"},
+  {"n":"Google","x":20,"y":652,"w":170,"h":51,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":14,"to":"s21"},
+  {"n":"Icon / Google","x":60,"y":667,"w":20,"h":20,"c":"#ffc107ff"},
+  {"x":90,"y":667,"w":51,"h":21,"c":"#103f43ff","t":"Google","z":14,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Apple","x":200,"y":652,"w":170,"h":51,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":14,"to":"s21"},
+  {"n":"Icon / Apple","x":240,"y":667,"w":20,"h":20,"c":"#1c2e31ff"},
+  {"x":270,"y":667,"w":42,"h":21,"c":"#103f43ff","t":"Apple","z":14,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Chưa có tài khoản?  Đăng ký","x":20,"y":754,"w":350,"h":46,"to":"s04"},
+  {"x":95.5,"y":766,"w":199,"h":21,"c":"#006e69ff","t":"Chưa có tài khoản?  Đăng ký","z":14,"l":21,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#1c2e3133","r":99},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+];
 
 export default function S03Screen() {
-  const router = useRouter();
-  const [email, setEmail] = useState(USER.email);
-  const [password, setPassword] = useState('••••••••••');
-  const [showPassword, setShowPassword] = useState(false);
-
-  return (
-    <SafeScreen>
-      <ScreenHeader title="BLUEGUARD" />
-
-      <View style={styles.banner}>
-        <Image source={IMAGES.beachClean} style={styles.bannerImg} resizeMode="cover" />
-        <View style={styles.bannerScrim} />
-        <Text style={styles.h1}>Mừng bạn trở lại</Text>
-        <Text style={styles.sub}>Đăng nhập để xem hoạt động của bạn.</Text>
-      </View>
-
-      <View style={styles.form}>
-        <View style={styles.field}>
-          <Text style={styles.label}>Email</Text>
-          <TextInput
-            value={email}
-            onChangeText={setEmail}
-            style={styles.input}
-            keyboardType="email-address"
-            autoCapitalize="none"
-          />
-        </View>
-
-        <View style={styles.field}>
-          <Text style={styles.label}>Mật khẩu</Text>
-          <View style={styles.passwordWrap}>
-            <TextInput
-              value={password}
-              onChangeText={setPassword}
-              style={styles.passwordInput}
-              secureTextEntry={!showPassword}
-            />
-            <Pressable onPress={() => setShowPassword((v) => !v)} hitSlop={8}>
-              <Text style={styles.toggleText}>{showPassword ? 'Ẩn' : 'Hiện'}</Text>
-            </Pressable>
-          </View>
-        </View>
-
-        <Pressable style={styles.forgot} onPress={() => router.push('/s05')}>
-          <Text style={styles.forgotText}>Quên mật khẩu?</Text>
-        </Pressable>
-
-        <PrimaryButton label="Đăng nhập" onPress={() => router.push('/s08')} />
-
-        <View style={styles.dividerRow}>
-          <View style={styles.line} />
-          <Text style={styles.orText}>Hoặc tiếp tục với</Text>
-          <View style={styles.line} />
-        </View>
-
-        <View style={styles.ssoRow}>
-          <PrimaryButton
-            label="Google"
-            variant="secondary"
-            onPress={() => router.push('/s08')}
-            style={{ flex: 1 }}
-          />
-          <PrimaryButton
-            label="Apple"
-            variant="secondary"
-            onPress={() => router.push('/s08')}
-            style={{ flex: 1 }}
-          />
-        </View>
-
-        <Pressable style={styles.bottomLink} onPress={() => router.push('/s04')}>
-          <Text style={styles.bottomText}>
-            Chưa có tài khoản?  <Text style={styles.bottomBold}>Đăng ký</Text>
-          </Text>
-        </Pressable>
-      </View>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S03" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  banner: {
-    height: 128,
-    borderRadius: RADIUS.card,
-    overflow: 'hidden',
-    padding: 20,
-    justifyContent: 'flex-end',
-    marginBottom: 22,
-  },
-  bannerImg: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, width: '100%', height: '100%' },
-  bannerScrim: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(16, 63, 67, 0.56)' },
-  h1: { fontFamily: FONTS.headingBold, fontSize: 29, color: COLORS.white },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 15, color: 'rgba(255,255,255,0.92)', marginTop: 4 },
-  form: { gap: 16 },
-  field: { gap: 6 },
-  label: { fontFamily: FONTS.headingSemiBold, fontSize: 14, color: COLORS.textPrimary },
-  input: {
-    height: 50,
-    borderRadius: RADIUS.input,
-    borderWidth: 1,
-    borderColor: COLORS.inputBorder,
-    backgroundColor: COLORS.white,
-    paddingHorizontal: 14,
-    fontFamily: FONTS.bodyRegular,
-    fontSize: 15,
-    color: COLORS.textPrimary,
-  },
-  passwordWrap: {
-    height: 50,
-    borderRadius: RADIUS.input,
-    borderWidth: 1,
-    borderColor: COLORS.inputBorder,
-    backgroundColor: COLORS.white,
-    paddingHorizontal: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  passwordInput: {
-    flex: 1,
-    fontFamily: FONTS.bodyRegular,
-    fontSize: 15,
-    color: COLORS.textPrimary,
-  },
-  toggleText: { fontFamily: FONTS.headingSemiBold, fontSize: 13, color: COLORS.oceanTeal },
-  forgot: { alignSelf: 'flex-end' },
-  forgotText: { fontFamily: FONTS.headingSemiBold, fontSize: 14, color: COLORS.oceanTeal },
-  dividerRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginVertical: 6 },
-  line: { flex: 1, height: 1, backgroundColor: COLORS.border },
-  orText: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary },
-  ssoRow: { flexDirection: 'row', gap: 12 },
-  bottomLink: { alignItems: 'center', paddingVertical: 12 },
-  bottomText: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary },
-  bottomBold: { fontFamily: FONTS.headingBold, color: COLORS.oceanTeal },
-});

@@ -1,171 +1,38 @@
-import React, { useState } from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
-import { CheckCircle2 } from 'lucide-react-native';
-import { SafeScreen, ScreenHeader, PrimaryButton } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
-import { IMAGES } from '@/data/images';
+import React from 'react';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
-const OPTIONS = [
-  {
-    id: 'A',
-    label: 'Giữ người nổi ngang và tránh để chân vịt chạm rạn.',
-    correct: true,
-  },
-  {
-    id: 'B',
-    label: 'Đứng nghỉ trên một nhánh san hô cứng.',
-    correct: false,
-  },
-  {
-    id: 'C',
-    label: 'Nhặt vài mảnh san hô nhỏ để mang về.',
-    correct: false,
-  },
+// Figma 30:1100 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 86","x":0,"y":0,"w":390,"h":844,"c":"#f1f6faff"},
+  {"n":"Bờ biển · Pexels 7001712","x":0,"y":98,"w":390,"h":186,"image":"e79667a5b408","gradient":[[0,"#04242cc7"],[1,"#05263296"]]},
+  {"x":142,"y":59,"w":106,"h":24,"c":"#103f43ff","t":"Trắc nghiệm","z":17,"l":24,"align":"CENTER","font":"BeVietnamPro_700Bold"},
+  {"n":"Đã lưu","x":300,"y":50,"w":74,"h":44,"to":"s81"},
+  {"x":329,"y":62,"w":42,"h":19,"c":"#006e69ff","t":"Đã lưu","z":13,"l":19,"align":"RIGHT","font":"BeVietnamPro_600SemiBold"},
+  {"x":20,"y":119,"w":69,"h":21,"c":"#ffffffff","t":"Câu 3 / 3","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":302,"y":117,"w":67,"h":20,"c":"#ffffffff","t":"+30 điểm","z":14,"l":20,"align":"RIGHT","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Detail","x":20,"y":155,"w":350,"h":7,"c":"#d0e2dbff","r":4},
+  {"n":"Detail","x":20,"y":155,"w":350,"h":7,"c":"#006e69ff","r":4},
+  {"x":20,"y":183,"w":349,"h":1,"c":"#ffffffff","t":"Khi bơi gần rạn, cách nào giúp bảo vệ san hô?","z":23,"l":33,"sp":-0.69,"font":"BeVietnamPro_700Bold"},
+  {"n":"Lựa chọn A","x":20,"y":307,"w":350,"h":94,"c":"#daeee5ff","b":"#006e69ff","bw":1,"r":16,"to":"s81"},
+  {"x":38,"y":339,"w":14,"h":26,"c":"#006e69ff","t":"A","z":18,"l":26,"font":"BeVietnamPro_700Bold"},
+  {"x":75,"y":330,"w":270,"h":1,"c":"#103f43ff","t":"Giữ người nổi ngang và tránh để chân vịt chạm rạn.","z":15,"l":21,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lựa chọn B","x":20,"y":417,"w":350,"h":94,"c":"#ffffffff","b":"#d8e3ddff","bw":1,"r":16,"to":"s84"},
+  {"x":38,"y":449,"w":13,"h":26,"c":"#006e69ff","t":"B","z":18,"l":26,"font":"BeVietnamPro_700Bold"},
+  {"x":75,"y":440,"w":270,"h":1,"c":"#103f43ff","t":"Đứng nghỉ trên một nhánh san hô cứng.","z":15,"l":21,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lựa chọn C","x":20,"y":527,"w":350,"h":94,"c":"#ffffffff","b":"#d8e3ddff","bw":1,"r":16,"to":"s84"},
+  {"x":38,"y":559,"w":15,"h":26,"c":"#006e69ff","t":"C","z":18,"l":26,"font":"BeVietnamPro_700Bold"},
+  {"x":75,"y":550,"w":270,"h":1,"c":"#103f43ff","t":"Nhặt vài mảnh san hô nhỏ để mang về.","z":15,"l":21,"font":"BeVietnamPro_500Medium"},
+  {"x":118,"y":668,"w":154,"h":20,"c":"#006e69ff","t":"Xem lại bài hướng dẫn","z":14,"l":20,"align":"CENTER","to":"s84","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Kiểm tra đáp án","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s81"},
+  {"x":135.5,"y":762,"w":119,"h":21,"c":"#ffffffff","t":"Kiểm tra đáp án","z":15,"l":21,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Lucide / check","x":329,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"Check"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999,"to":"s84"},
+  {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#103f4333","r":99},
 ];
 
 export default function S86Screen() {
-  const router = useRouter();
-  const [selected, setSelected] = useState<string>('A');
-  const [checked, setChecked] = useState(false);
-
-  const handleCheck = () => {
-    if (!checked) {
-      setChecked(true);
-    } else {
-      router.push('/s81');
-    }
-  };
-
-  return (
-    <SafeScreen
-      footer={
-        <View style={styles.footer}>
-          <PrimaryButton
-            label={checked ? 'Hoàn thành' : 'Kiểm tra đáp án'}
-            onPress={handleCheck}
-          />
-        </View>
-      }
-    >
-      <ScreenHeader
-        title="Trắc nghiệm"
-        rightLabel="Đã lưu"
-        onRightPress={() => router.push('/s81')}
-      />
-
-      <View style={styles.heroCard}>
-        <Image source={IMAGES.oceanCover} style={styles.heroImg} />
-        <View style={styles.scrim} />
-        <View style={styles.heroContent}>
-          <View style={styles.heroTop}>
-            <Text style={styles.heroMeta}>Câu 3 / 3</Text>
-            <Text style={styles.heroPoints}>+30 điểm</Text>
-          </View>
-          <Text style={styles.question}>
-            Khi bơi gần rạn, cách nào giúp bảo vệ san hô?
-          </Text>
-        </View>
-      </View>
-
-      <View style={styles.list}>
-        {OPTIONS.map((opt) => {
-          const active = selected === opt.id;
-          const isCorrect = checked && active && opt.correct;
-          return (
-            <TouchableOpacity
-              key={opt.id}
-              style={[
-                styles.card,
-                active && styles.cardActive,
-                isCorrect && styles.cardCorrect,
-              ]}
-              onPress={() => {
-                setSelected(opt.id);
-                setChecked(false);
-              }}
-              activeOpacity={0.85}
-            >
-              <Text style={styles.letter}>{opt.id}</Text>
-              <Text style={styles.cardText}>{opt.label}</Text>
-              {isCorrect && <CheckCircle2 size={20} color={COLORS.success} />}
-            </TouchableOpacity>
-          );
-        })}
-      </View>
-
-      <TouchableOpacity
-        style={styles.guideLink}
-        onPress={() => router.push('/s84')}
-        activeOpacity={0.7}
-      >
-        <Text style={styles.guideLinkText}>Xem lại bài hướng dẫn</Text>
-      </TouchableOpacity>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S86" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  heroCard: {
-    marginTop: 6,
-    height: 186,
-    borderRadius: RADIUS.hero,
-    overflow: 'hidden',
-    position: 'relative',
-  },
-  heroImg: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-  },
-  scrim: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    backgroundColor: 'rgba(16, 63, 67, 0.52)',
-  },
-  heroContent: {
-    flex: 1,
-    padding: 20,
-    justifyContent: 'space-between',
-  },
-  heroTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  heroMeta: { fontFamily: FONTS.bodySemiBold, fontSize: 15, color: COLORS.white },
-  heroPoints: { fontFamily: FONTS.bodySemiBold, fontSize: 14, color: COLORS.white },
-  question: {
-    fontFamily: FONTS.headingBold,
-    fontSize: 23,
-    color: COLORS.white,
-    lineHeight: 30,
-  },
-  list: { marginTop: 20, gap: 12 },
-  card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: RADIUS.card,
-    padding: 16,
-  },
-  cardActive: { borderColor: COLORS.deepTeal, borderWidth: 1.5 },
-  cardCorrect: { backgroundColor: COLORS.mintSoft, borderColor: COLORS.oceanTeal },
-  letter: { fontFamily: FONTS.headingBold, fontSize: 18, color: COLORS.oceanTeal, width: 22 },
-  cardText: {
-    flex: 1,
-    fontFamily: FONTS.bodyMedium,
-    fontSize: 15,
-    color: COLORS.textPrimary,
-    lineHeight: 21,
-  },
-  guideLink: { alignItems: 'center', marginTop: 20, paddingVertical: 8 },
-  guideLinkText: { fontFamily: FONTS.bodySemiBold, fontSize: 14, color: COLORS.oceanTeal },
-  footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
-});

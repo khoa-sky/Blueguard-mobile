@@ -1,91 +1,59 @@
-import React, { useState } from 'react';
-import { View, Text, Image, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
-import { Globe, Database } from 'lucide-react-native';
-import { SafeScreen, ScreenHeader, ListRow, Toggle, PrimaryButton } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
-import { IMAGES } from '@/data/images';
+import React from 'react';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
+
+// Figma 30:1612 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 100","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
+  {"x":114,"y":59,"w":162,"h":24,"c":"#103f43ff","t":"Tùy chọn tài khoản","z":17,"l":24,"font":"BeVietnamPro_700Bold"},
+  {"n":"Thông tin cá nhân","x":20,"y":111,"w":350,"h":86,"c":"#dfefe7ff","r":18},
+  {"n":"Avatar · Dang Hong · Pexels 28942228","x":34,"y":125,"w":58,"h":58,"r":29,"image":"9ec69295932f"},
+  {"x":107,"y":129,"w":113,"h":25,"c":"#103f43ff","t":"Alex Nguyễn","z":18,"l":25,"font":"BeVietnamPro_700Bold"},
+  {"x":107,"y":158,"w":110,"h":18,"c":"#51696bff","t":"Mỹ Khê, Đà Nẵng","z":13,"l":18,"font":"BeVietnamPro_500Medium"},
+  {"x":21,"y":229,"w":255,"h":25,"c":"#103f43ff","t":"Quyền riêng tư và thông báo","z":18,"l":25,"font":"BeVietnamPro_700Bold"},
+  {"n":"Báo cáo ẩn danh","x":20,"y":272,"w":350,"h":75},
+  {"x":55,"y":284,"w":126,"h":21,"c":"#103f43ff","t":"Báo cáo ẩn danh","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":55,"y":310,"w":176,"h":17,"c":"#51696bff","t":"Ẩn tên trên báo cáo công khai","z":12,"l":17,"font":"BeVietnamPro_400Regular"},
+  {"n":"Detail","x":322,"y":293,"w":47,"h":28,"c":"#006e69ff","r":14},
+  {"n":"Detail","x":343,"y":296,"w":22,"h":22,"c":"#ffffffff","r":11},
+  {"n":"Lucide / shield-check · 0.468.0","x":22,"y":298,"w":20,"h":20,"c":"#344b52ff","icon":"ShieldCheck"},
+  {"n":"Detail","x":55,"y":346,"w":315,"h":1,"c":"#d7e4deff"},
+  {"n":"Điểm rác gần Mỹ Khê","x":20,"y":349,"w":350,"h":75},
+  {"x":55,"y":361,"w":157,"h":21,"c":"#103f43ff","t":"Điểm rác gần Mỹ Khê","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":55,"y":387,"w":189,"h":17,"c":"#51696bff","t":"Nhận thông báo khi có điểm mới","z":12,"l":17,"font":"BeVietnamPro_400Regular"},
+  {"n":"Detail","x":322,"y":370,"w":47,"h":28,"c":"#006e69ff","r":14},
+  {"n":"Detail","x":343,"y":373,"w":22,"h":22,"c":"#ffffffff","r":11},
+  {"n":"Lucide / bell · 0.468.0","x":22,"y":375,"w":20,"h":20,"c":"#344b52ff","icon":"Bell"},
+  {"n":"Detail","x":55,"y":423,"w":315,"h":1,"c":"#d7e4deff"},
+  {"n":"Lưu nháp ngoại tuyến","x":20,"y":426,"w":350,"h":75},
+  {"x":55,"y":438,"w":160,"h":21,"c":"#103f43ff","t":"Lưu nháp ngoại tuyến","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":55,"y":464,"w":160,"h":17,"c":"#51696bff","t":"Giữ báo cáo khi mất kết nối","z":12,"l":17,"font":"BeVietnamPro_400Regular"},
+  {"n":"Detail","x":322,"y":447,"w":47,"h":28,"c":"#006e69ff","r":14},
+  {"n":"Detail","x":343,"y":450,"w":22,"h":22,"c":"#ffffffff","r":11},
+  {"n":"Lucide / file-text · 0.468.0","x":22,"y":452,"w":20,"h":20,"c":"#344b52ff","icon":"FileText"},
+  {"n":"Detail","x":55,"y":500,"w":315,"h":1,"c":"#d7e4deff"},
+  {"x":21,"y":532,"w":159,"h":25,"c":"#103f43ff","t":"Hiển thị và dữ liệu","z":18,"l":25,"font":"BeVietnamPro_700Bold"},
+  {"n":"Ngôn ngữ và trợ năng","x":20,"y":572,"w":350,"h":68,"to":"s02"},
+  {"x":60,"y":585,"w":159,"h":21,"c":"#103f43ff","t":"Ngôn ngữ và trợ năng","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":60,"y":609,"w":60,"h":17,"c":"#51696bff","t":"Tiếng Việt","z":12,"l":17,"font":"BeVietnamPro_400Regular"},
+  {"n":"Lucide / book-open · 0.468.0","x":23,"y":595,"w":22,"h":22,"c":"#344b52ff","icon":"BookOpen"},
+  {"n":"Lucide / chevron-right · 0.468.0","x":350,"y":597,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Detail","x":60,"y":640,"w":310,"h":1,"c":"#d7e4deff"},
+  {"n":"Dữ liệu báo cáo","x":20,"y":642,"w":350,"h":68,"to":"s50"},
+  {"x":60,"y":655,"w":116,"h":21,"c":"#103f43ff","t":"Dữ liệu báo cáo","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":60,"y":679,"w":155,"h":17,"c":"#51696bff","t":"Xem bản nháp trên thiết bị","z":12,"l":17,"font":"BeVietnamPro_400Regular"},
+  {"n":"Lucide / file-text · 0.468.0","x":23,"y":665,"w":22,"h":22,"c":"#344b52ff","icon":"FileText"},
+  {"n":"Lucide / chevron-right · 0.468.0","x":350,"y":667,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Detail","x":60,"y":710,"w":310,"h":1,"c":"#d7e4deff"},
+  {"n":"Đăng xuất","x":20,"y":745,"w":350,"h":50,"c":"#f8e9e1ff","r":15,"to":"s03"},
+  {"x":166,"y":760,"w":78,"h":21,"c":"#983f2cff","t":"Đăng xuất","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Lucide / log-out · 0.468.0","x":136,"y":760,"w":20,"h":20,"c":"#a83b36ff","icon":"LogOut"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999,"to":"s99"},
+  {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#103f4333","r":99},
+];
 
 export default function S100Screen() {
-  const router = useRouter();
-  const [anonymous, setAnonymous] = useState(true);
-  const [nearbyAlert, setNearbyAlert] = useState(true);
-  const [offlineDraft, setOfflineDraft] = useState(true);
-
-  return (
-    <SafeScreen
-      footer={
-        <View style={styles.footer}>
-          <PrimaryButton
-            label="Đăng xuất"
-            variant="dangerSoft"
-            onPress={() => router.replace('/s01')}
-          />
-        </View>
-      }
-    >
-      <ScreenHeader title="Tùy chọn tài khoản" />
-
-      <View style={styles.mintCard}>
-        <Image source={IMAGES.avatarAlex} style={styles.avatar} />
-        <View style={styles.mintBody}>
-          <Text style={styles.name}>Alex Nguyễn</Text>
-          <Text style={styles.sub}>Mỹ Khê, Đà Nẵng</Text>
-        </View>
-      </View>
-
-      <Text style={styles.section}>Quyền riêng tư và thông báo</Text>
-      <ListRow
-        title="Báo cáo ẩn danh"
-        subtitle="Ẩn tên trên báo cáo công khai"
-        rightElement={<Toggle value={anonymous} onValueChange={setAnonymous} />}
-        showChevron={false}
-      />
-      <ListRow
-        title="Điểm rác gần Mỹ Khê"
-        subtitle="Nhận thông báo khi có điểm mới"
-        rightElement={<Toggle value={nearbyAlert} onValueChange={setNearbyAlert} />}
-        showChevron={false}
-      />
-      <ListRow
-        title="Lưu nháp ngoại tuyến"
-        subtitle="Giữ báo cáo khi mất kết nối"
-        rightElement={<Toggle value={offlineDraft} onValueChange={setOfflineDraft} />}
-        showChevron={false}
-      />
-
-      <Text style={styles.section}>Hiển thị và dữ liệu</Text>
-      <ListRow
-        title="Ngôn ngữ và trợ năng"
-        subtitle="Tiếng Việt"
-        leftIcon={<Globe size={19} color={COLORS.iconSlate} />}
-        onPress={() => router.push('/s02')}
-      />
-      <ListRow
-        title="Dữ liệu báo cáo"
-        subtitle="Xem bản nháp trên thiết bị"
-        leftIcon={<Database size={19} color={COLORS.iconSlate} />}
-        onPress={() => router.push('/s50')}
-        showDivider={false}
-      />
-    </SafeScreen>
-  );
+  return <DesignScreen id="S100" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  mintCard: {
-    marginTop: 8,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
-    backgroundColor: COLORS.mintSurface,
-    borderRadius: RADIUS.hero,
-    padding: 16,
-  },
-  avatar: { width: 58, height: 58, borderRadius: 29 },
-  mintBody: { flex: 1 },
-  name: { fontFamily: FONTS.headingBold, fontSize: 18, color: COLORS.textPrimary },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary, marginTop: 2 },
-  section: { fontFamily: FONTS.headingBold, fontSize: 18, color: COLORS.textPrimary, marginTop: 22, marginBottom: 4 },
-  footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
-});

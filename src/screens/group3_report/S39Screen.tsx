@@ -1,157 +1,57 @@
-﻿import React, { useState } from 'react';
-import { ScrollView, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
-import { Check } from 'lucide-react-native';
-import { SafeScreen, ScreenHeader, StepProgress, PrimaryButton } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
+import React from 'react';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
-const AMOUNTS = [
-  { id: 'small', title: 'Ít', sub: 'Dưới 2 kg' },
-  { id: 'medium', title: 'Vừa', sub: '2 – 10 kg' },
-  { id: 'large', title: 'Nhiều', sub: 'Trên 10 kg' },
-];
-
-const CONTEXT_ITEMS = [
-  { id: 'wave', title: 'Sát mép sóng', sub: 'Thủy triều có thể cuốn rác đi' },
-  { id: 'grabber', title: 'Cần dụng cụ gắp', sub: 'Rác mắc trong kẽ đá hoặc bụi cây' },
-  { id: 'sharp', title: 'Có vật sắc nhọn', sub: 'Kim loại gỉ, mảnh kính hoặc kim tiêm' },
+// Figma 19:770 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 39","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
+  {"x":151,"y":59,"w":88,"h":24,"c":"#103f43ff","t":"Bước 3 / 5","z":17,"l":24,"align":"CENTER","sp":-0.102,"font":"BeVietnamPro_700Bold"},
+  {"n":"Divider","x":20,"y":103,"w":65,"h":4,"c":"#006e69ff","r":2},
+  {"n":"Divider","x":91,"y":103,"w":65,"h":4,"c":"#006e69ff","r":2},
+  {"n":"Divider","x":162,"y":103,"w":65,"h":4,"c":"#006e69ff","r":2},
+  {"n":"Divider","x":233,"y":103,"w":65,"h":4,"c":"#d6e1dbff","r":2},
+  {"n":"Divider","x":304,"y":103,"w":65,"h":4,"c":"#d6e1dbff","r":2},
+  {"x":20,"y":138,"w":226,"h":36,"c":"#103f43ff","t":"Có bao nhiêu rác?","z":26,"l":36,"sp":-0.78,"font":"BeVietnamPro_700Bold"},
+  {"x":21,"y":184,"w":348,"h":21,"c":"#526a6cff","t":"Ước lượng để đội dọn biển chuẩn bị dụng cụ.","z":14,"l":21,"sp":-0.084,"font":"BeVietnamPro_400Regular"},
+  {"n":"Dưới 2 kg","x":20,"y":231,"w":112,"h":122,"c":"#eaefe9ff","r":16},
+  {"n":"Lucide / trash-2","x":64,"y":246,"w":24,"h":24,"c":"#344b52ff","icon":"Trash2"},
+  {"x":69.5,"y":280,"w":13,"h":24,"c":"#103f43ff","t":"Ít","z":17,"l":24,"align":"CENTER","sp":-0.102,"font":"BeVietnamPro_700Bold"},
+  {"x":46.5,"y":313,"w":59,"h":18,"c":"#526a6cff","t":"Dưới 2 kg","z":13,"l":18,"align":"CENTER","sp":-0.078,"font":"BeVietnamPro_500Medium"},
+  {"n":"2 – 10 kg","x":139,"y":231,"w":112,"h":122,"c":"#103f43ff","r":16},
+  {"n":"Lucide / trash-2","x":183,"y":246,"w":24,"h":24,"c":"#ffffffff","icon":"Trash2"},
+  {"x":178,"y":280,"w":34,"h":24,"c":"#ffffffff","t":"Vừa","z":17,"l":24,"align":"CENTER","sp":-0.102,"font":"BeVietnamPro_700Bold"},
+  {"x":167,"y":313,"w":56,"h":18,"c":"#c9eee0ff","t":"2 – 10 kg","z":13,"l":18,"align":"CENTER","sp":-0.078,"font":"BeVietnamPro_500Medium"},
+  {"n":"Trên 10 kg","x":258,"y":231,"w":112,"h":122,"c":"#eaefe9ff","r":16},
+  {"n":"Lucide / trash-2","x":302,"y":246,"w":24,"h":24,"c":"#344b52ff","icon":"Trash2"},
+  {"x":289.5,"y":280,"w":49,"h":24,"c":"#103f43ff","t":"Nhiều","z":17,"l":24,"align":"CENTER","sp":-0.102,"font":"BeVietnamPro_700Bold"},
+  {"x":282.5,"y":313,"w":63,"h":18,"c":"#526a6cff","t":"Trên 10 kg","z":13,"l":18,"align":"CENTER","sp":-0.078,"font":"BeVietnamPro_500Medium"},
+  {"x":20,"y":388,"w":142,"h":27,"c":"#103f43ff","t":"Tại hiện trường","z":19,"l":27,"sp":-0.114,"font":"BeVietnamPro_700Bold"},
+  {"n":"Sát mép sóng","x":20,"y":425,"w":350,"h":70},
+  {"n":"Lucide / waves","x":21,"y":449,"w":22,"h":22,"c":"#344b52ff","icon":"Waves"},
+  {"x":57,"y":437,"w":101,"h":21,"c":"#103f43ff","t":"Sát mép sóng","z":15,"l":21,"sp":-0.09,"font":"BeVietnamPro_600SemiBold"},
+  {"x":57,"y":462,"w":180,"h":18,"c":"#526a6cff","t":"Thủy triều có thể cuốn rác đi","z":13,"l":18,"sp":-0.078,"font":"BeVietnamPro_400Regular"},
+  {"n":"Divider","x":57,"y":495,"w":313,"h":1,"c":"#d6e1dbff"},
+  {"n":"Cần dụng cụ gắp","x":20,"y":502,"w":350,"h":70},
+  {"n":"Lucide / check","x":21,"y":526,"w":22,"h":22,"c":"#000000ff","icon":"Check"},
+  {"x":57,"y":514,"w":125,"h":21,"c":"#103f43ff","t":"Cần dụng cụ gắp","z":15,"l":21,"sp":-0.09,"font":"BeVietnamPro_600SemiBold"},
+  {"x":57,"y":539,"w":214,"h":18,"c":"#526a6cff","t":"Rác mắc trong kẽ đá hoặc bụi cây","z":13,"l":18,"sp":-0.078,"font":"BeVietnamPro_400Regular"},
+  {"n":"Divider","x":57,"y":572,"w":313,"h":1,"c":"#d6e1dbff"},
+  {"n":"Có vật sắc nhọn","x":20,"y":579,"w":350,"h":70,"to":"s16"},
+  {"n":"Lucide / info","x":21,"y":603,"w":22,"h":22,"c":"#a83b36ff","icon":"Info"},
+  {"x":57,"y":591,"w":119,"h":21,"c":"#103f43ff","t":"Có vật sắc nhọn","z":15,"l":21,"sp":-0.09,"font":"BeVietnamPro_600SemiBold"},
+  {"x":57,"y":616,"w":226,"h":18,"c":"#526a6cff","t":"Kim loại gỉ, mảnh kính hoặc kim tiêm","z":13,"l":18,"sp":-0.078,"font":"BeVietnamPro_400Regular"},
+  {"n":"Lucide / chevron-right","x":353,"y":605.5,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Divider","x":57,"y":649,"w":313,"h":1,"c":"#d6e1dbff"},
+  {"x":22,"y":684,"w":211,"h":20,"c":"#006e69ff","t":"Hướng dẫn an toàn tại bãi biển","z":14,"l":20,"sp":-0.084,"to":"s16","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Xác nhận vị trí","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s40"},
+  {"x":141.5,"y":762,"w":107,"h":21,"c":"#ffffffff","t":"Xác nhận vị trí","z":15,"l":21,"align":"CENTER","sp":-0.09,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Lucide / map-pin","x":329,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"MapPin"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999,"to":"BACK"},
+  {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#103f4333","r":99},
 ];
 
 export default function S39Screen() {
-  const router = useRouter();
-  const [amount, setAmount] = useState('medium');
-  const [contexts, setContexts] = useState<string[]>(['wave']);
-
-  const toggleContext = (id: string) => {
-    setContexts((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  };
-
-  return (
-    <SafeScreen>
-      <ScreenHeader title="Bước 3 / 5" />
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        <StepProgress current={3} total={5} />
-
-        <Text style={styles.title}>Có bao nhiêu rác?</Text>
-        <Text style={styles.sub}>Ước lượng để đội dọn biển chuẩn bị dụng cụ.</Text>
-
-        <View style={styles.amountRow}>
-          {AMOUNTS.map((item) => {
-            const active = amount === item.id;
-            return (
-              <TouchableOpacity
-                key={item.id}
-                style={[styles.amountCard, active && styles.amountCardActive]}
-                onPress={() => setAmount(item.id)}
-                activeOpacity={0.85}
-              >
-                <Text style={[styles.amountTitle, active && styles.amountTitleActive]}>
-                  {item.title}
-                </Text>
-                <Text style={[styles.amountSub, active && styles.amountSubActive]}>
-                  {item.sub}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-
-        <Text style={styles.sectionTitle}>Tại hiện trường</Text>
-        <View style={styles.list}>
-          {CONTEXT_ITEMS.map((item) => {
-            const active = contexts.includes(item.id);
-            return (
-              <TouchableOpacity
-                key={item.id}
-                style={[styles.card, active && styles.cardActive]}
-                onPress={() => toggleContext(item.id)}
-                activeOpacity={0.85}
-              >
-                <View style={styles.cardBody}>
-                  <Text style={styles.cardTitle}>{item.title}</Text>
-                  <Text style={styles.cardSub}>{item.sub}</Text>
-                </View>
-                <View style={[styles.check, active && styles.checkActive]}>
-                  {active && <Check size={14} color={COLORS.white} />}
-                </View>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-
-        <TouchableOpacity
-          style={styles.safetyLink}
-          onPress={() => router.push('/s16')}
-          activeOpacity={0.8}
-        >
-          <Text style={styles.safetyLinkText}>Hướng dẫn an toàn tại bãi biển</Text>
-        </TouchableOpacity>
-      </ScrollView>
-
-      <View style={styles.footer}>
-        <PrimaryButton label="Tiếp tục" onPress={() => router.push('/s40')} />
-      </View>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S39" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  scroll: { paddingHorizontal: 20, paddingBottom: 24 },
-  title: { fontFamily: FONTS.headingBold, fontSize: 26, color: COLORS.textPrimary, marginTop: 18 },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary, marginTop: 6, lineHeight: 20 },
-  amountRow: { flexDirection: 'row', gap: 10, marginTop: 20 },
-  amountCard: {
-    flex: 1,
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: RADIUS.card,
-    paddingVertical: 18,
-    paddingHorizontal: 10,
-    alignItems: 'center',
-  },
-  amountCardActive: {
-    backgroundColor: COLORS.deepTeal,
-    borderColor: COLORS.deepTeal,
-  },
-  amountTitle: { fontFamily: FONTS.headingSemiBold, fontSize: 17, color: COLORS.textPrimary },
-  amountTitleActive: { color: COLORS.white },
-  amountSub: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary, marginTop: 4 },
-  amountSubActive: { color: '#C9EEE0' },
-  sectionTitle: {
-    fontFamily: FONTS.headingSemiBold,
-    fontSize: 19,
-    color: COLORS.textPrimary,
-    marginTop: 26,
-    marginBottom: 12,
-  },
-  list: { gap: 10 },
-  card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: RADIUS.card,
-    padding: 14,
-  },
-  cardActive: { borderColor: COLORS.oceanTeal, backgroundColor: COLORS.mintSoft },
-  cardBody: { flex: 1, paddingRight: 10 },
-  cardTitle: { fontFamily: FONTS.bodySemiBold, fontSize: 15, color: COLORS.textPrimary },
-  cardSub: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary, marginTop: 3 },
-  check: {
-    width: 24,
-    height: 24,
-    borderRadius: 6,
-    borderWidth: 1.5,
-    borderColor: COLORS.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  checkActive: { backgroundColor: COLORS.oceanTeal, borderColor: COLORS.oceanTeal },
-  safetyLink: { marginTop: 18, alignSelf: 'flex-start', paddingVertical: 4 },
-  safetyLinkText: { fontFamily: FONTS.bodySemiBold, fontSize: 14, color: COLORS.oceanTeal },
-  footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
-});

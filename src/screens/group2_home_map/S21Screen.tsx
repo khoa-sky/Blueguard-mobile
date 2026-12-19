@@ -1,150 +1,77 @@
 import React from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
-import { Bell, ChevronDown, ChevronRight, MapPin, Plus, Search } from 'lucide-react-native';
-import { BottomNav, HeroPhotoCard, SafeScreen, StatStrip } from '@/components';
-import { IMAGES } from '@/data/images';
-import { CLEANUP_EVENTS, POLLUTION_SPOTS, USER } from '@/data/mockData';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
+
+// Figma 19:2225 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 21","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
+  {"n":"Khu vực","x":18,"y":48,"w":218,"h":41,"to":"s32"},
+  {"n":"Lucide / map-pin","x":18,"y":59,"w":17,"h":17,"c":"#344b52ff","icon":"MapPin"},
+  {"x":41,"y":57,"w":119,"h":20,"c":"#103f43ff","t":"Mỹ Khê, Đà Nẵng","z":14,"l":20,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Lucide / chevron-down","x":172,"y":59,"w":16,"h":16,"c":"#858e92ff","icon":"ChevronDown"},
+  {"n":"search","x":273,"y":48,"w":44,"h":44,"c":"#ffffffff","r":22,"to":"s29"},
+  {"n":"Lucide / search","x":284,"y":59,"w":22,"h":22,"c":"#344b52ff","icon":"Search"},
+  {"n":"bell","x":326,"y":48,"w":44,"h":44,"c":"#ffffffff","r":22,"to":"s31"},
+  {"n":"Lucide / bell","x":337,"y":59,"w":22,"h":22,"c":"#344b52ff","icon":"Bell"},
+  {"n":"Detail","x":355,"y":56,"w":8,"h":8,"c":"#eb7549ff","r":4},
+  {"x":19,"y":96,"w":263,"h":36,"c":"#103f43ff","t":"Chào buổi sáng, Alex","z":26,"l":36,"sp":-0.78,"font":"BeVietnamPro_700Bold"},
+  {"n":"Pexels · Tugce Turan · 40479440","x":16,"y":147,"w":358,"h":209,"r":22,"to":"s33","image":"8e9b9b8482fa"},
+  {"n":"Detail","x":16,"y":147,"w":358,"h":209,"gradient":[[0,"#002d340a"],[1,"#00262ce5"]],"r":22},
+  {"n":"27°C   ·   Triều thấp","x":31,"y":162,"w":125,"h":26,"c":"#f9f8f2ff","r":13},
+  {"x":42,"y":167,"w":103,"h":15,"c":"#103f43ff","t":"27°C   ·   Triều thấp","z":11,"l":15,"font":"BeVietnamPro_600SemiBold"},
+  {"x":33,"y":270,"w":175,"h":33,"c":"#ffffffff","t":"Bờ biển Mỹ Khê","z":24,"l":33,"sp":-0.72,"font":"BeVietnamPro_700Bold"},
+  {"x":34,"y":311,"w":138,"h":20,"c":"#ffffffff","t":"Mở bản đồ điểm rác","z":14,"l":20,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lucide / arrow-up-right","x":325,"y":293,"w":25,"h":25,"c":"#ffffffff","icon":"ArrowUpRight"},
+  {"n":"Detail","x":22,"y":447,"w":346,"h":1,"c":"#d7e4deff"},
+  {"x":20,"y":466,"w":109,"h":28,"c":"#103f43ff","t":"Quanh bạn","z":20,"l":28,"font":"BeVietnamPro_700Bold"},
+  {"x":307,"y":471,"w":62,"h":18,"c":"#006e69ff","t":"Tùy chỉnh","z":13,"l":18,"to":"s11","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Quanh bạn / Danh sách","x":20,"y":504,"w":350,"h":228},
+  {"n":"Điểm rác cách bạn 400 m","x":20,"y":504,"w":350,"h":74,"to":"s34"},
+  {"n":"Pexels · Ron Lach · 9034663","x":20,"y":513,"w":55,"h":55,"r":12,"image":"be9d2740d11b"},
+  {"x":89,"y":519,"w":193,"h":21,"c":"#103f43ff","t":"Điểm rác cách bạn 400 m","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":89,"y":545,"w":164,"h":17,"c":"#51696bff","t":"Bắc Mỹ Khê  ·  Chờ xác minh","z":12,"l":17,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lucide / chevron-right","x":353,"y":533,"w":16,"h":16,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Dọn biển Mỹ Khê","x":20,"y":583,"w":350,"h":74,"to":"s23"},
+  {"n":"Photo / event · Ron Lach · Pexels 9035238","x":20,"y":592,"w":55,"h":55,"r":12,"image":"8c116cef4e75"},
+  {"x":89,"y":598,"w":124,"h":21,"c":"#103f43ff","t":"Dọn biển Mỹ Khê","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":89,"y":624,"w":160,"h":17,"c":"#51696bff","t":"21/12  ·  07:30  ·  Còn 12 chỗ","z":12,"l":17,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lucide / chevron-right","x":353,"y":612,"w":16,"h":16,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Thao tác nhanh","x":20,"y":662,"w":350,"h":49,"c":"#f0f1eeff","r":15,"to":"s36"},
+  {"n":"Lucide / plus","x":36,"y":676,"w":20,"h":20,"c":"#344b52ff","icon":"Plus"},
+  {"x":70,"y":676,"w":117,"h":21,"c":"#103f43ff","t":"Thao tác nhanh","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Lucide / chevron-right","x":334,"y":676,"w":20,"h":20,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Thông tin tóm tắt","x":15,"y":371,"w":360,"h":72},
+  {"n":"Gần bạn","x":15,"y":371,"w":120,"h":72,"to":"s22"},
+  {"x":39,"y":376,"w":72,"h":29,"c":"#103f43ff","t":"3 điểm","z":21,"l":29,"font":"BeVietnamPro_700Bold"},
+  {"x":48,"y":409,"w":54,"h":18,"c":"#51696bff","t":"Gần bạn","z":13,"l":18,"font":"BeVietnamPro_500Medium"},
+  {"n":"Đã thu gom","x":135,"y":371,"w":120,"h":72,"to":"s24"},
+  {"x":168,"y":376,"w":54,"h":29,"c":"#103f43ff","t":"12 kg","z":21,"l":29,"font":"BeVietnamPro_700Bold"},
+  {"x":158,"y":409,"w":74,"h":18,"c":"#51696bff","t":"Đã thu gom","z":13,"l":18,"font":"BeVietnamPro_500Medium"},
+  {"n":"Detail","x":135,"y":381,"w":1,"h":40,"c":"#d7e4deff"},
+  {"n":"Thử thách","x":255,"y":371,"w":120,"h":72,"to":"s71"},
+  {"x":290,"y":376,"w":50,"h":29,"c":"#103f43ff","t":"2 / 5","z":21,"l":29,"font":"BeVietnamPro_700Bold"},
+  {"x":282.5,"y":409,"w":65,"h":18,"c":"#51696bff","t":"Thử thách","z":13,"l":18,"font":"BeVietnamPro_500Medium"},
+  {"n":"Detail","x":255,"y":381,"w":1,"h":40,"c":"#d7e4deff"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Bottom Navigation","x":0,"y":762,"w":390,"h":82,"c":"#ffffffff","b":"#e2ececff","bw":1},
+  {"n":"Active Pill","x":10,"y":772,"w":58,"h":30,"c":"#efebe2ff","r":15},
+  {"x":17,"y":806,"w":54,"h":13,"c":"#103f43ff","t":"Trang chủ","z":11,"align":"CENTER","font":"Inter_600SemiBold"},
+  {"x":94,"y":806,"w":41,"h":13,"c":"#858e92ff","t":"Dọn rác","z":11,"align":"CENTER","font":"Inter_500Medium"},
+  {"n":"Report FAB","x":171,"y":750,"w":48,"h":48,"c":"#092f36ff","r":999},
+  {"x":174,"y":805,"w":43,"h":13,"c":"#103f43ff","t":"Báo cáo","z":11,"align":"CENTER","font":"Inter_600SemiBold"},
+  {"x":252,"y":806,"w":49,"h":13,"c":"#858e92ff","t":"Tác động","z":11,"align":"CENTER","font":"Inter_500Medium"},
+  {"x":324,"y":806,"w":44,"h":13,"c":"#858e92ff","t":"Cá nhân","z":11,"align":"CENTER","font":"Inter_500Medium"},
+  {"n":"Home Indicator Pill","x":128,"y":832,"w":134,"h":4,"c":"#103f4333","r":2},
+  {"n":"Icon / Home","x":27,"y":775,"w":24,"h":24,"c":"#092f36ff","icon":"Home"},
+  {"n":"Icon / CleanupTeam","x":105,"y":775,"w":24,"h":24,"c":"#858e92ff","icon":"Users"},
+  {"n":"Icon / ImpactChart","x":261,"y":775,"w":24,"h":24,"c":"#858e92ff","icon":"ChartNoAxesColumn"},
+  {"n":"Icon / Profile","x":339,"y":775,"w":24,"h":24,"c":"#858e92ff","icon":"User"},
+  {"n":"Icon / Plus","x":185,"y":764,"w":20,"h":20,"c":"#ffffffff","icon":"Plus"},
+  {"n":"Tab / Dọn rác","x":78,"y":762,"w":76,"h":58,"c":"#ffffff00","to":"s61"},
+  {"n":"Tab / Báo cáo","x":157,"y":762,"w":76,"h":58,"c":"#ffffff00","to":"s36"},
+  {"n":"Tab / Tác động","x":236,"y":762,"w":76,"h":58,"c":"#ffffff00","to":"s91"},
+  {"n":"Tab / Cá nhân","x":314,"y":762,"w":76,"h":58,"c":"#ffffff00","to":"s99"},
+];
 
 export default function S21Screen() {
-  const router = useRouter();
-  const spot = POLLUTION_SPOTS[0];
-  const evt = CLEANUP_EVENTS[0];
-
-  return (
-    <SafeScreen footer={<BottomNav active="home" />}>
-      {/* Top location + search + notification */}
-      <View style={styles.topBar}>
-        <Pressable style={styles.locBtn} onPress={() => router.push('/s32')}>
-          <MapPin size={16} color={COLORS.iconSlate} strokeWidth={1.7} />
-          <Text style={styles.locText}>{USER.location}</Text>
-          <ChevronDown size={15} color={COLORS.textMuted} />
-        </Pressable>
-
-        <View style={styles.topActions}>
-          <Pressable style={styles.circleBtn} onPress={() => router.push('/s29')}>
-            <Search size={19} color={COLORS.iconSlate} strokeWidth={1.7} />
-          </Pressable>
-          <Pressable style={styles.circleBtn} onPress={() => router.push('/s31')}>
-            <Bell size={19} color={COLORS.iconSlate} strokeWidth={1.7} />
-            <View style={styles.dot} />
-          </Pressable>
-        </View>
-      </View>
-
-      <Text style={styles.greet}>Chào buổi sáng, {USER.shortName}</Text>
-
-      <HeroPhotoCard
-        image={IMAGES.mykheAerial}
-        chipLabel="27°C  ·  Triều thấp"
-        title="Bờ biển Mỹ Khê"
-        subtitle="Mở bản đồ điểm rác"
-        height={206}
-        onPress={() => router.push('/s33')}
-      />
-
-      <View style={{ marginTop: 8 }}>
-        <StatStrip
-          items={[
-            { value: '3 điểm', label: 'Gần bạn' },
-            { value: USER.stats.wasteKg, label: 'Đã thu gom' },
-            { value: USER.stats.challengeProgress, label: 'Thử thách' },
-          ]}
-        />
-      </View>
-
-      <View style={styles.secHeader}>
-        <Text style={styles.secTitle}>Quanh bạn</Text>
-        <Pressable onPress={() => router.push('/s24')}>
-          <Text style={styles.secLink}>Tùy chỉnh</Text>
-        </Pressable>
-      </View>
-
-      <Pressable style={styles.mediaRow} onPress={() => router.push('/s22')}>
-        <Image source={IMAGES.pollutionBottles} style={styles.thumb} />
-        <View style={{ flex: 1 }}>
-          <Text style={styles.rowTitle}>Điểm rác cách bạn 400 m</Text>
-          <Text style={styles.rowSub}>Bắc Mỹ Khê · {spot.status}</Text>
-        </View>
-        <ChevronRight size={17} color={COLORS.textMuted} />
-      </Pressable>
-
-      <Pressable style={styles.mediaRow} onPress={() => router.push('/s23')}>
-        <Image source={IMAGES.cleanupTeam} style={styles.thumb} />
-        <View style={{ flex: 1 }}>
-          <Text style={styles.rowTitle}>{evt.title}</Text>
-          <Text style={styles.rowSub}>21/12 · 07:30 · Còn {evt.spotsLeft} chỗ</Text>
-        </View>
-        <ChevronRight size={17} color={COLORS.textMuted} />
-      </Pressable>
-
-      <Pressable style={styles.quickBtn} onPress={() => router.push('/s36')}>
-        <Plus size={19} color={COLORS.iconSlate} strokeWidth={1.8} />
-        <Text style={styles.quickText}>Thao tác nhanh</Text>
-        <ChevronRight size={17} color={COLORS.textMuted} />
-      </Pressable>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S21" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  topBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 10,
-  },
-  locBtn: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  locText: { fontFamily: FONTS.headingSemiBold, fontSize: 14, color: COLORS.textPrimary },
-  topActions: { flexDirection: 'row', gap: 10 },
-  circleBtn: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  dot: {
-    position: 'absolute',
-    top: 9,
-    right: 10,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#D97736',
-  },
-  greet: { fontFamily: FONTS.headingBold, fontSize: 27, color: COLORS.textPrimary, marginTop: 4, marginBottom: 16 },
-  secHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: 20,
-    marginBottom: 8,
-  },
-  secTitle: { fontFamily: FONTS.headingBold, fontSize: 19, color: COLORS.textPrimary },
-  secLink: { fontFamily: FONTS.headingSemiBold, fontSize: 13.5, color: COLORS.oceanTeal },
-  mediaRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    paddingVertical: 10,
-  },
-  thumb: { width: 54, height: 54, borderRadius: 12 },
-  rowTitle: { fontFamily: FONTS.headingSemiBold, fontSize: 15, color: COLORS.textPrimary },
-  rowSub: { fontFamily: FONTS.bodyRegular, fontSize: 12.5, color: COLORS.textSecondary, marginTop: 2 },
-  quickBtn: {
-    marginTop: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    backgroundColor: COLORS.stone,
-    borderRadius: RADIUS.chip,
-    paddingHorizontal: 16,
-    height: 50,
-  },
-  quickText: { flex: 1, fontFamily: FONTS.headingSemiBold, fontSize: 15, color: COLORS.textPrimary },
-});

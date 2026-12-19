@@ -1,206 +1,63 @@
-﻿import React, { useState } from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
-import { Search, SlidersHorizontal, MapPin, ChevronRight } from 'lucide-react-native';
-import { SafeScreen, BottomNav } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
-import { IMAGES } from '@/data/images';
+import React from 'react';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
-const FILTERS = ['Danh sách', 'Chờ xác minh', 'Đã dọn sạch'];
+// Figma 19:1302 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 33","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
+  {"n":"Da Nang Coastline Map","x":0,"y":0,"w":390,"h":764,"image":"c1cf433258c6"},
+  {"n":"Tìm kiếm","x":20,"y":52,"w":292,"h":50,"c":"#ffffffff","b":"#d7e4deff","bw":1,"r":16,"to":"s29"},
+  {"n":"Lucide / search","x":35,"y":67,"w":20,"h":20,"c":"#344b52ff","icon":"Search"},
+  {"x":66,"y":67,"w":209,"h":20,"c":"#51696bff","t":"Tìm bãi biển hoặc mã báo cáo","z":14,"l":20,"font":"BeVietnamPro_500Medium"},
+  {"n":"sliders-horizontal","x":325,"y":55,"w":44,"h":44,"c":"#ffffffff","r":22,"to":"s35"},
+  {"n":"Lucide / sliders-horizontal","x":336,"y":66,"w":22,"h":22,"c":"#344b52ff","icon":"SlidersHorizontal"},
+  {"n":"Tất cả (3)","x":19,"y":117,"w":89,"h":36,"c":"#103f43ff","r":18,"to":"s22"},
+  {"x":32,"y":126,"w":63,"h":17,"c":"#ffffffff","t":"Danh sách","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Chờ xác minh","x":115,"y":117,"w":124,"h":36,"c":"#ffffffff","r":18,"to":"s35"},
+  {"x":136.5,"y":126,"w":81,"h":17,"c":"#103f43ff","t":"Chờ xác minh","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Đã dọn sạch","x":246,"y":117,"w":122,"h":36,"c":"#ffffffff","r":18,"to":"s35"},
+  {"x":269.5,"y":126,"w":75,"h":17,"c":"#103f43ff","t":"Đã dọn sạch","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"BG-001","x":141,"y":234,"w":103,"h":42,"c":"#ffffffff","r":21,"to":"s34"},
+  {"n":"Lucide / map-pin","x":151,"y":245,"w":20,"h":20,"c":"#b04a24ff","icon":"MapPin"},
+  {"x":176,"y":246,"w":48,"h":17,"c":"#103f43ff","t":"BG-001","z":12,"l":17,"font":"BeVietnamPro_700Bold"},
+  {"n":"BG-002","x":151,"y":346,"w":103,"h":42,"c":"#ffffffff","r":21,"to":"s34"},
+  {"n":"Lucide / map-pin","x":161,"y":357,"w":20,"h":20,"c":"#006e69ff","icon":"MapPin"},
+  {"x":186,"y":358,"w":50,"h":17,"c":"#103f43ff","t":"BG-002","z":12,"l":17,"font":"BeVietnamPro_700Bold"},
+  {"n":"BG-003","x":177,"y":444,"w":103,"h":42,"c":"#ffffffff","r":21,"to":"s34"},
+  {"n":"Lucide / map-pin","x":187,"y":455,"w":20,"h":20,"c":"#387342ff","icon":"MapPin"},
+  {"x":212,"y":456,"w":51,"h":17,"c":"#103f43ff","t":"BG-003","z":12,"l":17,"font":"BeVietnamPro_700Bold"},
+  {"n":"list","x":325,"y":541,"w":44,"h":44,"c":"#ffffffff","r":22,"to":"s22"},
+  {"n":"Lucide / list","x":336,"y":552,"w":22,"h":22,"c":"#344b52ff","icon":"List"},
+  {"n":"navigation","x":325,"y":486,"w":44,"h":44,"c":"#ffffffff","r":22,"to":"s32"},
+  {"n":"Lucide / navigation","x":336,"y":497,"w":22,"h":22,"c":"#344b52ff","icon":"Navigation"},
+  {"n":"Điểm đang chọn","x":15,"y":604,"w":360,"h":141,"c":"#ffffffff","r":21,"to":"s34"},
+  {"n":"Pexels · Ron Lach · 9034663","x":27,"y":617,"w":99,"h":115,"r":14,"image":"be9d2740d11b"},
+  {"x":140,"y":619,"w":106,"h":25,"c":"#103f43ff","t":"Bắc Mỹ Khê","z":18,"l":25,"font":"BeVietnamPro_700Bold"},
+  {"x":140,"y":650,"w":172,"h":18,"c":"#51696bff","t":"BG-001  ·  Cách bạn 400 m","z":13,"l":18,"font":"BeVietnamPro_500Medium"},
+  {"n":"Chờ xác minh","x":140,"y":677,"w":96,"h":26,"c":"#fae8c9ff","r":13},
+  {"x":151,"y":682,"w":74,"h":15,"c":"#103f43ff","t":"Chờ xác minh","z":11,"l":15,"font":"BeVietnamPro_600SemiBold"},
+  {"x":141,"y":712,"w":97,"h":18,"c":"#006e69ff","t":"Xem chi tiết  →","z":13,"l":18,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Bottom Navigation","x":0,"y":762,"w":390,"h":82,"c":"#ffffffff","b":"#e2ececff","bw":1},
+  {"n":"Active Pill","x":10,"y":772,"w":58,"h":30,"c":"#efebe2ff","r":15},
+  {"x":17,"y":806,"w":54,"h":13,"c":"#103f43ff","t":"Trang chủ","z":11,"align":"CENTER","font":"Inter_600SemiBold"},
+  {"x":94,"y":806,"w":41,"h":13,"c":"#858e92ff","t":"Dọn rác","z":11,"align":"CENTER","font":"Inter_500Medium"},
+  {"n":"Report FAB","x":171,"y":750,"w":48,"h":48,"c":"#092f36ff","r":999},
+  {"x":174,"y":805,"w":43,"h":13,"c":"#103f43ff","t":"Báo cáo","z":11,"align":"CENTER","font":"Inter_600SemiBold"},
+  {"x":252,"y":806,"w":49,"h":13,"c":"#858e92ff","t":"Tác động","z":11,"align":"CENTER","font":"Inter_500Medium"},
+  {"x":324,"y":806,"w":44,"h":13,"c":"#858e92ff","t":"Cá nhân","z":11,"align":"CENTER","font":"Inter_500Medium"},
+  {"n":"Home Indicator Pill","x":128,"y":832,"w":134,"h":4,"c":"#103f4333","r":2},
+  {"n":"Icon / Home","x":27,"y":775,"w":24,"h":24,"c":"#092f36ff","icon":"Home"},
+  {"n":"Icon / CleanupTeam","x":105,"y":775,"w":24,"h":24,"c":"#858e92ff","icon":"Users"},
+  {"n":"Icon / ImpactChart","x":261,"y":775,"w":24,"h":24,"c":"#858e92ff","icon":"ChartNoAxesColumn"},
+  {"n":"Icon / Profile","x":339,"y":775,"w":24,"h":24,"c":"#858e92ff","icon":"User"},
+  {"n":"Icon / Plus","x":185,"y":764,"w":20,"h":20,"c":"#ffffffff","icon":"Plus"},
+  {"n":"Nav / 21","x":0,"y":761,"w":78,"h":62,"c":"#ffffffff","a":0.001,"to":"s21"},
+  {"n":"Nav / 61","x":78,"y":761,"w":78,"h":62,"c":"#ffffffff","a":0.001,"to":"s61"},
+  {"n":"Nav / 36","x":156,"y":761,"w":78,"h":62,"c":"#ffffffff","a":0.001,"to":"s36"},
+  {"n":"Nav / 91","x":234,"y":761,"w":78,"h":62,"c":"#ffffffff","a":0.001,"to":"s91"},
+  {"n":"Nav / 99","x":312,"y":761,"w":78,"h":62,"c":"#ffffffff","a":0.001,"to":"s99"},
+];
 
 export default function S33Screen() {
-  const router = useRouter();
-  const [filter, setFilter] = useState('Danh sách');
-
-  return (
-    <SafeScreen scroll={false}>
-      <View style={styles.mapContainer}>
-        <Image source={IMAGES.mykheAerial} style={styles.mapBg} />
-        <View style={styles.mapTint} />
-
-        {/* Floating search + filter */}
-        <View style={styles.topOverlay}>
-          <View style={styles.searchRow}>
-            <TouchableOpacity
-              style={styles.searchBar}
-              onPress={() => router.push('/s35')}
-              activeOpacity={0.85}
-            >
-              <Search size={18} color={COLORS.iconSlate} />
-              <Text style={styles.searchText}>Tìm bãi biển hoặc mã báo cáo</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.filterBtn}
-              onPress={() => router.push('/s35')}
-              activeOpacity={0.85}
-            >
-              <SlidersHorizontal size={18} color={COLORS.deepTeal} />
-            </TouchableOpacity>
-          </View>
-
-          <View style={styles.chipRow}>
-            {FILTERS.map((item) => {
-              const active = filter === item;
-              return (
-                <TouchableOpacity
-                  key={item}
-                  style={[styles.chip, active && styles.chipActive]}
-                  onPress={() => setFilter(item)}
-                >
-                  <Text style={[styles.chipText, active && styles.chipTextActive]}>{item}</Text>
-                </TouchableOpacity>
-              );
-            })}
-          </View>
-        </View>
-
-        {/* Clickable coastline pins */}
-        <TouchableOpacity
-          style={[styles.pin, { top: '38%', left: '24%' }]}
-          onPress={() => router.push('/s34')}
-        >
-          <MapPin size={14} color={COLORS.white} />
-          <Text style={styles.pinLabel}>BG-001</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={[styles.pin, styles.pinSecondary, { top: '50%', left: '58%' }]}
-          onPress={() => router.push('/s34')}
-        >
-          <MapPin size={14} color={COLORS.white} />
-          <Text style={styles.pinLabel}>BG-002</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={[styles.pin, styles.pinSuccess, { top: '28%', left: '62%' }]}
-          onPress={() => router.push('/s34')}
-        >
-          <MapPin size={14} color={COLORS.white} />
-          <Text style={styles.pinLabel}>BG-003</Text>
-        </TouchableOpacity>
-
-        {/* Bottom preview card */}
-        <TouchableOpacity
-          style={styles.previewCard}
-          onPress={() => router.push('/s34')}
-          activeOpacity={0.9}
-        >
-          <Image source={IMAGES.pollutionBottles} style={styles.previewImg} />
-          <View style={styles.previewBody}>
-            <Text style={styles.previewTitle}>Bắc Mỹ Khê</Text>
-            <Text style={styles.previewSub}>BG-001 · Cách bạn 400 m</Text>
-            <View style={styles.previewFooter}>
-              <View style={styles.statusPill}>
-                <Text style={styles.statusText}>Chờ xác minh</Text>
-              </View>
-              <Text style={styles.detailLink}>Xem chi tiết  →</Text>
-            </View>
-          </View>
-        </TouchableOpacity>
-      </View>
-
-      <BottomNav active="home" />
-    </SafeScreen>
-  );
+  return <DesignScreen id="S33" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  mapContainer: { flex: 1, position: 'relative' },
-  mapBg: { width: '100%', height: '100%' },
-  mapTint: {
-    position: 'absolute', top: 0, right: 0, bottom: 0, left: 0,
-    backgroundColor: 'rgba(16, 63, 67, 0.14)',
-  },
-  topOverlay: {
-    position: 'absolute',
-    top: 14,
-    left: 16,
-    right: 16,
-    gap: 10,
-  },
-  searchRow: { flexDirection: 'row', gap: 10 },
-  searchBar: {
-    flex: 1,
-    height: 46,
-    backgroundColor: COLORS.white,
-    borderRadius: RADIUS.full,
-    paddingHorizontal: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-  },
-  searchText: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textMuted },
-  filterBtn: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
-    backgroundColor: COLORS.white,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: COLORS.border,
-  },
-  chipRow: { flexDirection: 'row', gap: 8 },
-  chip: {
-    backgroundColor: COLORS.softIvory,
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: RADIUS.full,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-  },
-  chipActive: { backgroundColor: COLORS.deepTeal, borderColor: COLORS.deepTeal },
-  chipText: { fontFamily: FONTS.bodyMedium, fontSize: 13, color: COLORS.textPrimary },
-  chipTextActive: { color: COLORS.white },
-  pin: {
-    position: 'absolute',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: COLORS.warning,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: RADIUS.full,
-    borderWidth: 2,
-    borderColor: COLORS.white,
-  },
-  pinSecondary: { backgroundColor: COLORS.deepTeal },
-  pinSuccess: { backgroundColor: COLORS.success },
-  pinLabel: { fontFamily: FONTS.bodySemiBold, fontSize: 12, color: COLORS.white },
-  previewCard: {
-    position: 'absolute',
-    bottom: 16,
-    left: 16,
-    right: 16,
-    backgroundColor: COLORS.white,
-    borderRadius: RADIUS.hero,
-    padding: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-  },
-  previewImg: { width: 88, height: 100, borderRadius: RADIUS.card },
-  previewBody: { flex: 1 },
-  previewTitle: { fontFamily: FONTS.headingBold, fontSize: 18, color: COLORS.textPrimary },
-  previewSub: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary, marginTop: 4 },
-  previewFooter: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: 10,
-  },
-  statusPill: {
-    backgroundColor: COLORS.stone,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: RADIUS.full,
-  },
-  statusText: { fontFamily: FONTS.headingSemiBold, fontSize: 11, color: COLORS.textPrimary },
-  detailLink: { fontFamily: FONTS.headingSemiBold, fontSize: 13, color: COLORS.oceanTeal },
-});
-
-

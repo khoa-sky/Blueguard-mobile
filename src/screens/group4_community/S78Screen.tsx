@@ -1,189 +1,49 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
-import { SafeScreen, ScreenHeader, PrimaryButton } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
-import { IMAGES } from '@/data/images';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
-const LEADERS = [
-  { rank: '02', name: 'Hải Đăng', area: 'Biển Mỹ Khê', kg: '21 kg', isUser: false },
-  { rank: '03', name: 'Thảo Vy', area: 'Bãi Non Nước', kg: '16,4 kg', isUser: false },
-  { rank: '04', name: 'Alex Nguyễn · Bạn', area: 'Biển Mỹ Khê', kg: '12 kg', isUser: true },
-  { rank: '05', name: 'Quốc Bảo', area: 'Vịnh Đà Nẵng', kg: '9,8 kg', isUser: false },
+// Figma 29:1269 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 78","x":0,"y":0,"w":390,"h":844,"c":"#f1f7f6ff"},
+  {"x":131.5,"y":59,"w":127,"h":24,"c":"#103f43ff","t":"Bảng xếp hạng","z":17,"l":24,"align":"CENTER","font":"BeVietnamPro_700Bold"},
+  {"x":20,"y":112,"w":113,"h":38,"c":"#103f43ff","t":"Đà Nẵng","z":27,"l":38,"sp":-0.81,"font":"BeVietnamPro_700Bold"},
+  {"x":261,"y":123,"w":107,"h":19,"c":"#006e69ff","t":"Tháng 12 / 2026","z":13,"l":19,"align":"RIGHT","font":"BeVietnamPro_600SemiBold"},
+  {"x":22,"y":166,"w":346,"h":1,"c":"#51696bff","t":"Khối lượng thu gom đã được xác nhận.","z":14,"l":20,"font":"BeVietnamPro_400Regular"},
+  {"n":"Dẫn đầu","x":20,"y":222,"w":350,"h":112,"r":18,"image":"02753b5cf562","gradient":[[0,"#04242cc9"],[1,"#05263296"]]},
+  {"n":"Lucide / trophy","x":37,"y":247,"w":29,"h":29,"c":"#ffffffff","icon":"Trophy"},
+  {"x":81,"y":242,"w":88,"h":27,"c":"#ffffffff","t":"Minh Anh","z":19,"l":27,"font":"BeVietnamPro_700Bold"},
+  {"x":81,"y":282,"w":117,"h":19,"c":"#ffffffff","t":"Sơn Trà    ·    4 buổi","z":13,"l":19,"font":"BeVietnamPro_500Medium"},
+  {"x":277,"y":258,"w":73,"h":27,"c":"#ffffffff","t":"28,5 kg","z":19,"l":27,"align":"RIGHT","font":"BeVietnamPro_700Bold"},
+  {"n":"Hải Đăng","x":20,"y":350,"w":350,"h":76,"r":15},
+  {"x":34,"y":375,"w":22,"h":23,"c":"#006e69ff","t":"02","z":16,"l":23,"font":"BeVietnamPro_700Bold"},
+  {"x":77,"y":362,"w":69,"h":21,"c":"#103f43ff","t":"Hải Đăng","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":77,"y":388,"w":77,"h":19,"c":"#51696bff","t":"Biển Mỹ Khê","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
+  {"x":315,"y":374,"w":39,"h":21,"c":"#103f43ff","t":"21 kg","z":15,"l":21,"align":"RIGHT","font":"BeVietnamPro_700Bold"},
+  {"n":"Thảo Vy","x":20,"y":429,"w":350,"h":76,"r":15},
+  {"x":34,"y":454,"w":23,"h":23,"c":"#006e69ff","t":"03","z":16,"l":23,"font":"BeVietnamPro_700Bold"},
+  {"x":77,"y":441,"w":62,"h":21,"c":"#103f43ff","t":"Thảo Vy","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":77,"y":467,"w":86,"h":19,"c":"#51696bff","t":"Bãi Non Nước","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
+  {"x":299,"y":453,"w":55,"h":21,"c":"#103f43ff","t":"16,4 kg","z":15,"l":21,"align":"RIGHT","font":"BeVietnamPro_700Bold"},
+  {"n":"Alex Nguyễn · Bạn","x":20,"y":508,"w":350,"h":76,"c":"#daeee5ff","r":15,"to":"s91"},
+  {"x":34,"y":533,"w":23,"h":23,"c":"#006e69ff","t":"04","z":16,"l":23,"font":"BeVietnamPro_700Bold"},
+  {"x":77,"y":520,"w":134,"h":21,"c":"#103f43ff","t":"Alex Nguyễn · Bạn","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":77,"y":546,"w":77,"h":19,"c":"#51696bff","t":"Biển Mỹ Khê","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
+  {"x":315,"y":532,"w":39,"h":21,"c":"#103f43ff","t":"12 kg","z":15,"l":21,"align":"RIGHT","font":"BeVietnamPro_700Bold"},
+  {"n":"Quốc Bảo","x":20,"y":587,"w":350,"h":76,"r":15},
+  {"x":34,"y":612,"w":23,"h":23,"c":"#006e69ff","t":"05","z":16,"l":23,"font":"BeVietnamPro_700Bold"},
+  {"x":77,"y":599,"w":74,"h":21,"c":"#103f43ff","t":"Quốc Bảo","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":77,"y":625,"w":87,"h":19,"c":"#51696bff","t":"Vịnh Đà Nẵng","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
+  {"x":306,"y":611,"w":48,"h":21,"c":"#103f43ff","t":"9,8 kg","z":15,"l":21,"align":"RIGHT","font":"BeVietnamPro_700Bold"},
+  {"x":27.5,"y":685,"w":335,"h":1,"c":"#51696bff","t":"Chỉ hiển thị tên công khai và số kg đã xác minh.","z":13,"l":19,"align":"CENTER","font":"BeVietnamPro_400Regular"},
+  {"n":"Xem thử thách tuần này","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s71"},
+  {"x":106.5,"y":762,"w":177,"h":21,"c":"#ffffffff","t":"Xem thử thách tuần này","z":15,"l":21,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Lucide / arrow-right","x":329,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"ArrowRight"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999,"to":"s71"},
+  {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#103f4333","r":99},
 ];
 
 export default function S78Screen() {
-  const router = useRouter();
-
-  return (
-    <SafeScreen
-      footer={
-        <View style={styles.footer}>
-          <PrimaryButton label="Xem thử thách tuần này" onPress={() => router.push('/s71')} />
-        </View>
-      }
-    >
-      <ScreenHeader title="Bảng xếp hạng" />
-
-      <View style={styles.topRow}>
-        <Text style={styles.city}>Đà Nẵng</Text>
-        <Text style={styles.month}>Tháng 12 / 2026</Text>
-      </View>
-      <Text style={styles.sub}>Khối lượng thu gom đã được xác nhận.</Text>
-
-      <View style={styles.leaderHero}>
-        <Image source={IMAGES.oceanCover} style={styles.leaderBg} />
-        <View style={styles.leaderScrim} />
-        <View style={styles.leaderContent}>
-          <View style={styles.leaderTop}>
-            <Text style={styles.leaderName}>Minh Anh</Text>
-            <Text style={styles.leaderKg}>28,5 kg</Text>
-          </View>
-          <Text style={styles.leaderSub}>Sơn Trà  ·  4 buổi</Text>
-        </View>
-      </View>
-
-      <View style={styles.list}>
-        {LEADERS.map((item) => (
-          <View
-            key={item.rank}
-            style={[styles.row, item.isUser && styles.rowHighlight]}
-          >
-            <Text style={styles.rank}>{item.rank}</Text>
-            <View style={styles.body}>
-              <Text style={styles.name}>{item.name}</Text>
-              <Text style={styles.area}>{item.area}</Text>
-            </View>
-            <Text style={styles.kg}>{item.kg}</Text>
-          </View>
-        ))}
-      </View>
-
-      <Text style={styles.hint}>Chỉ hiển thị tên công khai và số kg đã xác minh.</Text>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S78" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  topRow: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    justifyContent: 'space-between',
-    marginTop: 6,
-  },
-  city: {
-    fontFamily: FONTS.headingBold,
-    fontSize: 27,
-    color: COLORS.textPrimary,
-  },
-  month: {
-    fontFamily: FONTS.bodySemiBold,
-    fontSize: 13,
-    color: COLORS.oceanTeal,
-  },
-  sub: {
-    fontFamily: FONTS.bodyRegular,
-    fontSize: 14,
-    color: COLORS.textSecondary,
-    marginTop: 6,
-  },
-  leaderHero: {
-    marginTop: 18,
-    height: 112,
-    borderRadius: RADIUS.hero,
-    overflow: 'hidden',
-    justifyContent: 'center',
-  },
-  leaderBg: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-  },
-  leaderScrim: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    backgroundColor: 'rgba(16, 63, 67, 0.72)',
-  },
-  leaderContent: {
-    paddingHorizontal: 18,
-  },
-  leaderTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  leaderName: {
-    fontFamily: FONTS.headingBold,
-    fontSize: 19,
-    color: COLORS.white,
-  },
-  leaderKg: {
-    fontFamily: FONTS.headingBold,
-    fontSize: 19,
-    color: COLORS.white,
-  },
-  leaderSub: {
-    fontFamily: FONTS.bodyRegular,
-    fontSize: 13,
-    color: COLORS.white,
-    opacity: 0.9,
-    marginTop: 8,
-  },
-  list: {
-    marginTop: 16,
-    gap: 10,
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: RADIUS.card,
-    paddingHorizontal: 14,
-    paddingVertical: 14,
-    gap: 12,
-  },
-  rowHighlight: {
-    backgroundColor: COLORS.mintSoft,
-    borderColor: COLORS.oceanTeal,
-  },
-  rank: {
-    fontFamily: FONTS.headingBold,
-    fontSize: 16,
-    color: COLORS.oceanTeal,
-    width: 28,
-  },
-  body: { flex: 1 },
-  name: {
-    fontFamily: FONTS.headingSemiBold,
-    fontSize: 15,
-    color: COLORS.textPrimary,
-  },
-  area: {
-    fontFamily: FONTS.bodyRegular,
-    fontSize: 13,
-    color: COLORS.textSecondary,
-    marginTop: 2,
-  },
-  kg: {
-    fontFamily: FONTS.headingSemiBold,
-    fontSize: 15,
-    color: COLORS.textPrimary,
-  },
-  hint: {
-    fontFamily: FONTS.bodyRegular,
-    fontSize: 13,
-    color: COLORS.textSecondary,
-    textAlign: 'center',
-    marginTop: 20,
-  },
-  footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
-});

@@ -1,146 +1,64 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
-import { QrCode } from 'lucide-react-native';
-import { SafeScreen, ScreenHeader, PrimaryButton } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
+
+// Figma 29:834 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 66","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
+  {"x":137,"y":59,"w":116,"h":24,"c":"#103f43ff","t":"Vé điểm danh","z":17,"l":24,"align":"CENTER","font":"BeVietnamPro_700Bold"},
+  {"n":"Chi tiết","x":300,"y":50,"w":74,"h":44,"to":"s62"},
+  {"x":323,"y":62,"w":48,"h":19,"c":"#006e69ff","t":"Chi tiết","z":13,"l":19,"align":"RIGHT","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Vé MK-1208","x":20,"y":110,"w":350,"h":535,"c":"#ffffffff","b":"#d8e3ddff","bw":1,"r":23,"to":"s67"},
+  {"n":"Sự kiện","x":20,"y":110,"w":350,"h":115,"c":"#103f43ff"},
+  {"x":40,"y":129,"w":181,"h":33,"c":"#ffffffff","t":"Dọn biển Mỹ Khê","z":23,"l":33,"sp":-0.69,"font":"BeVietnamPro_700Bold"},
+  {"x":41,"y":175,"w":238,"h":20,"c":"#ffffffff","t":"07:30   ·   21/12   ·   Chòi cứu hộ số 2","z":14,"l":20,"font":"BeVietnamPro_500Medium"},
+  {"n":"Icon / QRCode","x":112,"y":250,"w":166,"h":166,"c":"#244a50ff"},
+  {"x":143,"y":433,"w":104,"h":33,"c":"#103f43ff","t":"MK-1208","z":23,"l":33,"align":"CENTER","sp":-0.69,"font":"BeVietnamPro_700Bold"},
+  {"x":121,"y":474,"w":148,"h":20,"c":"#51696bff","t":"Alex Nguyễn   ·   1 suất","z":14,"l":20,"align":"CENTER","font":"BeVietnamPro_500Medium"},
+  {"n":"Detail","x":31,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":43,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":55,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":67,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":79,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":91,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":103,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":115,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":127,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":139,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":151,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":163,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":175,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":187,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":199,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":211,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":223,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":235,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":247,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":259,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":271,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":283,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":295,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":307,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":319,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":331,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":343,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":355,"y":526,"w":6,"h":1,"c":"#b2c6c0ff"},
+  {"n":"Detail","x":8,"y":514,"w":24,"h":24,"c":"#f9f8f2ff","r":12},
+  {"n":"Detail","x":358,"y":514,"w":24,"h":24,"c":"#f9f8f2ff","r":12},
+  {"x":39,"y":564,"w":107,"h":19,"c":"#51696bff","t":"Dụng cụ tại trạm","z":13,"l":19,"font":"BeVietnamPro_500Medium"},
+  {"x":39,"y":590,"w":148,"h":21,"c":"#103f43ff","t":"Găng tay và bao tải","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Đã giữ chỗ","x":248,"y":575,"w":88,"h":28,"c":"#daeee5ff","r":14},
+  {"x":260,"y":580,"w":64,"h":17,"c":"#103f43ff","t":"Đã giữ chỗ","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"x":27.5,"y":670,"w":335,"h":1,"c":"#51696bff","t":"Đưa mã này cho điều phối viên tại chòi số 2 để điểm danh và nhận dụng cụ.","z":13,"l":19,"align":"CENTER","font":"BeVietnamPro_400Regular"},
+  {"n":"Hoàn tất điểm danh","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s67"},
+  {"x":121,"y":762,"w":148,"h":21,"c":"#ffffffff","t":"Hoàn tất điểm danh","z":15,"l":21,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Lucide / check","x":329,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"Check"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#103f4333","r":99},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999,"to":"s64"},
+  {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+];
 
 export default function S66Screen() {
-  const router = useRouter();
-
-  return (
-    <SafeScreen
-      footer={
-        <View style={styles.footer}>
-          <PrimaryButton label="Hoàn tất điểm danh" onPress={() => router.push('/s67')} />
-        </View>
-      }
-    >
-      <ScreenHeader
-        title="Vé điểm danh"
-        rightLabel="Chi tiết"
-        onRightPress={() => router.push('/s62')}
-      />
-
-      <View style={styles.banner}>
-        <Text style={styles.bannerTitle}>Dọn biển Mỹ Khê</Text>
-        <Text style={styles.bannerSub}>07:30  ·  21/12  ·  Chòi cứu hộ số 2</Text>
-      </View>
-
-      <View style={styles.qrCard}>
-        <View style={styles.qrBox}>
-          <QrCode size={140} color={COLORS.deepTeal} strokeWidth={1.5} />
-        </View>
-        <Text style={styles.code}>MK-1208</Text>
-        <Text style={styles.attendee}>Alex Nguyễn  ·  1 suất</Text>
-      </View>
-
-      <View style={styles.gearCard}>
-        <View style={styles.gearBody}>
-          <Text style={styles.gearLabel}>Dụng cụ tại trạm</Text>
-          <Text style={styles.gearTitle}>Găng tay và bao tải</Text>
-        </View>
-        <View style={styles.gearBadge}>
-          <Text style={styles.gearBadgeText}>Đã giữ chỗ</Text>
-        </View>
-      </View>
-
-      <Text style={styles.hint}>
-        Đưa mã này cho điều phối viên tại chòi số 2 để điểm danh và nhận dụng cụ.
-      </Text>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S66" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  banner: {
-    marginTop: 8,
-    backgroundColor: COLORS.deepTeal,
-    borderRadius: RADIUS.hero,
-    paddingHorizontal: 18,
-    paddingVertical: 18,
-  },
-  bannerTitle: {
-    fontFamily: FONTS.headingBold,
-    fontSize: 23,
-    color: COLORS.white,
-  },
-  bannerSub: {
-    fontFamily: FONTS.bodyRegular,
-    fontSize: 14,
-    color: COLORS.white,
-    opacity: 0.9,
-    marginTop: 6,
-  },
-  qrCard: {
-    marginTop: 14,
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: RADIUS.hero,
-    paddingVertical: 22,
-    paddingHorizontal: 18,
-    alignItems: 'center',
-  },
-  qrBox: {
-    padding: 18,
-    backgroundColor: COLORS.softIvory,
-    borderRadius: RADIUS.card,
-  },
-  code: {
-    fontFamily: FONTS.headingBold,
-    fontSize: 23,
-    color: COLORS.textPrimary,
-    marginTop: 16,
-  },
-  attendee: {
-    fontFamily: FONTS.bodyRegular,
-    fontSize: 14,
-    color: COLORS.textSecondary,
-    marginTop: 4,
-  },
-  gearCard: {
-    marginTop: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: RADIUS.card,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-  },
-  gearBody: { flex: 1 },
-  gearLabel: {
-    fontFamily: FONTS.bodyRegular,
-    fontSize: 13,
-    color: COLORS.textSecondary,
-  },
-  gearTitle: {
-    fontFamily: FONTS.headingSemiBold,
-    fontSize: 15,
-    color: COLORS.textPrimary,
-    marginTop: 3,
-  },
-  gearBadge: {
-    backgroundColor: COLORS.mintSoft,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: RADIUS.chip,
-  },
-  gearBadgeText: {
-    fontFamily: FONTS.bodySemiBold,
-    fontSize: 12,
-    color: COLORS.textPrimary,
-  },
-  hint: {
-    fontFamily: FONTS.bodyRegular,
-    fontSize: 13,
-    color: COLORS.textSecondary,
-    textAlign: 'center',
-    marginTop: 18,
-    lineHeight: 19,
-  },
-  footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
-});

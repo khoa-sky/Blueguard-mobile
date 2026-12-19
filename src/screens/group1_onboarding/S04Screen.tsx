@@ -1,142 +1,46 @@
-import React, { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useRouter } from 'expo-router';
-import { Check } from 'lucide-react-native';
-import { PrimaryButton, SafeScreen, ScreenHeader } from '@/components';
-import { USER } from '@/data/mockData';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
+import React from 'react';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
+
+// Figma 6:140 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Journal · S04","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
+  {"n":"Quay lại","x":19,"y":49,"w":44,"h":44,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":22,"to":"BACK"},
+  {"n":"Icon / ChevronLeft","x":31,"y":61,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"x":143.5,"y":60,"w":103,"h":23,"c":"#103f43ff","t":"BLUEGUARD","z":16,"l":23,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
+  {"x":22,"y":111,"w":190,"h":37,"c":"#103f43ff","t":"Tạo tài khoản","z":29,"l":37,"sp":-0.87,"font":"BeVietnamPro_700Bold"},
+  {"x":23,"y":158,"w":291,"h":22,"c":"#526b6aff","t":"Dùng email để lưu lại những lần góp sức.","z":15,"l":22,"font":"BeVietnamPro_400Regular"},
+  {"x":22,"y":210,"w":66,"h":21,"c":"#103f43ff","t":"Họ và tên","z":14,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Họ và tên","x":20,"y":239,"w":350,"h":56,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":13},
+  {"x":36,"y":255,"w":92,"h":22,"c":"#526b6aff","t":"Alex Nguyễn","z":15,"l":22,"font":"BeVietnamPro_500Medium"},
+  {"x":22,"y":308,"w":39,"h":21,"c":"#103f43ff","t":"Email","z":14,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Email","x":20,"y":337,"w":350,"h":56,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":13},
+  {"x":36,"y":353,"w":143,"h":22,"c":"#526b6aff","t":"alex@blueguard.vn","z":15,"l":22,"font":"BeVietnamPro_500Medium"},
+  {"x":22,"y":406,"w":65,"h":21,"c":"#103f43ff","t":"Mật khẩu","z":14,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Mật khẩu","x":20,"y":435,"w":350,"h":56,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":13},
+  {"x":36,"y":451,"w":84,"h":22,"c":"#526b6aff","t":"••••••••••","z":15,"l":22,"font":"BeVietnamPro_500Medium"},
+  {"x":324,"y":452,"w":29,"h":19,"c":"#006e69ff","t":"Hiện","z":13,"l":19,"font":"BeVietnamPro_600SemiBold"},
+  {"x":23,"y":501,"w":194,"h":18,"c":"#526b6aff","t":"Ít nhất 8 ký tự, gồm cả chữ và số.","z":12,"l":18,"font":"BeVietnamPro_500Medium"},
+  {"n":"Sélection","x":20,"y":538,"w":23,"h":23,"c":"#ffffffff","r":11.5},
+  {"n":"Lucide / check · 0.468.0","x":23,"y":541,"w":17,"h":17,"c":"#176b65ff","icon":"Check"},
+  {"x":51,"y":540,"w":290,"h":18,"c":"#103f43ff","t":"Tôi đồng ý với điều khoản và chính sách bảo mật.","z":12,"l":18,"font":"BeVietnamPro_500Medium"},
+  {"n":"Đăng ký","x":20,"y":585,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s05"},
+  {"x":164,"y":601,"w":62,"h":22,"c":"#ffffffff","t":"Đăng ký","z":15,"l":22,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Surface","x":22,"y":670,"w":346,"h":1,"c":"#d1e1d9ff"},
+  {"n":"Tài khoản liên kết","x":119,"y":658,"w":152,"h":26,"c":"#f9f8f2ff"},
+  {"x":140,"y":661,"w":110,"h":19,"c":"#526b6aff","t":"Hoặc tiếp tục với","z":13,"l":19,"align":"CENTER","font":"BeVietnamPro_500Medium"},
+  {"n":"Google","x":20,"y":701,"w":170,"h":51,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":14,"to":"s08"},
+  {"n":"Icon / Google","x":60,"y":716,"w":20,"h":20,"c":"#ffc107ff"},
+  {"x":90,"y":716,"w":51,"h":21,"c":"#103f43ff","t":"Google","z":14,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Apple","x":200,"y":701,"w":170,"h":51,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":14,"to":"s08"},
+  {"n":"Icon / Apple","x":240,"y":716,"w":20,"h":20,"c":"#1c2e31ff"},
+  {"x":270,"y":716,"w":42,"h":21,"c":"#103f43ff","t":"Apple","z":14,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Đã có tài khoản?  Đăng nhập","x":20,"y":767,"w":350,"h":46,"to":"s03"},
+  {"x":94,"y":779,"w":202,"h":21,"c":"#006e69ff","t":"Đã có tài khoản?  Đăng nhập","z":14,"l":21,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#1c2e3133","r":99},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+];
 
 export default function S04Screen() {
-  const router = useRouter();
-  const [name, setName] = useState(USER.name);
-  const [email, setEmail] = useState(USER.email);
-  const [password, setPassword] = useState('••••••••••');
-  const [showPassword, setShowPassword] = useState(false);
-  const [agree, setAgree] = useState(true);
-
-  return (
-    <SafeScreen>
-      <ScreenHeader title="BLUEGUARD" />
-      <Text style={styles.h1}>Tạo tài khoản</Text>
-      <Text style={styles.sub}>Dùng email để lưu lại những lần góp sức.</Text>
-
-      <View style={styles.form}>
-        <View style={styles.field}>
-          <Text style={styles.label}>Họ và tên</Text>
-          <TextInput value={name} onChangeText={setName} style={styles.input} />
-        </View>
-        <View style={styles.field}>
-          <Text style={styles.label}>Email</Text>
-          <TextInput value={email} onChangeText={setEmail} style={styles.input} autoCapitalize="none" />
-        </View>
-        <View style={styles.field}>
-          <Text style={styles.label}>Mật khẩu</Text>
-          <View style={styles.passwordWrap}>
-            <TextInput
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry={!showPassword}
-              style={styles.passwordInput}
-            />
-            <Pressable onPress={() => setShowPassword((v) => !v)} hitSlop={8}>
-              <Text style={styles.toggleText}>{showPassword ? 'Ẩn' : 'Hiện'}</Text>
-            </Pressable>
-          </View>
-          <Text style={styles.hint}>Ít nhất 8 ký tự, gồm cả chữ và số.</Text>
-        </View>
-
-        <Pressable style={styles.checkRow} onPress={() => setAgree(!agree)}>
-          <View style={[styles.box, agree && styles.boxOn]}>
-            {agree ? <Check size={13} color={COLORS.white} strokeWidth={2.5} /> : null}
-          </View>
-          <Text style={styles.checkText}>Tôi đồng ý với điều khoản và chính sách bảo mật.</Text>
-        </Pressable>
-
-        <PrimaryButton label="Đăng ký" onPress={() => router.push('/s05')} />
-
-        <View style={styles.dividerRow}>
-          <View style={styles.line} />
-          <Text style={styles.orText}>Hoặc tiếp tục với</Text>
-          <View style={styles.line} />
-        </View>
-
-        <View style={styles.ssoRow}>
-          <PrimaryButton
-            label="Google"
-            variant="secondary"
-            onPress={() => router.push('/s05')}
-            style={{ flex: 1 }}
-          />
-          <PrimaryButton
-            label="Apple"
-            variant="secondary"
-            onPress={() => router.push('/s05')}
-            style={{ flex: 1 }}
-          />
-        </View>
-
-        <Pressable style={styles.bottomLink} onPress={() => router.push('/s03')}>
-          <Text style={styles.bottomText}>
-            Đã có tài khoản?  <Text style={styles.bottomBold}>Đăng nhập</Text>
-          </Text>
-        </Pressable>
-      </View>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S04" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  h1: { fontFamily: FONTS.headingBold, fontSize: 29, color: COLORS.textPrimary, marginTop: 4 },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 15, color: COLORS.textSecondary, marginTop: 6, marginBottom: 22 },
-  form: { gap: 16 },
-  field: { gap: 6 },
-  label: { fontFamily: FONTS.headingSemiBold, fontSize: 14, color: COLORS.textPrimary },
-  input: {
-    height: 50,
-    borderRadius: RADIUS.input,
-    borderWidth: 1,
-    borderColor: COLORS.inputBorder,
-    backgroundColor: COLORS.white,
-    paddingHorizontal: 14,
-    fontFamily: FONTS.bodyRegular,
-    fontSize: 15,
-    color: COLORS.textPrimary,
-  },
-  passwordWrap: {
-    height: 50,
-    borderRadius: RADIUS.input,
-    borderWidth: 1,
-    borderColor: COLORS.inputBorder,
-    backgroundColor: COLORS.white,
-    paddingHorizontal: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  passwordInput: {
-    flex: 1,
-    fontFamily: FONTS.bodyRegular,
-    fontSize: 15,
-    color: COLORS.textPrimary,
-  },
-  toggleText: { fontFamily: FONTS.headingSemiBold, fontSize: 13, color: COLORS.oceanTeal },
-  hint: { fontFamily: FONTS.bodyRegular, fontSize: 12, color: COLORS.textSecondary },
-  checkRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginVertical: 4 },
-  box: {
-    width: 20,
-    height: 20,
-    borderRadius: 6,
-    borderWidth: 1.5,
-    borderColor: COLORS.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  boxOn: { backgroundColor: COLORS.oceanTeal, borderColor: COLORS.oceanTeal },
-  checkText: { flex: 1, fontFamily: FONTS.bodyRegular, fontSize: 12, color: COLORS.textPrimary },
-  dividerRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginVertical: 4 },
-  line: { flex: 1, height: 1, backgroundColor: COLORS.border },
-  orText: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary },
-  ssoRow: { flexDirection: 'row', gap: 12 },
-  bottomLink: { alignItems: 'center', paddingVertical: 10 },
-  bottomText: { fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textSecondary },
-  bottomBold: { fontFamily: FONTS.headingBold, color: COLORS.oceanTeal },
-});

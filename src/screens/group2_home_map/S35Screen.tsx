@@ -1,177 +1,69 @@
-﻿import React, { useState } from 'react';
-import { ScrollView, View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
-import { Search, Check } from 'lucide-react-native';
-import { SafeScreen, ScreenHeader, PrimaryButton, ListRow } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
+import React from 'react';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
-const AREAS = ['Mỹ Khê', 'Sơn Trà', 'Mân Thái'];
-const STATUSES = ['Chờ xác minh', 'Đã xác minh', 'Đã dọn sạch'];
-const DISTANCES = ['1 km', '5 km', '10 km', 'Tất cả'];
+// Figma 19:1033 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 35","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
+  {"x":136,"y":59,"w":118,"h":24,"c":"#103f43ff","t":"Bộ lọc bản đồ","z":17,"l":24,"font":"BeVietnamPro_700Bold"},
+  {"x":325,"y":62,"w":44,"h":18,"c":"#006e69ff","t":"Đặt lại","z":13,"l":18,"to":"SET_VARIABLE","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Tìm kiếm","x":20,"y":108,"w":350,"h":50,"c":"#ffffffff","b":"#d7e4deff","bw":1,"r":16,"to":"s29"},
+  {"n":"Lucide / search","x":35,"y":123,"w":20,"h":20,"c":"#344b52ff","icon":"Search"},
+  {"x":66,"y":123,"w":179,"h":20,"c":"#51696bff","t":"Khu vực hoặc mã báo cáo","z":14,"l":20,"font":"BeVietnamPro_500Medium"},
+  {"x":20,"y":191,"w":80,"h":28,"c":"#103f43ff","t":"Khu vực","z":20,"l":28,"font":"BeVietnamPro_700Bold"},
+  {"n":"Mỹ Khê","x":20,"y":237,"w":87,"h":36,"c":"#103f43ff","r":18,"to":"s32"},
+  {"x":41.5,"y":246,"w":44,"h":17,"c":"#ffffffff","t":"Mỹ Khê","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Sơn Trà","x":115,"y":237,"w":88,"h":36,"c":"#ffffffff","r":18,"to":"s32"},
+  {"x":136,"y":246,"w":46,"h":17,"c":"#103f43ff","t":"Sơn Trà","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Mân Thái","x":211,"y":237,"w":99,"h":36,"c":"#ffffffff","r":18,"to":"s32"},
+  {"x":233,"y":246,"w":55,"h":17,"c":"#103f43ff","t":"Mân Thái","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"x":20,"y":309,"w":104,"h":28,"c":"#103f43ff","t":"Tình trạng","z":20,"l":28,"font":"BeVietnamPro_700Bold"},
+  {"n":"Detail","x":23,"y":366,"w":10,"h":10,"c":"#bb542fff","r":5},
+  {"x":48,"y":359,"w":100,"h":21,"c":"#103f43ff","t":"Chờ xác minh","z":15,"l":21,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lucide / circle-check","x":345,"y":359,"w":22,"h":22,"c":"#176b65ff","icon":"CircleCheck"},
+  {"n":"Detail","x":23,"y":418,"w":10,"h":10,"c":"#87702cff","r":5},
+  {"x":48,"y":411,"w":91,"h":21,"c":"#103f43ff","t":"Đã xác minh","z":15,"l":21,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lucide / circle-check","x":345,"y":411,"w":22,"h":22,"c":"#176b65ff","icon":"CircleCheck"},
+  {"n":"Detail","x":23,"y":470,"w":10,"h":10,"c":"#006e69ff","r":5},
+  {"x":48,"y":463,"w":93,"h":21,"c":"#103f43ff","t":"Đã dọn sạch","z":15,"l":21,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lucide / circle-check","x":345,"y":463,"w":22,"h":22,"c":"#176b65ff","icon":"CircleCheck"},
+  {"n":"Detail","x":22,"y":510,"w":346,"h":1,"c":"#d7e4deff"},
+  {"x":20,"y":537,"w":133,"h":28,"c":"#103f43ff","t":"Khoảng cách","z":20,"l":28,"font":"BeVietnamPro_700Bold"},
+  {"n":"1 km","x":20,"y":584,"w":70,"h":36,"c":"#ffffffff","r":18},
+  {"x":42,"y":593,"w":26,"h":17,"c":"#103f43ff","t":"1 km","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"5 km","x":99,"y":584,"w":70,"h":36,"c":"#103f43ff","r":18},
+  {"x":119.5,"y":593,"w":29,"h":17,"c":"#ffffffff","t":"5 km","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"10 km","x":178,"y":584,"w":82,"h":36,"c":"#ffffffff","r":18},
+  {"x":202,"y":593,"w":34,"h":17,"c":"#103f43ff","t":"10 km","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Tất cả","x":269,"y":584,"w":88,"h":36,"c":"#ffffffff","r":18},
+  {"x":293.5,"y":593,"w":39,"h":17,"c":"#103f43ff","t":"Tất cả","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Loại rác","x":20,"y":644,"w":350,"h":70,"to":"s22"},
+  {"n":"Lucide / sliders-horizontal","x":23,"y":668,"w":22,"h":22,"c":"#344b52ff","icon":"SlidersHorizontal"},
+  {"x":60,"y":657,"w":184,"h":21,"c":"#103f43ff","t":"Xem danh sách điểm rác","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":60,"y":681,"w":146,"h":17,"c":"#51696bff","t":"Nhựa, lưới, ngư cụ và xốp","z":12,"l":17,"font":"BeVietnamPro_400Regular"},
+  {"n":"Lucide / chevron-right","x":350,"y":670,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Detail","x":60,"y":714,"w":310,"h":1,"c":"#d7e4deff"},
+  {"n":"Hiển thị 3 điểm trên bản đồ","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s33"},
+  {"x":138.5,"y":762,"w":113,"h":21,"c":"#ffffffff","t":"Áp dụng bộ lọc","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Lucide / map","x":328,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"Map"},
+  {"n":"Hiện BG-001","x":324,"y":350,"w":52,"h":42,"c":"#f9f8f2ff","to":"SET_VARIABLE"},
+  {"n":"Detail","x":345,"y":359,"w":21,"h":21,"c":"#f9f8f2ff","b":"#51696bff","bw":1,"r":11},
+  {"n":"Ẩn BG-001","x":324,"y":350,"w":52,"h":42,"c":"#f9f8f2ff","to":"SET_VARIABLE"},
+  {"n":"Lucide / circle-check","x":345,"y":359,"w":22,"h":22,"c":"#176b65ff","icon":"CircleCheck"},
+  {"n":"Hiện BG-002","x":324,"y":402,"w":52,"h":42,"c":"#f9f8f2ff","to":"SET_VARIABLE"},
+  {"n":"Detail","x":345,"y":411,"w":21,"h":21,"c":"#f9f8f2ff","b":"#51696bff","bw":1,"r":11},
+  {"n":"Ẩn BG-002","x":324,"y":402,"w":52,"h":42,"c":"#f9f8f2ff","to":"SET_VARIABLE"},
+  {"n":"Lucide / circle-check","x":345,"y":411,"w":22,"h":22,"c":"#176b65ff","icon":"CircleCheck"},
+  {"n":"Hiện BG-003","x":324,"y":454,"w":52,"h":42,"c":"#f9f8f2ff","to":"SET_VARIABLE"},
+  {"n":"Detail","x":345,"y":463,"w":21,"h":21,"c":"#f9f8f2ff","b":"#51696bff","bw":1,"r":11},
+  {"n":"Ẩn BG-003","x":324,"y":454,"w":52,"h":42,"c":"#f9f8f2ff","to":"SET_VARIABLE"},
+  {"n":"Lucide / circle-check","x":345,"y":463,"w":22,"h":22,"c":"#176b65ff","icon":"CircleCheck"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999,"to":"BACK"},
+  {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#103f4333","r":99},
+];
 
 export default function S35Screen() {
-  const router = useRouter();
-  const [query, setQuery] = useState('');
-  const [area, setArea] = useState('Mỹ Khê');
-  const [statuses, setStatuses] = useState<string[]>(['Chờ xác minh', 'Đã xác minh']);
-  const [distance, setDistance] = useState('5 km');
-
-  const toggleStatus = (item: string) => {
-    setStatuses((prev) =>
-      prev.includes(item) ? prev.filter((s) => s !== item) : [...prev, item]
-    );
-  };
-
-  const resetAll = () => {
-    setQuery('');
-    setArea('Mỹ Khê');
-    setStatuses(['Chờ xác minh', 'Đã xác minh']);
-    setDistance('5 km');
-  };
-
-  return (
-    <SafeScreen scroll={false}>
-      <ScreenHeader title="Bộ lọc bản đồ" rightLabel="Đặt lại" onRightPress={resetAll} />
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        <View style={styles.searchWrap}>
-          <Search size={18} color={COLORS.iconSlate} />
-          <TextInput
-            style={styles.input}
-            placeholder="Khu vực hoặc mã báo cáo"
-            placeholderTextColor={COLORS.textSecondary}
-            value={query}
-            onChangeText={setQuery}
-          />
-        </View>
-
-        <Text style={styles.label}>Khu vực</Text>
-        <View style={styles.chipRow}>
-          {AREAS.map((item) => {
-            const active = area === item;
-            return (
-              <TouchableOpacity
-                key={item}
-                style={[styles.chip, active && styles.chipActive]}
-                onPress={() => setArea(item)}
-              >
-                <Text style={[styles.chipText, active && styles.chipTextActive]}>{item}</Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-
-        <Text style={styles.label}>Tình trạng</Text>
-        <View style={styles.checkList}>
-          {STATUSES.map((item, idx) => {
-            const checked = statuses.includes(item);
-            return (
-              <TouchableOpacity
-                key={item}
-                style={[styles.checkRow, idx === STATUSES.length - 1 && { borderBottomWidth: 0 }]}
-                onPress={() => toggleStatus(item)}
-              >
-                <Text style={styles.checkLabel}>{item}</Text>
-                <View style={[styles.checkbox, checked && styles.checkboxActive]}>
-                  {checked && <Check size={14} color={COLORS.white} />}
-                </View>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-
-        <Text style={styles.label}>Khoảng cách</Text>
-        <View style={styles.chipRow}>
-          {DISTANCES.map((item) => {
-            const active = distance === item;
-            return (
-              <TouchableOpacity
-                key={item}
-                style={[styles.chip, active && styles.chipActive]}
-                onPress={() => setDistance(item)}
-              >
-                <Text style={[styles.chipText, active && styles.chipTextActive]}>{item}</Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-
-        <View style={{ marginTop: 18 }}>
-          <ListRow
-            title="Xem danh sách điểm rác"
-            subtitle="Nhựa, lưới, ngư cụ và xốp"
-            onPress={() => router.push('/s22')}
-            showDivider={false}
-          />
-        </View>
-      </ScrollView>
-
-      <View style={styles.footer}>
-        <PrimaryButton label="Hiển thị 3 điểm phù hợp" onPress={() => router.push('/s33')} />
-      </View>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S35" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  scroll: { paddingHorizontal: 20, paddingBottom: 24 },
-  searchWrap: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.inputBorder,
-    borderRadius: RADIUS.card,
-    paddingHorizontal: 14,
-    height: 48,
-    marginTop: 6,
-  },
-  input: { flex: 1, fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textPrimary },
-  label: {
-    fontFamily: FONTS.headingBold,
-    fontSize: 20,
-    color: COLORS.textPrimary,
-    marginTop: 22,
-    marginBottom: 10,
-  },
-  chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  chip: {
-    backgroundColor: COLORS.softIvory,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    paddingHorizontal: 16,
-    paddingVertical: 9,
-    borderRadius: RADIUS.full,
-  },
-  chipActive: { backgroundColor: COLORS.deepTeal, borderColor: COLORS.deepTeal },
-  chipText: { fontFamily: FONTS.bodyMedium, fontSize: 14, color: COLORS.textPrimary },
-  chipTextActive: { color: COLORS.white },
-  checkList: {
-    backgroundColor: COLORS.white,
-    borderRadius: RADIUS.card,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    paddingHorizontal: 14,
-  },
-  checkRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: 14,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.divider,
-  },
-  checkLabel: { fontFamily: FONTS.bodyRegular, fontSize: 15, color: COLORS.textPrimary },
-  checkbox: {
-    width: 22,
-    height: 22,
-    borderRadius: 6,
-    borderWidth: 1.5,
-    borderColor: COLORS.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  checkboxActive: { backgroundColor: COLORS.oceanTeal, borderColor: COLORS.oceanTeal },
-  footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
-});
-

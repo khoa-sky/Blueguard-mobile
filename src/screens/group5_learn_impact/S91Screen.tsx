@@ -1,164 +1,70 @@
 import React from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
-import { Award } from 'lucide-react-native';
-import { SafeScreen, ScreenHeader, StatStrip, ListRow, BottomNav } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
-import { IMAGES } from '@/data/images';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
-const BARS = [
-  { label: 'T8', kg: 1.4 },
-  { label: 'T9', kg: 2.1 },
-  { label: 'T10', kg: 1.8 },
-  { label: 'T11', kg: 2.9 },
-  { label: 'T12', kg: 3.8 },
+// Figma 30:1271 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 91","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
+  {"x":123,"y":59,"w":144,"h":24,"c":"#103f43ff","t":"Tác động của tôi","z":17,"l":24,"font":"BeVietnamPro_700Bold"},
+  {"n":"Photo / turtle · Matt Botha · Pexels 4777690","x":16,"y":105,"w":358,"h":247,"r":23,"to":"s98","image":"1d2a477f764c"},
+  {"n":"Detail","x":16,"y":105,"w":358,"h":247,"gradient":[[0,"#002d3408"],[1,"#00262ce5"]],"r":23},
+  {"n":"MỸ KHÊ  /  ĐÀ NẴNG","x":33,"y":122,"w":134,"h":26,"c":"#f9f8f2ff","r":13},
+  {"x":44,"y":127,"w":112,"h":15,"c":"#103f43ff","t":"MỸ KHÊ  /  ĐÀ NẴNG","z":11,"l":15,"font":"BeVietnamPro_600SemiBold"},
+  {"x":35,"y":230,"w":121,"h":64,"c":"#ffffffff","t":"18 m²","z":47,"l":64,"sp":-1.41,"font":"BeVietnamPro_700Bold"},
+  {"x":37,"y":298,"w":246,"h":22,"c":"#ffffffff","t":"bờ biển bạn góp phần làm sạch","z":16,"l":22,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lucide / arrow-right · 0.468.0","x":329,"y":299,"w":20,"h":20,"c":"#ffffffff","icon":"ArrowRight"},
+  {"n":"Đã thu gom","x":15,"y":365,"w":120,"h":78,"to":"s97"},
+  {"x":44.5,"y":371,"w":61,"h":34,"c":"#103f43ff","t":"12 kg","z":25,"l":34,"sp":-0.75,"font":"BeVietnamPro_700Bold"},
+  {"x":38,"y":408,"w":74,"h":18,"c":"#51696bff","t":"Đã thu gom","z":13,"l":18,"font":"BeVietnamPro_500Medium"},
+  {"n":"Báo cáo","x":135,"y":365,"w":120,"h":78,"to":"s48"},
+  {"x":186.5,"y":371,"w":17,"h":34,"c":"#103f43ff","t":"3","z":25,"l":34,"sp":-0.75,"font":"BeVietnamPro_700Bold"},
+  {"x":168,"y":408,"w":54,"h":18,"c":"#51696bff","t":"Báo cáo","z":13,"l":18,"font":"BeVietnamPro_500Medium"},
+  {"n":"Detail","x":135,"y":381,"w":1,"h":40,"c":"#d7e4deff"},
+  {"n":"Chiến dịch","x":255,"y":365,"w":120,"h":78,"to":"s61"},
+  {"x":306.5,"y":371,"w":17,"h":34,"c":"#103f43ff","t":"2","z":25,"l":34,"sp":-0.75,"font":"BeVietnamPro_700Bold"},
+  {"x":281,"y":408,"w":68,"h":18,"c":"#51696bff","t":"Chiến dịch","z":13,"l":18,"font":"BeVietnamPro_500Medium"},
+  {"n":"Detail","x":255,"y":381,"w":1,"h":40,"c":"#d7e4deff"},
+  {"n":"Detail","x":22,"y":451,"w":346,"h":1,"c":"#d7e4deff"},
+  {"x":21,"y":474,"w":177,"h":29,"c":"#103f43ff","t":"Nhật ký tháng 12","z":21,"l":29,"font":"BeVietnamPro_700Bold"},
+  {"x":295,"y":480,"w":80,"h":18,"c":"#006e69ff","t":"Xu hướng  →","z":13,"l":18,"to":"s97","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Thẻ tháng","x":20,"y":521,"w":350,"h":122,"c":"#e1f0e8ff","r":17,"to":"s97"},
+  {"x":37,"y":536,"w":84,"h":39,"c":"#103f43ff","t":"3,8 kg","z":28,"l":39,"sp":-0.84,"font":"BeVietnamPro_700Bold"},
+  {"x":38,"y":582,"w":101,"h":18,"c":"#51696bff","t":"Rác đã thu gom","z":13,"l":18,"font":"BeVietnamPro_500Medium"},
+  {"n":"Detail","x":193,"y":581,"w":20,"h":24,"c":"#a0c8b9ff","r":6},
+  {"x":195.5,"y":612,"w":15,"h":15,"c":"#51696bff","t":"T8","z":11,"l":15,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Detail","x":227,"y":575,"w":20,"h":30,"c":"#a0c8b9ff","r":6},
+  {"x":229,"y":612,"w":16,"h":15,"c":"#51696bff","t":"T9","z":11,"l":15,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Detail","x":261,"y":562,"w":20,"h":43,"c":"#a0c8b9ff","r":6},
+  {"x":261,"y":612,"w":20,"h":15,"c":"#51696bff","t":"T10","z":11,"l":15,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Detail","x":295,"y":551,"w":20,"h":54,"c":"#a0c8b9ff","r":6},
+  {"x":296.5,"y":612,"w":17,"h":15,"c":"#51696bff","t":"T11","z":11,"l":15,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Detail","x":329,"y":535,"w":20,"h":70,"c":"#006e69ff","r":6},
+  {"x":329,"y":612,"w":20,"h":15,"c":"#51696bff","t":"T12","z":11,"l":15,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Người bảo vệ biển","x":20,"y":654,"w":350,"h":74,"to":"s95"},
+  {"x":60,"y":667,"w":135,"h":21,"c":"#103f43ff","t":"Người bảo vệ biển","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":60,"y":691,"w":146,"h":17,"c":"#51696bff","t":"Xem bộ huy hiệu của bạn","z":12,"l":17,"font":"BeVietnamPro_400Regular"},
+  {"n":"Lucide / award · 0.468.0","x":23,"y":680,"w":22,"h":22,"c":"#344b52ff","icon":"Award"},
+  {"n":"Lucide / chevron-right · 0.468.0","x":350,"y":682,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Detail","x":60,"y":728,"w":310,"h":1,"c":"#d7e4deff"},
+  {"n":"Lucide / share · 0.468.0","x":337,"y":61,"w":21,"h":21,"c":"#344b52ff","to":"s98","icon":"Share"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999,"to":"s21"},
+  {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"n":"Bottom Navigation","x":0,"y":762,"w":390,"h":82,"c":"#ffffffff","b":"#e2ececff","bw":1},
+  {"x":18,"y":806,"w":53,"h":13,"c":"#858e92ff","t":"Trang chủ","z":11,"align":"CENTER","font":"Inter_500Medium"},
+  {"x":94,"y":806,"w":41,"h":13,"c":"#858e92ff","t":"Dọn rác","z":11,"align":"CENTER","font":"Inter_500Medium"},
+  {"n":"Report FAB","x":171,"y":750,"w":48,"h":48,"c":"#092f36ff","r":999},
+  {"x":174,"y":805,"w":43,"h":13,"c":"#103f43ff","t":"Báo cáo","z":11,"align":"CENTER","font":"Inter_600SemiBold"},
+  {"n":"Active Pill","x":244,"y":772,"w":58,"h":30,"c":"#efebe2ff","r":15},
+  {"x":251,"y":806,"w":50,"h":13,"c":"#103f43ff","t":"Tác động","z":11,"align":"CENTER","font":"Inter_600SemiBold"},
+  {"x":324,"y":806,"w":44,"h":13,"c":"#858e92ff","t":"Cá nhân","z":11,"align":"CENTER","font":"Inter_500Medium"},
+  {"n":"Home Indicator Pill","x":128,"y":832,"w":134,"h":4,"c":"#103f4333","r":2},
+  {"n":"Icon / Home","x":27,"y":775,"w":24,"h":24,"c":"#858e92ff","icon":"Home"},
+  {"n":"Icon / CleanupTeam","x":105,"y":775,"w":24,"h":24,"c":"#858e92ff","icon":"Users"},
+  {"n":"Icon / ImpactChart","x":261,"y":775,"w":24,"h":24,"c":"#092f36ff","icon":"ChartNoAxesColumn"},
+  {"n":"Icon / Profile","x":339,"y":775,"w":24,"h":24,"c":"#858e92ff","icon":"User"},
+  {"n":"Icon / Plus","x":185,"y":764,"w":20,"h":20,"c":"#ffffffff","icon":"Plus"},
 ];
 
 export default function S91Screen() {
-  const router = useRouter();
-  const maxVal = 3.8;
-
-  return (
-    <SafeScreen footer={<BottomNav active="impact" />}>
-      <ScreenHeader title="Tác động của tôi" showBack={false} />
-
-      <View style={styles.heroCard}>
-        <Image source={IMAGES.oceanCover} style={styles.heroImg} />
-        <View style={styles.scrim} />
-        <View style={styles.heroContent}>
-          <View style={styles.chip}>
-            <Text style={styles.chipText}>MỸ KHÊ  /  ĐÀ NẴNG</Text>
-          </View>
-          <View>
-            <Text style={styles.heroBig}>18 m²</Text>
-            <Text style={styles.heroSub}>bờ biển bạn góp phần làm sạch</Text>
-          </View>
-        </View>
-      </View>
-
-      <View style={styles.statWrap}>
-        <StatStrip
-          items={[
-            { value: '12 kg', label: 'Đã thu gom' },
-            { value: '3', label: 'Báo cáo' },
-            { value: '2', label: 'Chiến dịch' },
-          ]}
-        />
-      </View>
-
-      <View style={styles.sectionHeader}>
-        <Text style={styles.section}>Nhật ký tháng 12</Text>
-        <TouchableOpacity onPress={() => router.push('/s97')} activeOpacity={0.7}>
-          <Text style={styles.trendLink}>Xu hướng  →</Text>
-        </TouchableOpacity>
-      </View>
-
-      <View style={styles.chartCard}>
-        <View style={styles.chartRow}>
-          <View style={styles.chartLeft}>
-            <Text style={styles.chartVal}>3,8 kg</Text>
-            <Text style={styles.chartSub}>Rác đã thu gom</Text>
-          </View>
-          <View style={styles.bars}>
-            {BARS.map((item) => {
-              const h = Math.max(16, Math.round((item.kg / maxVal) * 76));
-              const isCurrent = item.label === 'T12';
-              return (
-                <View key={item.label} style={styles.barCol}>
-                  <View
-                    style={[
-                      styles.bar,
-                      { height: h, backgroundColor: isCurrent ? COLORS.deepTeal : COLORS.mutedBar },
-                    ]}
-                  />
-                  <Text style={[styles.barLabel, isCurrent && styles.barLabelActive]}>
-                    {item.label}
-                  </Text>
-                </View>
-              );
-            })}
-          </View>
-        </View>
-      </View>
-
-      <View style={styles.links}>
-        <ListRow
-          title="Người bảo vệ biển"
-          subtitle="Xem bộ huy hiệu của bạn"
-          leftIcon={<Award size={19} color={COLORS.oceanTeal} />}
-          onPress={() => router.push('/s95')}
-          showDivider={false}
-        />
-      </View>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S91" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  heroCard: {
-    marginTop: 6,
-    height: 247,
-    borderRadius: RADIUS.hero,
-    overflow: 'hidden',
-    position: 'relative',
-  },
-  heroImg: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-  },
-  scrim: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    backgroundColor: 'rgba(16, 63, 67, 0.38)',
-  },
-  heroContent: {
-    flex: 1,
-    padding: 18,
-    justifyContent: 'space-between',
-  },
-  chip: {
-    alignSelf: 'flex-start',
-    backgroundColor: 'rgba(247, 244, 238, 0.92)',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: RADIUS.full,
-  },
-  chipText: { fontFamily: FONTS.bodySemiBold, fontSize: 11, color: COLORS.textPrimary },
-  heroBig: { fontFamily: FONTS.headingBold, fontSize: 47, color: COLORS.white, lineHeight: 54 },
-  heroSub: { fontFamily: FONTS.bodyMedium, fontSize: 16, color: COLORS.white, marginTop: 4 },
-  statWrap: { marginTop: 16 },
-  sectionHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: 22,
-    marginBottom: 10,
-  },
-  section: { fontFamily: FONTS.headingBold, fontSize: 21, color: COLORS.textPrimary },
-  trendLink: { fontFamily: FONTS.bodySemiBold, fontSize: 13, color: COLORS.oceanTeal },
-  chartCard: {
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: RADIUS.card,
-    padding: 16,
-  },
-  chartRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 },
-  chartLeft: { justifyContent: 'center', paddingBottom: 14 },
-  chartVal: { fontFamily: FONTS.headingBold, fontSize: 28, color: COLORS.textPrimary },
-  chartSub: { fontFamily: FONTS.bodyRegular, fontSize: 13, color: COLORS.textSecondary, marginTop: 4 },
-  bars: { flex: 1, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', height: 96 },
-  barCol: { alignItems: 'center', flex: 1, gap: 6 },
-  bar: { width: 18, borderRadius: 6 },
-  barLabel: { fontFamily: FONTS.bodyRegular, fontSize: 11, color: COLORS.textSecondary },
-  barLabelActive: { fontFamily: FONTS.bodySemiBold, color: COLORS.deepTeal },
-  links: { marginTop: 12 },
-});

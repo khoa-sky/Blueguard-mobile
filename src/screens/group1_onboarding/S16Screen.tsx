@@ -1,94 +1,37 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
-import { AlertTriangle, ShieldAlert, Waves } from 'lucide-react-native';
-import { PrimaryButton, SafeScreen, ScreenHeader } from '@/components';
-import { COLORS, FONTS, RADIUS, SPACING } from '@/theme/tokens';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
-const RULES = [
-  {
-    icon: AlertTriangle,
-    color: COLORS.danger,
-    bg: COLORS.dangerSoft,
-    title: 'Vật sắc nhọn',
-    desc: 'Tránh chạm tay vào kim tiêm, lưỡi câu hoặc mảnh kính. Báo vị trí cho người điều phối.',
-  },
-  {
-    icon: ShieldAlert,
-    color: COLORS.warning,
-    bg: COLORS.warningSoft,
-    title: 'Hóa chất và thùng lạ',
-    desc: 'Không mở nắp hay di chuyển. Giữ khoảng cách và báo ngay cho đội phụ trách.',
-  },
-  {
-    icon: Waves,
-    color: COLORS.oceanTeal,
-    bg: COLORS.mintSoft,
-    title: 'Thủy triều và ghềnh đá',
-    desc: 'Kiểm tra giờ nước lên, mang giày có độ bám và đi cùng nhóm.',
-  },
+// Figma 8:328 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Journal · S16","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
+  {"n":"Quay lại","x":19,"y":49,"w":44,"h":44,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":22,"to":"BACK"},
+  {"n":"Icon / ChevronLeft","x":31,"y":61,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"x":128.5,"y":60,"w":133,"h":23,"c":"#103f43ff","t":"An toàn ven biển","z":16,"l":23,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
+  {"x":22,"y":120,"w":286,"h":37,"c":"#103f43ff","t":"Trước khi xuống biển","z":29,"l":37,"sp":-0.87,"font":"BeVietnamPro_700Bold"},
+  {"x":23,"y":172,"w":244,"h":22,"c":"#526b6aff","t":"Chỉ thu gom khi bạn thấy an toàn.","z":15,"l":22,"font":"BeVietnamPro_400Regular"},
+  {"n":"Pexels / 9034663 · waste","x":21,"y":233,"w":87,"h":105,"r":14,"image":"059d9ac1b100"},
+  {"x":126,"y":233,"w":104,"h":23,"c":"#103f43ff","t":"Vật sắc nhọn","z":16,"l":23,"font":"BeVietnamPro_600SemiBold"},
+  {"x":126,"y":267,"w":216,"h":57,"c":"#526b6aff","t":"Tránh chạm tay vào kim tiêm,\nlưỡi câu hoặc mảnh kính. Báo vị trí\ncho người điều phối.","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
+  {"n":"Surface","x":22,"y":354,"w":346,"h":1,"c":"#d1e1d9ff"},
+  {"n":"Hóa chất và thùng lạ","x":21,"y":374,"w":87,"h":105,"r":14},
+  {"n":"White knockout · WarningCircle","x":56.58,"y":418.58,"w":15.84,"h":15.84,"c":"#ffffffff","r":7.92},
+  {"n":"Phosphor / WarningCircle Fill","x":52.5,"y":414.5,"w":24,"h":24},
+  {"n":"Vector","x":54.75,"y":416.75,"w":19.5,"h":19.5,"c":"#a83b36ff","vector":["M 9.750004053115793 0 C 7.821636187501207 6.661337984860024e-16 5.936573658256714 0.5718275466802198 4.333194388287042 1.6431712702440373 C 2.72981511831737 2.714514993807855 1.4801333333710391 4.237256602146545 0.7421789285848378 6.018836112662219 C 0.004224523798636359 7.800415623177893 -0.18885799780606097 9.760816037390438 0.1873479141676028 11.652130795695758 C 0.5635538261412666 13.543445554001078 1.4921511940858083 15.280729009567752 2.8557131784215923 16.644290993903535 C 4.219275162757376 18.00785297823932 5.956558975951909 18.936449541521174 7.847873734257229 19.312655453494838 C 9.73918849256255 19.6888613654685 11.699587476263655 19.495778843863807 13.481166986779328 18.757824439077606 C 15.262746497295002 18.019870034291404 16.785488820889412 16.770187981124177 17.85683254445323 15.166808711154506 C 18.928176268017047 13.563429441184834 19.500003814697262 11.67836762719606 19.500003814697266 9.749999761581474 C 19.497273984490125 7.164976898462944 18.469167972976383 4.686611895399559 16.641279767323116 2.858723689746291 C 14.813391561669848 1.0308354840930232 12.335026916234323 0.0027298302071396933 9.750004053115793 0 Z M 9.00000407145568 5.249999871620794 C 9.00000407145568 5.051087501809561 9.07902184651934 4.860322218747261 9.2196741233808 4.719669941885801 C 9.36032640024226 4.579017665024341 9.55109168330456 4.49999988996068 9.750004053115793 4.49999988996068 C 9.948916422927027 4.49999988996068 10.139682421245046 4.579017665024341 10.280334698106506 4.719669941885801 C 10.420986974967965 4.860322218747261 10.500004034775907 5.051087501809561 10.500004034775907 5.249999871620794 L 10.500004034775907 10.499999743241588 C 10.500004034775907 10.698912113052822 10.420986974967965 10.88967811137084 10.280334698106506 11.030330388232299 C 10.139682421245046 11.170982665093758 9.948916422927027 11.2499997249017 9.750004053115793 11.2499997249017 C 9.55109168330456 11.2499997249017 9.36032640024226 11.170982665093758 9.2196741233808 11.030330388232299 C 9.07902184651934 10.88967811137084 9.00000407145568 10.698912113052822 9.00000407145568 10.499999743241588 L 9.00000407145568 5.249999871620794 Z M 9.750004053115793 14.999999633202268 C 9.527500068621803 14.999999633202268 9.309993151159071 14.934019092364558 9.12498785593605 14.810402508016743 C 8.939982560713029 14.686785923668928 8.795788086069958 14.511084663673381 8.710639502191842 14.30551780051415 C 8.625490918313726 14.099950937354917 8.60321216668056 13.873752075922813 8.646620538989854 13.655523443087047 C 8.690028911299148 13.43729481025128 8.797174726629459 13.236839197993454 8.954508800885444 13.07950512373747 C 9.111842875141429 12.922171049481484 9.312298487399255 12.815024518895452 9.530527120235021 12.771616146586158 C 9.748755753070787 12.728207774276864 9.974955329758611 12.750487241165752 10.180522192917843 12.835635825043868 C 10.386089056077076 12.920784408921984 10.561790316072624 13.064978168309333 10.685406900420439 13.249983463532354 C 10.809023484768254 13.434988758755376 10.875004025605962 13.652495676218107 10.875004025605962 13.874999660712097 C 10.875004025605962 14.173368204253077 10.756477010970546 14.459515776806603 10.545498590090421 14.670494197686727 C 10.334520169210297 14.881472618566852 10.048372596656773 14.999999633202268 9.750004053115793 14.999999633202268 Z"]},
+  {"x":126,"y":374,"w":165,"h":23,"c":"#103f43ff","t":"Hóa chất và thùng lạ","z":16,"l":23,"font":"BeVietnamPro_600SemiBold"},
+  {"x":126,"y":408,"w":188,"h":57,"c":"#526b6aff","t":"Không mở nắp hay di chuyển.\nGiữ khoảng cách và báo ngay\ncho đội phụ trách.","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
+  {"n":"Surface","x":22,"y":495,"w":346,"h":1,"c":"#d1e1d9ff"},
+  {"n":"Pexels / 6875504 · coast","x":21,"y":515,"w":87,"h":105,"r":14,"image":"d9e74754c65f"},
+  {"x":126,"y":515,"w":182,"h":23,"c":"#103f43ff","t":"Thủy triều và ghềnh đá","z":16,"l":23,"font":"BeVietnamPro_600SemiBold"},
+  {"x":126,"y":549,"w":207,"h":38,"c":"#526b6aff","t":"Kiểm tra giờ nước lên, mang giày\ncó độ bám và đi cùng nhóm.","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
+  {"n":"Xem hướng dẫn an toàn đầy đủ","x":20,"y":672,"w":350,"h":46,"to":"s81"},
+  {"x":87,"y":684,"w":216,"h":21,"c":"#006e69ff","t":"Xem hướng dẫn an toàn đầy đủ","z":14,"l":21,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Đã hiểu","x":20,"y":745,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s20"},
+  {"x":166.5,"y":761,"w":57,"h":22,"c":"#ffffffff","t":"Đã hiểu","z":15,"l":22,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#1c2e3133","r":99},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
 ];
 
 export default function S16Screen() {
-  const router = useRouter();
-
-  return (
-    <SafeScreen
-      footer={
-        <View style={styles.footer}>
-          <PrimaryButton label="Đã hiểu" onPress={() => router.push('/s20')} />
-        </View>
-      }
-    >
-      <ScreenHeader title="An toàn ven biển" />
-      <Text style={styles.h1}>Trước khi xuống biển</Text>
-      <Text style={styles.sub}>Chỉ thu gom khi bạn thấy an toàn.</Text>
-
-      <View style={styles.list}>
-        {RULES.map((r) => {
-          const Icon = r.icon;
-          return (
-            <View key={r.title} style={styles.row}>
-              <View style={[styles.iconBox, { backgroundColor: r.bg }]}>
-                <Icon size={20} color={r.color} strokeWidth={1.8} />
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.title}>{r.title}</Text>
-                <Text style={styles.desc}>{r.desc}</Text>
-              </View>
-            </View>
-          );
-        })}
-      </View>
-
-      <Pressable style={styles.guideLink} onPress={() => router.push('/s81')}>
-        <Text style={styles.guideLinkText}>Xem hướng dẫn an toàn đầy đủ</Text>
-      </Pressable>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S16" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  h1: { fontFamily: FONTS.headingBold, fontSize: 29, color: COLORS.textPrimary, marginTop: 4 },
-  sub: { fontFamily: FONTS.bodyRegular, fontSize: 15, color: COLORS.textSecondary, marginTop: 6, marginBottom: 22 },
-  list: { gap: 18 },
-  row: {
-    flexDirection: 'row',
-    gap: 14,
-    paddingBottom: 18,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-  },
-  iconBox: {
-    width: 44,
-    height: 44,
-    borderRadius: RADIUS.chip,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: { fontFamily: FONTS.headingSemiBold, fontSize: 16, color: COLORS.textPrimary },
-  desc: { fontFamily: FONTS.bodyRegular, fontSize: 13, lineHeight: 20, color: COLORS.textSecondary, marginTop: 4 },
-  guideLink: { alignItems: 'center', paddingVertical: 18 },
-  guideLinkText: { fontFamily: FONTS.headingSemiBold, fontSize: 14, color: COLORS.oceanTeal },
-  footer: { paddingHorizontal: SPACING.xl, paddingVertical: 16 },
-});

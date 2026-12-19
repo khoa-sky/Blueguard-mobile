@@ -176,8 +176,8 @@ export const SCREEN_DIRECTORY = [
   { id: 's78', code: 'S78', title: 'Bảng xếp hạng Đà Nẵng', group: '4 · Cộng đồng' },
   // Nhóm 5: Học biển, Tác động & Hồ sơ (10)
   { id: 's81', code: 'S81', title: 'Thư viện khám phá biển', group: '5 · Học biển & Tác động' },
-  { id: 's83', code: 'S83', title: 'Bài đọc rạn san hô', group: '5 · Học biển & Tác động' },
-  { id: 's85', code: 'S85', title: 'Hồ sơ sinh vật biển', group: '5 · Học biển & Tác động' },
+  { id: 's82', code: 'S82', title: 'Học về rạn san hô', group: '5 · Học biển & Tác động' },
+  { id: 's84', code: 'S84', title: 'Lặn ngắm san hô an toàn', group: '5 · Học biển & Tác động' },
   { id: 's86', code: 'S86', title: 'Trắc nghiệm kiến thức', group: '5 · Học biển & Tác động' },
   { id: 's91', code: 'S91', title: 'Tổng quan tác động', group: '5 · Học biển & Tác động' },
   { id: 's95', code: 'S95', title: 'Huy hiệu & ghi nhận', group: '5 · Học biển & Tác động' },

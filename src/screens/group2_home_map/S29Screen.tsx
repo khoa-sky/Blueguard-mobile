@@ -1,156 +1,51 @@
-import React, { useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useRouter } from 'expo-router';
-import { ChevronRight, Search } from 'lucide-react-native';
-import { SafeScreen } from '@/components';
-import { IMAGES } from '@/data/images';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
+import React from 'react';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
-const TABS = ['Tất cả', 'Bãi biển', 'Báo cáo', 'Chiến dịch'] as const;
-
-const RESULTS = [
-  {
-    id: 'r1',
-    type: 'Bãi biển',
-    title: 'Bãi biển Mỹ Khê',
-    subtitle: 'Đà Nẵng · 3 điểm ghi nhận',
-    image: IMAGES.mykheAerial,
-    route: '/s32' as const,
-  },
-  {
-    id: 'r2',
-    type: 'Báo cáo',
-    title: 'Rác nhựa ở Bắc Mỹ Khê',
-    subtitle: 'BG-001 · Cách bạn 400 m',
-    image: IMAGES.pollutionBottles,
-    route: '/s34' as const,
-  },
-  {
-    id: 'r3',
-    type: 'Chiến dịch',
-    title: 'Dọn biển Mỹ Khê',
-    subtitle: '21/12 · 07:30 · Còn 12 chỗ',
-    image: IMAGES.cleanupTeam,
-    route: '/s62' as const,
-  },
-  {
-    id: 'r4',
-    type: 'Tất cả',
-    title: 'Rùa biển xanh',
-    subtitle: 'Hồ sơ sinh vật biển',
-    image: IMAGES.oceanSunset,
-    route: '/s83' as const,
-  },
+// Figma 19:1586 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 29","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
+  {"n":"Tìm kiếm","x":20,"y":53,"w":285,"h":50,"c":"#ffffffff","b":"#d7e4deff","bw":1,"r":16,"to":"s32"},
+  {"n":"Lucide / search","x":35,"y":68,"w":20,"h":20,"c":"#344b52ff","icon":"Search"},
+  {"x":66,"y":68,"w":51,"h":20,"c":"#51696bff","t":"Mỹ Khê","z":14,"l":20,"font":"BeVietnamPro_500Medium"},
+  {"x":337,"y":68,"w":29,"h":21,"c":"#006e69ff","t":"Hủy","z":15,"l":21,"to":"s21","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Tất cả","x":20,"y":126,"w":67,"h":36,"c":"#103f43ff","r":18},
+  {"x":34,"y":135,"w":39,"h":17,"c":"#ffffffff","t":"Tất cả","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Bãi biển","x":94,"y":126,"w":76,"h":36,"c":"#ffffffff","r":18,"to":"s32"},
+  {"x":107.5,"y":135,"w":49,"h":17,"c":"#103f43ff","t":"Bãi biển","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Báo cáo","x":177,"y":126,"w":80,"h":36,"c":"#ffffffff","r":18,"to":"s22"},
+  {"x":191.5,"y":135,"w":51,"h":17,"c":"#103f43ff","t":"Báo cáo","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Chiến dịch","x":264,"y":126,"w":105,"h":36,"c":"#ffffffff","r":18,"to":"s61"},
+  {"x":284.5,"y":135,"w":64,"h":17,"c":"#103f43ff","t":"Chiến dịch","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"x":20,"y":195,"w":233,"h":28,"c":"#103f43ff","t":"4 kết quả cho “Mỹ Khê”","z":20,"l":28,"font":"BeVietnamPro_700Bold"},
+  {"n":"Bãi biển Mỹ Khê","x":20,"y":247,"w":350,"h":101,"to":"s33"},
+  {"n":"Pexels · Tugce Turan · 40479440","x":20,"y":256,"w":82,"h":82,"r":12,"image":"8e9b9b8482fa"},
+  {"x":116,"y":275.5,"w":119,"h":21,"c":"#103f43ff","t":"Bãi biển Mỹ Khê","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":116,"y":301.5,"w":160,"h":17,"c":"#51696bff","t":"Đà Nẵng  ·  3 điểm ghi nhận","z":12,"l":17,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lucide / chevron-right","x":353,"y":289.5,"w":16,"h":16,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Detail","x":116,"y":352,"w":252,"h":1,"c":"#d7e4deff"},
+  {"n":"Rác nhựa ở Bắc Mỹ Khê","x":20,"y":358,"w":350,"h":101,"to":"s34"},
+  {"n":"Pexels · Ron Lach · 9034663","x":20,"y":367,"w":82,"h":82,"r":12,"image":"be9d2740d11b"},
+  {"x":116,"y":386.5,"w":174,"h":21,"c":"#103f43ff","t":"Rác nhựa ở Bắc Mỹ Khê","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":116,"y":412.5,"w":159,"h":17,"c":"#51696bff","t":"BG-001  ·  Cách bạn 400 m","z":12,"l":17,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lucide / chevron-right","x":353,"y":400.5,"w":16,"h":16,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Detail","x":116,"y":463,"w":252,"h":1,"c":"#d7e4deff"},
+  {"n":"Dọn biển Mỹ Khê","x":20,"y":469,"w":350,"h":101,"to":"s23"},
+  {"n":"Photo / event · Ron Lach · Pexels 9035238","x":20,"y":478,"w":82,"h":82,"r":12,"image":"8c116cef4e75"},
+  {"x":116,"y":497.5,"w":124,"h":21,"c":"#103f43ff","t":"Dọn biển Mỹ Khê","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":116,"y":523.5,"w":160,"h":17,"c":"#51696bff","t":"21/12  ·  07:30  ·  Còn 12 chỗ","z":12,"l":17,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lucide / chevron-right","x":353,"y":511.5,"w":16,"h":16,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Detail","x":116,"y":574,"w":252,"h":1,"c":"#d7e4deff"},
+  {"n":"Rùa biển xanh","x":20,"y":580,"w":350,"h":101,"to":"s82"},
+  {"n":"Photo / turtle · Matt Botha · Pexels 4777690","x":20,"y":589,"w":82,"h":82,"r":12,"image":"1d2a477f764c"},
+  {"x":116,"y":608.5,"w":104,"h":21,"c":"#103f43ff","t":"Rùa biển xanh","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":116,"y":634.5,"w":111,"h":17,"c":"#51696bff","t":"Hồ sơ sinh vật biển","z":12,"l":17,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lucide / chevron-right","x":353,"y":622.5,"w":16,"h":16,"c":"#858e92ff","icon":"ChevronRight"},
+  {"x":118,"y":749,"w":162,"h":21,"c":"#006e69ff","t":"Mở bản đồ khu vực  →","z":15,"l":21,"to":"s33","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#103f4333","r":99},
 ];
 
 export default function S29Screen() {
-  const router = useRouter();
-  const [query, setQuery] = useState('Mỹ Khê');
-  const [activeTab, setActiveTab] = useState<(typeof TABS)[number]>('Tất cả');
-
-  const filtered =
-    activeTab === 'Tất cả' ? RESULTS : RESULTS.filter((r) => r.type === activeTab);
-
-  return (
-    <SafeScreen>
-      <View style={styles.topRow}>
-        <View style={styles.searchBox}>
-          <Search size={18} color={COLORS.iconSlate} />
-          <TextInput
-            value={query}
-            onChangeText={setQuery}
-            placeholder="Mỹ Khê"
-            placeholderTextColor={COLORS.textMuted}
-            style={styles.input}
-          />
-        </View>
-        <Pressable onPress={() => router.back()} hitSlop={8}>
-          <Text style={styles.cancel}>Hủy</Text>
-        </Pressable>
-      </View>
-
-      <View style={styles.chipRow}>
-        {TABS.map((tab) => {
-          const active = activeTab === tab;
-          return (
-            <Pressable
-              key={tab}
-              style={[styles.chip, active && styles.chipActive]}
-              onPress={() => setActiveTab(tab)}
-            >
-              <Text style={[styles.chipText, active && styles.chipTextActive]}>{tab}</Text>
-            </Pressable>
-          );
-        })}
-      </View>
-
-      <Text style={styles.sec}>
-        {filtered.length} kết quả cho “{query || 'Mỹ Khê'}”
-      </Text>
-
-      <View style={styles.list}>
-        {filtered.map((item, idx) => (
-          <Pressable
-            key={item.id}
-            style={[styles.row, idx < filtered.length - 1 && styles.divider]}
-            onPress={() => router.push(item.route)}
-          >
-            <Image source={item.image} style={styles.thumb} />
-            <View style={{ flex: 1 }}>
-              <Text style={styles.rowTitle}>{item.title}</Text>
-              <Text style={styles.rowSub}>{item.subtitle}</Text>
-            </View>
-            <ChevronRight size={17} color={COLORS.textMuted} />
-          </Pressable>
-        ))}
-      </View>
-
-      <Pressable style={styles.mapLink} onPress={() => router.push('/s33')}>
-        <Text style={styles.mapLinkText}>Mở bản đồ khu vực  →</Text>
-      </Pressable>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S29" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  topRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    marginTop: 8,
-    marginBottom: 14,
-  },
-  searchBox: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    backgroundColor: COLORS.white,
-    borderRadius: RADIUS.input,
-    borderWidth: 1,
-    borderColor: COLORS.inputBorder,
-    paddingHorizontal: 14,
-    height: 46,
-  },
-  input: { flex: 1, fontFamily: FONTS.bodyRegular, fontSize: 14, color: COLORS.textPrimary },
-  cancel: { fontFamily: FONTS.headingSemiBold, fontSize: 15, color: COLORS.oceanTeal },
-  chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 18 },
-  chip: {
-    backgroundColor: COLORS.stone,
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: RADIUS.full,
-  },
-  chipActive: { backgroundColor: COLORS.deepTeal },
-  chipText: { fontFamily: FONTS.headingSemiBold, fontSize: 12, color: COLORS.textPrimary },
-  chipTextActive: { color: COLORS.white },
-  sec: { fontFamily: FONTS.headingBold, fontSize: 20, color: COLORS.textPrimary, marginBottom: 10 },
-  list: { marginBottom: 16 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12 },
-  divider: { borderBottomWidth: 1, borderBottomColor: COLORS.border },
-  thumb: { width: 68, height: 68, borderRadius: 12 },
-  rowTitle: { fontFamily: FONTS.headingSemiBold, fontSize: 15, color: COLORS.textPrimary },
-  rowSub: { fontFamily: FONTS.bodyRegular, fontSize: 12, color: COLORS.textSecondary, marginTop: 3 },
-  mapLink: { alignSelf: 'center', paddingVertical: 14 },
-  mapLinkText: { fontFamily: FONTS.headingSemiBold, fontSize: 15, color: COLORS.oceanTeal },
-});

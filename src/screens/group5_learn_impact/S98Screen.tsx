@@ -1,140 +1,40 @@
-﻿import React, { useState } from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
-import { SafeScreen, ScreenHeader, PrimaryButton } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
-import { IMAGES } from '@/data/images';
+import React from 'react';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
-const RANGES = ['Tháng 12', 'Quý 4/2026', 'Cả năm'];
+// Figma 30:1534 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 98","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
+  {"x":122.5,"y":59,"w":145,"h":24,"c":"#103f43ff","t":"Chia sẻ tác động","z":17,"l":24,"font":"BeVietnamPro_700Bold"},
+  {"n":"Photo / foam · Marina Zvada · Pexels 39337597","x":19,"y":111,"w":352,"h":440,"r":18,"image":"0bf62e100bfa"},
+  {"n":"Detail","x":19,"y":111,"w":352,"h":440,"gradient":[[0,"#002d345c"],[1,"#00262cc2"]],"r":18},
+  {"x":94,"y":133,"w":85,"h":18,"c":"#ffffffff","t":"BLUEGUARD","z":13,"l":18,"font":"BeVietnamPro_800ExtraBold"},
+  {"x":259,"y":135,"w":90,"h":15,"c":"#ffffffff","t":"QUÝ IV   /   2026","z":11,"l":15,"font":"BeVietnamPro_600SemiBold"},
+  {"x":38,"y":336,"w":105,"h":44,"c":"#ffffffff","t":"Mỹ Khê","z":32,"l":44,"sp":-0.96,"font":"Lora_400Regular_Italic"},
+  {"x":34,"y":375,"w":163,"h":90,"c":"#ffffffff","t":"12 kg","z":66,"l":90,"sp":-1.98,"font":"BeVietnamPro_800ExtraBold"},
+  {"x":40,"y":467,"w":230,"h":22,"c":"#ffffffff","t":"rác đã được đưa khỏi bờ biển","z":16,"l":22,"font":"BeVietnamPro_500Medium"},
+  {"n":"Detail","x":40,"y":508,"w":310,"h":1,"c":"#ffffffff","a":0.5},
+  {"x":40,"y":519,"w":75,"h":17,"c":"#ffffffff","t":"Alex Nguyễn","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"x":297,"y":520,"w":53,"h":15,"c":"#ffffffff","t":"ĐÀ NẴNG","z":11,"l":15,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Lucide / waves · 0.468.0","x":50.5,"y":131.175,"w":24,"h":24,"c":"#ffffffff","icon":"Waves"},
+  {"x":22,"y":584,"w":75,"h":22,"c":"#103f43ff","t":"Thời gian","z":16,"l":22,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Kỳ chia sẻ","x":20,"y":621,"w":350,"h":48,"c":"#e5ece6ff","r":15},
+  {"n":"Tháng 12","x":24,"y":625,"w":114,"h":40,"r":12,"to":"s97"},
+  {"x":51.5,"y":636,"w":59,"h":18,"c":"#103f43ff","t":"Tháng 12","z":13,"l":18,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Quý 4/2026","x":138,"y":625,"w":114,"h":40,"c":"#103f43ff","r":12,"to":"s97"},
+  {"x":155,"y":636,"w":80,"h":18,"c":"#ffffffff","t":"Quý 4/2026","z":13,"l":18,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Cả năm","x":252,"y":625,"w":114,"h":40,"r":12,"to":"s97"},
+  {"x":284,"y":636,"w":50,"h":18,"c":"#103f43ff","t":"Cả năm","z":13,"l":18,"font":"BeVietnamPro_600SemiBold"},
+  {"x":71.5,"y":693,"w":247,"h":18,"c":"#51696bff","t":"Thẻ chỉ hiển thị tên và kết quả thu gom.","z":13,"l":18,"font":"BeVietnamPro_400Regular"},
+  {"n":"Chia sẻ","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s91"},
+  {"x":167,"y":762,"w":56,"h":21,"c":"#ffffffff","t":"Chia sẻ","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Lucide / share · 0.468.0","x":328,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"Share"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999,"to":"s91"},
+  {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#103f4333","r":99},
+];
 
 export default function S98Screen() {
-  const router = useRouter();
-  const [range, setRange] = useState('Quý 4/2026');
-
-  const periodTag =
-    range === 'Tháng 12'
-      ? 'THÁNG 12   /   2026'
-      : range === 'Cả năm'
-        ? 'CẢ NĂM   /   2026'
-        : 'QUÝ IV   /   2026';
-
-  return (
-    <SafeScreen
-      footer={
-        <View style={styles.footer}>
-          <PrimaryButton label="Chia sẻ" onPress={() => router.push('/s91')} />
-        </View>
-      }
-    >
-      <ScreenHeader title="Chia sẻ tác động" />
-
-      <View style={styles.storyCard}>
-        <Image source={IMAGES.oceanCover} style={styles.storyImg} />
-        <View style={styles.scrim} />
-        <View style={styles.storyContent}>
-          <View style={styles.topRow}>
-            <Text style={styles.brand}>BLUEGUARD</Text>
-            <Text style={styles.periodTag}>{periodTag}</Text>
-          </View>
-          <View>
-            <Text style={styles.location}>Mỹ Khê</Text>
-            <Text style={styles.storyBig}>12 kg</Text>
-            <Text style={styles.storyText}>rác đã được đưa khỏi bờ biển</Text>
-            <View style={styles.bottomRow}>
-              <Text style={styles.author}>Alex Nguyễn</Text>
-              <Text style={styles.city}>ĐÀ NẴNG</Text>
-            </View>
-          </View>
-        </View>
-      </View>
-
-      <Text style={styles.label}>Thời gian</Text>
-      <View style={styles.chipRow}>
-        {RANGES.map((item) => {
-          const active = range === item;
-          return (
-            <TouchableOpacity
-              key={item}
-              style={[styles.chip, active && styles.chipActive]}
-              onPress={() => setRange(item)}
-              activeOpacity={0.8}
-            >
-              <Text style={[styles.chipText, active && styles.chipTextActive]}>{item}</Text>
-            </TouchableOpacity>
-          );
-        })}
-      </View>
-
-      <Text style={styles.note}>Thẻ chỉ hiển thị tên và kết quả thu gom.</Text>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S98" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  storyCard: {
-    marginTop: 8,
-    height: 410,
-    borderRadius: RADIUS.hero,
-    overflow: 'hidden',
-    position: 'relative',
-  },
-  storyImg: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-  },
-  scrim: {
-    position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    backgroundColor: 'rgba(16, 63, 67, 0.44)',
-  },
-  storyContent: {
-    flex: 1,
-    padding: 22,
-    justifyContent: 'space-between',
-  },
-  topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  brand: { fontFamily: FONTS.bodySemiBold, fontSize: 13, color: COLORS.white, letterSpacing: 1.2 },
-  periodTag: { fontFamily: FONTS.bodyMedium, fontSize: 11, color: COLORS.white, letterSpacing: 0.8 },
-  location: { fontFamily: FONTS.headingBold, fontSize: 32, color: COLORS.white },
-  storyBig: { fontFamily: FONTS.headingBold, fontSize: 60, color: COLORS.white, lineHeight: 68 },
-  storyText: { fontFamily: FONTS.bodyMedium, fontSize: 16, color: COLORS.white, marginTop: 4 },
-  bottomRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: 18,
-    paddingTop: 12,
-    borderTopWidth: 1,
-    borderTopColor: 'rgba(255, 255, 255, 0.25)',
-  },
-  author: { fontFamily: FONTS.bodyMedium, fontSize: 12, color: COLORS.white },
-  city: { fontFamily: FONTS.bodySemiBold, fontSize: 11, color: COLORS.white, letterSpacing: 1 },
-  label: { fontFamily: FONTS.headingSemiBold, fontSize: 16, color: COLORS.textPrimary, marginTop: 20, marginBottom: 10 },
-  chipRow: { flexDirection: 'row', gap: 8 },
-  chip: {
-    backgroundColor: COLORS.softIvory,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: RADIUS.full,
-  },
-  chipActive: { backgroundColor: COLORS.deepTeal, borderColor: COLORS.deepTeal },
-  chipText: { fontFamily: FONTS.bodyMedium, fontSize: 13, color: COLORS.textPrimary },
-  chipTextActive: { color: COLORS.white },
-  note: {
-    fontFamily: FONTS.bodyRegular,
-    fontSize: 13,
-    color: COLORS.textSecondary,
-    marginTop: 14,
-  },
-  footer: { paddingHorizontal: 20, paddingVertical: 14, backgroundColor: COLORS.canvas },
-});

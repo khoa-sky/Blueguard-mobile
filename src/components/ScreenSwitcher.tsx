@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { LayoutGrid, X } from 'lucide-react-native';
+import { X } from 'lucide-react-native';
 import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
 import { SCREEN_DIRECTORY } from '@/data/mockData';
 
@@ -10,14 +10,13 @@ export function ScreenSwitcher() {
   const [open, setOpen] = useState(false);
   const router = useRouter();
 
+
+
   const groups = Array.from(new Set(SCREEN_DIRECTORY.map((s) => s.group)));
 
   return (
     <>
-      <Pressable style={styles.trigger} onPress={() => setOpen(true)}>
-        <LayoutGrid size={14} color={COLORS.white} />
-        <Text style={styles.triggerText}>50 màn</Text>
-      </Pressable>
+      <Pressable accessibilityLabel="Danh mục 50 màn" testID="screen-menu" style={styles.trigger} onLongPress={() => setOpen(true)} />
 
       <Modal visible={open} animationType="slide" transparent>
         <View style={styles.backdrop}>
@@ -60,24 +59,8 @@ export function ScreenSwitcher() {
 }
 
 const styles = StyleSheet.create({
-  trigger: {
-    position: 'absolute',
-    right: 12,
-    bottom: 92,
-    zIndex: 99,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    backgroundColor: 'rgba(16, 63, 67, 0.88)',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: RADIUS.full,
-  },
-  triggerText: {
-    fontFamily: FONTS.headingSemiBold,
-    fontSize: 11,
-    color: COLORS.white,
-  },
+  // Long-press the status area to open the review menu without covering the design.
+  trigger: { position: 'absolute', top: 0, alignSelf: 'center', width: 120, height: 44, zIndex: 99 },
   backdrop: {
     flex: 1,
     backgroundColor: 'rgba(16, 30, 34, 0.45)',

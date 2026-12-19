@@ -1,152 +1,59 @@
 import React from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
-import { ChevronRight, PlusCircle } from 'lucide-react-native';
-import { SafeScreen, ScreenHeader, HeroPhotoCard, BottomNav } from '@/components';
-import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
-import { IMAGES } from '@/data/images';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
+
+// Figma 29:661 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"Mỹ Khê / 61","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
+  {"x":157.5,"y":59,"w":75,"h":24,"c":"#103f43ff","t":"Dọn biển","z":17,"l":24,"align":"CENTER","font":"BeVietnamPro_700Bold"},
+  {"n":"+ Tạo","x":300,"y":50,"w":74,"h":44,"to":"s63"},
+  {"x":335,"y":62,"w":36,"h":19,"c":"#006e69ff","t":"+ Tạo","z":13,"l":19,"align":"RIGHT","font":"BeVietnamPro_600SemiBold"},
+  {"x":20,"y":109,"w":254,"h":37,"c":"#103f43ff","t":"Cuối tuần ở Đà Nẵng","z":26,"l":37,"sp":-0.78,"font":"BeVietnamPro_700Bold"},
+  {"x":22,"y":153,"w":346,"h":1,"c":"#51696bff","t":"Hai buổi dọn biển đang nhận tình nguyện viên.","z":14,"l":20,"font":"BeVietnamPro_400Regular"},
+  {"n":"Pexels / 9034660","x":16,"y":195,"w":358,"h":246,"r":22,"to":"s62","image":"2cb734bd5a7a"},
+  {"n":"Detail","x":16,"y":195,"w":358,"h":246,"gradient":[[0,"#001f2408"],[0.5,"#001f243b"],[1,"#001f24f0"]],"r":22},
+  {"n":"Còn 12 chỗ","x":33,"y":211,"w":90,"h":28,"c":"#ffffffff","r":14},
+  {"x":45,"y":216,"w":66,"h":17,"c":"#103f43ff","t":"Còn 12 chỗ","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"x":33,"y":361,"w":174,"h":31,"c":"#ffffffff","t":"Dọn biển Mỹ Khê","z":22,"l":31,"sp":-0.66,"font":"BeVietnamPro_700Bold"},
+  {"x":34,"y":399,"w":285,"h":19,"c":"#ffffffff","t":"21/12    ·    08:00 – 10:00    ·    Chòi cứu hộ số 2","z":13,"l":19,"font":"BeVietnamPro_500Medium"},
+  {"x":20,"y":459,"w":95,"h":20,"c":"#103f43ff","t":"28 / 40 người","z":14,"l":20,"font":"BeVietnamPro_600SemiBold"},
+  {"x":268,"y":460,"w":99,"h":19,"c":"#51696bff","t":"Có sẵn dụng cụ","z":13,"l":19,"align":"RIGHT","font":"BeVietnamPro_500Medium"},
+  {"n":"Detail","x":20,"y":492,"w":350,"h":7,"c":"#d0e2dbff","r":4},
+  {"n":"Detail","x":20,"y":492,"w":245,"h":7,"c":"#006e69ff","r":4},
+  {"x":20,"y":527,"w":81,"h":27,"c":"#103f43ff","t":"Gần bạn","z":19,"l":27,"font":"BeVietnamPro_700Bold"},
+  {"n":"Làm sạch ghềnh Sơn Trà","x":20,"y":564,"w":350,"h":94,"to":"s33"},
+  {"n":"Pexels / 9034665","x":20,"y":572,"w":80,"h":78,"r":12,"image":"5bc458c2d658"},
+  {"x":114,"y":586,"w":182,"h":21,"c":"#103f43ff","t":"Làm sạch ghềnh Sơn Trà","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"x":114,"y":614,"w":159,"h":17,"c":"#51696bff","t":"22/12  ·  07:30  ·  Còn 6 chỗ","z":12,"l":17,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lucide / chevron-right","x":352,"y":602,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Đề xuất một buổi dọn biển","x":20,"y":670,"w":350,"h":59,"to":"s63"},
+  {"n":"Lucide / calendar-plus","x":21,"y":689,"w":22,"h":22,"c":"#344b52ff","icon":"CalendarPlus"},
+  {"x":57,"y":688.5,"w":196,"h":21,"c":"#103f43ff","t":"Đề xuất một buổi dọn biển","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
+  {"n":"Lucide / chevron-right","x":351,"y":690.5,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Detail","x":57,"y":728,"w":313,"h":1,"c":"#d8e3ddff"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999,"to":"s21"},
+  {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
+  {"n":"Bottom Navigation","x":0,"y":762,"w":390,"h":82,"c":"#ffffffff","b":"#e2ececff","bw":1},
+  {"x":18,"y":806,"w":53,"h":13,"c":"#858e92ff","t":"Trang chủ","z":11,"align":"CENTER","font":"Inter_500Medium"},
+  {"n":"Active Pill","x":88,"y":772,"w":58,"h":30,"c":"#efebe2ff","r":15},
+  {"x":93,"y":806,"w":42,"h":13,"c":"#103f43ff","t":"Dọn rác","z":11,"align":"CENTER","font":"Inter_600SemiBold"},
+  {"n":"Report FAB","x":171,"y":750,"w":48,"h":48,"c":"#092f36ff","r":999},
+  {"x":174,"y":805,"w":43,"h":13,"c":"#103f43ff","t":"Báo cáo","z":11,"align":"CENTER","font":"Inter_600SemiBold"},
+  {"x":252,"y":806,"w":49,"h":13,"c":"#858e92ff","t":"Tác động","z":11,"align":"CENTER","font":"Inter_500Medium"},
+  {"x":324,"y":806,"w":44,"h":13,"c":"#858e92ff","t":"Cá nhân","z":11,"align":"CENTER","font":"Inter_500Medium"},
+  {"n":"Home Indicator Pill","x":128,"y":832,"w":134,"h":4,"c":"#103f4333","r":2},
+  {"n":"Icon / Home","x":27,"y":775,"w":24,"h":24,"c":"#858e92ff","icon":"Home"},
+  {"n":"Icon / CleanupTeam","x":105,"y":775,"w":24,"h":24,"c":"#092f36ff","icon":"Users"},
+  {"n":"Icon / ImpactChart","x":261,"y":775,"w":24,"h":24,"c":"#858e92ff","icon":"ChartNoAxesColumn"},
+  {"n":"Icon / Profile","x":339,"y":775,"w":24,"h":24,"c":"#858e92ff","icon":"User"},
+  {"n":"Icon / Plus","x":185,"y":764,"w":20,"h":20,"c":"#ffffffff","icon":"Plus"},
+  {"n":"Điều hướng / Vùng chạm","x":0,"y":750,"w":390,"h":69},
+  {"n":"Trang chủ","x":0,"y":750,"w":78,"h":69,"c":"#ffffffff","a":0.001,"to":"s21"},
+  {"n":"Báo cáo","x":156,"y":750,"w":78,"h":69,"c":"#ffffffff","a":0.001,"to":"s36"},
+  {"n":"Tác động","x":234,"y":750,"w":78,"h":69,"c":"#ffffffff","a":0.001,"to":"s91"},
+  {"n":"Cá nhân","x":312,"y":750,"w":78,"h":69,"c":"#ffffffff","a":0.001,"to":"s99"},
+];
 
 export default function S61Screen() {
-  const router = useRouter();
-
-  return (
-    <SafeScreen footer={<BottomNav active="cleanups" />}>
-      <ScreenHeader
-        title="Dọn biển"
-        showBack={false}
-        rightLabel="+ Tạo"
-        onRightPress={() => router.push('/s63')}
-      />
-
-      <Text style={styles.title}>Cuối tuần ở Đà Nẵng</Text>
-      <Text style={styles.sub}>Hai buổi dọn biển đang nhận tình nguyện viên.</Text>
-
-      <View style={styles.heroWrap}>
-        <HeroPhotoCard
-          image={IMAGES.cleanupTeam}
-          chipLabel="Còn 12 chỗ"
-          title="Dọn biển Mỹ Khê"
-          subtitle="21/12  ·  08:00 – 10:00  ·  Chòi cứu hộ số 2"
-          height={246}
-          onPress={() => router.push('/s62')}
-        />
-        <View style={styles.heroMeta}>
-          <Text style={styles.heroMetaStrong}>28 / 40 người</Text>
-          <Text style={styles.heroMetaLight}>Có sẵn dụng cụ</Text>
-        </View>
-      </View>
-
-      <Text style={styles.section}>Gần bạn</Text>
-
-      <TouchableOpacity
-        style={styles.nearbyCard}
-        onPress={() => router.push('/s62')}
-        activeOpacity={0.85}
-      >
-        <Image source={IMAGES.cleanupGather} style={styles.thumb} />
-        <View style={styles.nearbyBody}>
-          <Text style={styles.nearbyTitle}>Làm sạch ghềnh Sơn Trà</Text>
-          <Text style={styles.nearbySub}>22/12  ·  07:30  ·  Còn 6 chỗ</Text>
-        </View>
-        <ChevronRight size={18} color={COLORS.textMuted} />
-      </TouchableOpacity>
-
-      <TouchableOpacity
-        style={styles.proposeBtn}
-        onPress={() => router.push('/s63')}
-        activeOpacity={0.85}
-      >
-        <PlusCircle size={18} color={COLORS.deepTeal} />
-        <Text style={styles.proposeText}>Đề xuất một buổi dọn biển</Text>
-      </TouchableOpacity>
-    </SafeScreen>
-  );
+  return <DesignScreen id="S61" layers={layers} tone="dark" />;
 }
-
-const styles = StyleSheet.create({
-  title: {
-    fontFamily: FONTS.headingBold,
-    fontSize: 26,
-    color: COLORS.textPrimary,
-    marginTop: 4,
-  },
-  sub: {
-    fontFamily: FONTS.bodyRegular,
-    fontSize: 14,
-    color: COLORS.textSecondary,
-    marginTop: 6,
-  },
-  heroWrap: {
-    marginTop: 16,
-  },
-  heroMeta: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: 10,
-    paddingHorizontal: 2,
-  },
-  heroMetaStrong: {
-    fontFamily: FONTS.headingSemiBold,
-    fontSize: 14,
-    color: COLORS.textPrimary,
-  },
-  heroMetaLight: {
-    fontFamily: FONTS.bodyRegular,
-    fontSize: 13,
-    color: COLORS.textSecondary,
-  },
-  section: {
-    fontFamily: FONTS.headingSemiBold,
-    fontSize: 19,
-    color: COLORS.textPrimary,
-    marginTop: 26,
-    marginBottom: 12,
-  },
-  nearbyCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: RADIUS.card,
-    padding: 10,
-  },
-  thumb: {
-    width: 80,
-    height: 78,
-    borderRadius: RADIUS.input,
-  },
-  nearbyBody: {
-    flex: 1,
-  },
-  nearbyTitle: {
-    fontFamily: FONTS.headingSemiBold,
-    fontSize: 15,
-    color: COLORS.textPrimary,
-  },
-  nearbySub: {
-    fontFamily: FONTS.bodyRegular,
-    fontSize: 12,
-    color: COLORS.textSecondary,
-    marginTop: 4,
-  },
-  proposeBtn: {
-    marginTop: 18,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    backgroundColor: COLORS.white,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    borderRadius: RADIUS.card,
-    paddingVertical: 15,
-  },
-  proposeText: {
-    fontFamily: FONTS.headingSemiBold,
-    fontSize: 15,
-    color: COLORS.textPrimary,
-  },
-});
