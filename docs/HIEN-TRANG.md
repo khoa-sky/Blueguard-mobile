@@ -1,5 +1,7 @@
 # Hiện trạng BLUEGUARD
 
+BLUEGUARD hướng đến bảo vệ môi trường biển trên toàn thế giới. Nhóm dùng bãi biển Mỹ Khê (Đà Nẵng, Việt Nam) để minh họa cách báo điểm rác, theo dõi xử lý và tham gia dọn biển. Phạm vi triển khai thực tế tại từng quốc gia vẫn cần được kiểm chứng.
+
 Cập nhật ngày 19/12/2026. Phạm vi bàn giao là nguyên mẫu UX/UI và mã nguồn giao diện. Bản clone có thể dùng để xem thiết kế, chạy thử điều hướng và kiểm tra tài nguyên. Chưa dùng để tiếp nhận báo cáo môi trường thật.
 
 ## Đã hoàn thành

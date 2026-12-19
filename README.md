@@ -1,6 +1,8 @@
 # BLUEGUARD Mobile
 
-Nguyên mẫu ứng dụng bảo vệ biển tại Mỹ Khê, Đà Nẵng. Người dùng có thể xem luồng báo điểm rác, theo dõi xử lý và đăng ký dọn biển. Bản Expo triển khai **50 màn hình** trong bộ thiết kế 100 màn hình, dùng dữ liệu mô phỏng.
+BLUEGUARD hướng đến việc kết nối cộng đồng trên toàn thế giới để bảo vệ môi trường biển. Người dùng có thể báo điểm rác, theo dõi tiến độ xử lý và đăng ký tham gia các buổi dọn biển.
+
+**Bối cảnh demo** — Nhóm chọn bãi biển Mỹ Khê (Đà Nẵng, Việt Nam) làm ví dụ minh họa các thao tác. Bản Expo triển khai **50 màn hình** trong bộ thiết kế 100 màn hình và sử dụng dữ liệu mô phỏng.
 
 [Hiện trạng và việc cần bổ sung](docs/HIEN-TRANG.md) · [Video demo](docs/demo/) · [Phác thảo và đặc tả](docs/design/) · [Đối chiếu Figma](docs/FIGMA-PARITY.md)
 
