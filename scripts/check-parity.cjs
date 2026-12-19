@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
-const spec = require('../figma-assets-and-icons.json');
+const spec = require('./fixtures/figma-assets-and-icons.json');
 const read = path => fs.readFileSync(path, 'utf8');
 const directory = read('src/data/mockData.ts');
 const registry = read('src/screens/registryPart1.ts') + read('src/screens/registryPart2.ts');

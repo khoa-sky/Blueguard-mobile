@@ -25,3 +25,14 @@ yarn-error.*
 Thumbs.db
 *.pem
 .env*.local
+
+# Local instructions, secrets and generated output
+/CODEX-*-PROMPT.md
+.env
+.env.*
+!.env.example
+coverage/
+*.apk
+*.aab
+*.ipa
+*.tsbuildinfo
