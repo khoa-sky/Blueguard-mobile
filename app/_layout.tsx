@@ -1,6 +1,6 @@
 import { Lora_400Regular_Italic } from '@expo-google-fonts/lora';
 import React from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, Platform, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -45,7 +45,13 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <StatusBar style="dark" />
       <View style={{ flex: 1, backgroundColor: COLORS.canvas }}>
-        <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }} />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            animation: Platform.OS === 'web' ? 'none' : 'fade',
+            animationDuration: 200,
+          }}
+        />
         <ScreenSwitcher />
       </View>
     </SafeAreaProvider>

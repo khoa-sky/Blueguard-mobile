@@ -5,7 +5,7 @@ import { DesignScreen, type Layer } from '@/components/DesignScreen';
 const layers: Layer[] = [
   {"n":"Mỹ Khê / 62","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
   {"x":117.5,"y":59,"w":155,"h":24,"c":"#103f43ff","t":"Chi tiết chiến dịch","z":17,"l":24,"align":"CENTER","font":"BeVietnamPro_700Bold"},
-  {"n":"An toàn","x":300,"y":50,"w":74,"h":44,"to":"s16"},
+  {"n":"An toàn","x":300,"y":50,"w":74,"h":44,"to":"s80"},
   {"x":320,"y":62,"w":51,"h":19,"c":"#006e69ff","t":"An toàn","z":13,"l":19,"align":"RIGHT","font":"BeVietnamPro_600SemiBold"},
   {"n":"Pexels / 38822220","x":16,"y":108,"w":358,"h":217,"r":22,"image":"232046fb5d3d"},
   {"n":"Detail","x":16,"y":108,"w":358,"h":217,"gradient":[[0,"#001f2408"],[0.5,"#001f243b"],[1,"#001f24f0"]],"r":22},
@@ -27,7 +27,7 @@ const layers: Layer[] = [
   {"x":57,"y":502,"w":193,"h":21,"c":"#103f43ff","t":"Đã có găng tay và bao tải","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
   {"x":57,"y":527,"w":197,"h":19,"c":"#51696bff","t":"Mang bình nước và giày kín mũi","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
   {"n":"Detail","x":57,"y":565,"w":313,"h":1,"c":"#d8e3ddff"},
-  {"n":"CLB Bờ Biển Xanh Đà Nẵng","x":20,"y":569,"w":350,"h":76,"to":"s16"},
+  {"n":"CLB Bờ Biển Xanh Đà Nẵng","x":20,"y":569,"w":350,"h":76,"to":"s80"},
   {"n":"Lucide / shield-check","x":21,"y":596,"w":22,"h":22,"c":"#344b52ff","icon":"ShieldCheck"},
   {"x":57,"y":581,"w":202,"h":21,"c":"#103f43ff","t":"CLB Bờ Biển Xanh Đà Nẵng","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
   {"x":57,"y":606,"w":150,"h":19,"c":"#51696bff","t":"Xem hướng dẫn an toàn","z":13,"l":19,"font":"BeVietnamPro_400Regular"},

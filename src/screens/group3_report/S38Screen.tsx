@@ -37,7 +37,7 @@ const layers: Layer[] = [
   {"x":71,"y":562,"w":92,"h":21,"c":"#103f43ff","t":"Rác hỗn hợp","z":15,"l":21,"sp":-0.09,"font":"BeVietnamPro_600SemiBold"},
   {"x":71,"y":586,"w":108,"h":17,"c":"#526a6cff","t":"Vải, cao su, gỗ vụn","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_400Regular"},
   {"n":"Divider","x":337,"y":575,"w":18,"h":18,"c":"#f9f8f2ff","b":"#89a69fff","bw":1.5,"r":9},
-  {"n":"Có vật sắc nhọn hoặc hóa chất?\nXem hướng dẫn an toàn.","x":20,"y":650,"w":350,"h":73,"r":14,"to":"s16"},
+  {"n":"Có vật sắc nhọn hoặc hóa chất?\nXem hướng dẫn an toàn.","x":20,"y":650,"w":350,"h":73,"r":14,"to":"s54"},
   {"n":"Lucide / info","x":34,"y":676.5,"w":20,"h":20,"c":"#a83b36ff","icon":"Info"},
   {"x":66,"y":666.5,"w":272,"h":40,"c":"#8a431cff","t":"Có vật sắc nhọn hoặc hóa chất?\nXem hướng dẫn an toàn.","z":13,"l":20,"sp":-0.078,"font":"BeVietnamPro_500Medium"},
   {"n":"Lucide / chevron-right","x":340,"y":678,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},

@@ -16,7 +16,7 @@ const layers: Layer[] = [
   {"n":"Lucide / arrow-right","x":330,"y":306,"w":20,"h":20,"c":"#ffffffff","icon":"ArrowRight"},
   {"x":20,"y":391,"w":162,"h":31,"c":"#103f43ff","t":"Tiếp theo là gì?","z":22,"l":31,"sp":-0.66,"font":"BeVietnamPro_700Bold"},
   {"x":21,"y":435,"w":348,"h":42,"c":"#526a6cff","t":"Người ở gần sẽ xác nhận điểm rác. Bạn sẽ nhận thông báo khi có cập nhật.","z":14,"l":21,"sp":-0.084,"font":"BeVietnamPro_400Regular"},
-  {"n":"Tiến trình xử lý","x":20,"y":511,"w":350,"h":74,"to":"s48"},
+  {"n":"Tiến trình xử lý","x":20,"y":511,"w":350,"h":74,"to":"s47"},
   {"n":"Lucide / route","x":21,"y":537,"w":22,"h":22,"c":"#344b52ff","icon":"Route"},
   {"x":57,"y":525,"w":108,"h":21,"c":"#103f43ff","t":"Tiến trình xử lý","z":15,"l":21,"sp":-0.09,"font":"BeVietnamPro_600SemiBold"},
   {"x":57,"y":550,"w":139,"h":18,"c":"#526a6cff","t":"Đã tiếp nhận lúc 08:15","z":13,"l":18,"sp":-0.078,"font":"BeVietnamPro_400Regular"},

@@ -19,7 +19,7 @@ const layers: Layer[] = [
   {"n":"Mã 4","x":291,"y":264,"w":77,"h":74,"c":"#ffffffff","b":"#006e69ff","bw":2,"r":14},
   {"n":"Surface","x":329,"y":286,"w":2,"h":30,"c":"#006e69ff"},
   {"x":118.5,"y":367,"w":153,"h":21,"c":"#526b6aff","t":"Gửi lại mã sau 45 giây","z":14,"l":21,"align":"CENTER","font":"BeVietnamPro_500Medium"},
-  {"n":"Xác minh","x":20,"y":434,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s08"},
+  {"n":"Xác minh","x":20,"y":434,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s06"},
   {"x":160,"y":450,"w":70,"h":22,"c":"#ffffffff","t":"Xác minh","z":15,"l":22,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
   {"n":"Numeric Keypad","x":0,"y":532,"w":390,"h":312,"c":"#efebe2ff"},
   {"n":"Frame","x":12,"y":546,"w":116,"h":54,"c":"#ffffffff","r":10},

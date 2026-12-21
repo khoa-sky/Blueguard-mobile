@@ -5,7 +5,7 @@ import { X } from 'lucide-react-native';
 import { COLORS, FONTS, RADIUS } from '@/theme/tokens';
 import { SCREEN_DIRECTORY } from '@/data/mockData';
 
-/** Nút nổi góc trên giúp giảng viên nhảy nhanh tới bất kỳ màn nào trong 50 màn hình */
+/** Nút nổi góc trên giúp giảng viên nhảy nhanh tới bất kỳ màn nào trong 100 màn hình */
 export function ScreenSwitcher() {
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -16,13 +16,13 @@ export function ScreenSwitcher() {
 
   return (
     <>
-      <Pressable accessibilityLabel="Danh mục 50 màn" testID="screen-menu" style={styles.trigger} onLongPress={() => setOpen(true)} />
+      <Pressable accessibilityLabel="Danh mục 100 màn" testID="screen-menu" style={styles.trigger} onLongPress={() => setOpen(true)} />
 
       <Modal visible={open} animationType="slide" transparent>
         <View style={styles.backdrop}>
           <View style={styles.sheet}>
             <View style={styles.sheetHeader}>
-              <Text style={styles.sheetTitle}>Danh mục 50 màn hình BLUEGUARD</Text>
+              <Text style={styles.sheetTitle}>Danh mục 100 màn hình BLUEGUARD</Text>
               <Pressable onPress={() => setOpen(false)} style={styles.closeBtn}>
                 <X size={20} color={COLORS.iconSlate} />
               </Pressable>

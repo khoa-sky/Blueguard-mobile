@@ -12,14 +12,14 @@ const layers: Layer[] = [
   {"x":35,"y":230,"w":121,"h":64,"c":"#ffffffff","t":"18 m²","z":47,"l":64,"sp":-1.41,"font":"BeVietnamPro_700Bold"},
   {"x":37,"y":298,"w":246,"h":22,"c":"#ffffffff","t":"bờ biển bạn góp phần làm sạch","z":16,"l":22,"font":"BeVietnamPro_500Medium"},
   {"n":"Lucide / arrow-right · 0.468.0","x":329,"y":299,"w":20,"h":20,"c":"#ffffffff","icon":"ArrowRight"},
-  {"n":"Đã thu gom","x":15,"y":365,"w":120,"h":78,"to":"s97"},
+  {"n":"Đã thu gom","x":15,"y":365,"w":120,"h":78,"to":"s94"},
   {"x":44.5,"y":371,"w":61,"h":34,"c":"#103f43ff","t":"12 kg","z":25,"l":34,"sp":-0.75,"font":"BeVietnamPro_700Bold"},
   {"x":38,"y":408,"w":74,"h":18,"c":"#51696bff","t":"Đã thu gom","z":13,"l":18,"font":"BeVietnamPro_500Medium"},
-  {"n":"Báo cáo","x":135,"y":365,"w":120,"h":78,"to":"s48"},
+  {"n":"Báo cáo","x":135,"y":365,"w":120,"h":78,"to":"s92"},
   {"x":186.5,"y":371,"w":17,"h":34,"c":"#103f43ff","t":"3","z":25,"l":34,"sp":-0.75,"font":"BeVietnamPro_700Bold"},
   {"x":168,"y":408,"w":54,"h":18,"c":"#51696bff","t":"Báo cáo","z":13,"l":18,"font":"BeVietnamPro_500Medium"},
   {"n":"Detail","x":135,"y":381,"w":1,"h":40,"c":"#d7e4deff"},
-  {"n":"Chiến dịch","x":255,"y":365,"w":120,"h":78,"to":"s61"},
+  {"n":"Chiến dịch","x":255,"y":365,"w":120,"h":78,"to":"s93"},
   {"x":306.5,"y":371,"w":17,"h":34,"c":"#103f43ff","t":"2","z":25,"l":34,"sp":-0.75,"font":"BeVietnamPro_700Bold"},
   {"x":281,"y":408,"w":68,"h":18,"c":"#51696bff","t":"Chiến dịch","z":13,"l":18,"font":"BeVietnamPro_500Medium"},
   {"n":"Detail","x":255,"y":381,"w":1,"h":40,"c":"#d7e4deff"},
@@ -63,6 +63,10 @@ const layers: Layer[] = [
   {"n":"Icon / ImpactChart","x":261,"y":775,"w":24,"h":24,"c":"#092f36ff","icon":"ChartNoAxesColumn"},
   {"n":"Icon / Profile","x":339,"y":775,"w":24,"h":24,"c":"#858e92ff","icon":"User"},
   {"n":"Icon / Plus","x":185,"y":764,"w":20,"h":20,"c":"#ffffffff","icon":"Plus"},
+  {"n":"Tab / Trang chủ","x":0,"y":762,"w":78,"h":58,"c":"#ffffff00","to":"s21"},
+  {"n":"Tab / Dọn rác","x":78,"y":762,"w":76,"h":58,"c":"#ffffff00","to":"s61"},
+  {"n":"Tab / Báo cáo","x":157,"y":750,"w":76,"h":70,"c":"#ffffff00","to":"s36"},
+  {"n":"Tab / Cá nhân","x":314,"y":762,"w":76,"h":58,"c":"#ffffff00","to":"s99"},
 ];
 
 export default function S91Screen() {

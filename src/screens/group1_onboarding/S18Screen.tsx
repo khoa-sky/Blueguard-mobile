@@ -1,0 +1,58 @@
+import React from 'react';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
+
+// Figma 2590:3898 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"S18 — Tóm tắt thiết lập","x":0,"y":0,"w":390,"h":844,"c":"#f7f4eeff"},
+  {"n":"Journal · S18","x":0,"y":0,"w":390,"h":844,"c":"#fcfdfbff"},
+  {"n":"Bờ biển · Pexels 4961020","x":0,"y":96,"w":390,"h":119,"image":"82949ac78c12","gradient":[[0,"#04242cc7"],[1,"#05263252"]]},
+  {"n":"Quay lại","x":19,"y":49,"w":44,"h":44,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":22,"to":"BACK"},
+  {"n":"Icon / ChevronLeft","x":31,"y":61,"w":20,"h":20,"c":"#1c2e31ff","icon":"ChevronLeft"},
+  {"x":159.5,"y":60,"w":71,"h":23,"c":"#103f43ff","t":"Thiết lập","z":16,"l":23,"align":"CENTER","font":"BeVietnamPro_700Bold"},
+  {"x":22,"y":117,"w":226,"h":37,"c":"#ffffffff","t":"Xem lại lựa chọn","z":29,"l":37,"sp":-0.87,"font":"BeVietnamPro_700Bold"},
+  {"x":23,"y":172,"w":287,"h":22,"c":"#ffffffff","t":"Chạm vào từng mục nếu bạn muốn sửa.","z":15,"l":22,"font":"BeVietnamPro_400Regular"},
+  {"n":"Hồ sơ","x":20,"y":223,"w":350,"h":85,"c":"#dcefe6ff","r":17,"to":"s13"},
+  {"n":"Pexels / 28942228 · avatar","x":34,"y":236,"w":59,"h":59,"image":"9ec69295932f","r":30},
+  {"x":108,"y":239,"w":113,"h":26,"c":"#103f43ff","t":"Alex Nguyễn","z":18,"l":26,"font":"BeVietnamPro_700Bold"},
+  {"x":108,"y":269,"w":90,"h":19,"c":"#526b6aff","t":"Hồ sơ cá nhân","z":13,"l":19,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lucide / chevron-right · 0.468.0","x":336,"y":256,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Bãi biển chính","x":21,"y":337,"w":348,"h":67,"to":"s12"},
+  {"n":"Lucide / map-pin · 0.468.0","x":22,"y":356,"w":22,"h":22,"c":"#344b52ff","icon":"MapPin"},
+  {"x":59,"y":343,"w":105,"h":22,"c":"#103f43ff","t":"Bãi biển chính","z":15,"l":22,"font":"BeVietnamPro_700Bold"},
+  {"x":59,"y":368,"w":109,"h":19,"c":"#526b6aff","t":"Mỹ Khê, Đà Nẵng","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
+  {"n":"Lucide / chevron-right · 0.468.0","x":350,"y":358,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Surface","x":59,"y":404,"w":309,"h":1,"c":"#d1e1d9ff"},
+  {"n":"Quyền ứng dụng","x":21,"y":412,"w":348,"h":67,"to":"s08"},
+  {"n":"Lucide / shield-check · 0.468.0","x":22,"y":431,"w":22,"h":22,"c":"#344b52ff","icon":"ShieldCheck"},
+  {"x":59,"y":418,"w":121,"h":22,"c":"#103f43ff","t":"Quyền ứng dụng","z":15,"l":22,"font":"BeVietnamPro_700Bold"},
+  {"x":59,"y":443,"w":174,"h":19,"c":"#526b6aff","t":"Vị trí, camera và thông báo","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
+  {"n":"Lucide / chevron-right · 0.468.0","x":350,"y":433,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Surface","x":59,"y":479,"w":309,"h":1,"c":"#d1e1d9ff"},
+  {"n":"Sở thích","x":21,"y":487,"w":348,"h":67,"to":"s11"},
+  {"n":"Lucide / book-open · 0.468.0","x":22,"y":506,"w":22,"h":22,"c":"#344b52ff","icon":"BookOpen"},
+  {"x":59,"y":493,"w":62,"h":22,"c":"#103f43ff","t":"Sở thích","z":15,"l":22,"font":"BeVietnamPro_700Bold"},
+  {"x":59,"y":518,"w":212,"h":19,"c":"#526b6aff","t":"Dọn biển, sinh vật biển, khám phá","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
+  {"n":"Lucide / chevron-right · 0.468.0","x":350,"y":508,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Surface","x":59,"y":554,"w":309,"h":1,"c":"#d1e1d9ff"},
+  {"n":"Hiển thị và trợ năng","x":21,"y":562,"w":348,"h":67,"to":"s14"},
+  {"n":"Lucide / user · 0.468.0","x":22,"y":581,"w":22,"h":22,"c":"#344b52ff","icon":"User"},
+  {"x":59,"y":568,"w":145,"h":22,"c":"#103f43ff","t":"Hiển thị và trợ năng","z":15,"l":22,"font":"BeVietnamPro_700Bold"},
+  {"x":59,"y":593,"w":194,"h":19,"c":"#526b6aff","t":"Cỡ chữ chuẩn, tương phản cao","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
+  {"n":"Lucide / chevron-right · 0.468.0","x":350,"y":583,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Surface","x":59,"y":629,"w":309,"h":1,"c":"#d1e1d9ff"},
+  {"n":"Trang chủ","x":21,"y":637,"w":348,"h":67,"to":"s17"},
+  {"n":"Lucide / waves · 0.468.0","x":22,"y":656,"w":22,"h":22,"c":"#344b52ff","icon":"Waves"},
+  {"x":59,"y":643,"w":75,"h":22,"c":"#103f43ff","t":"Trang chủ","z":15,"l":22,"font":"BeVietnamPro_700Bold"},
+  {"x":59,"y":668,"w":124,"h":19,"c":"#526b6aff","t":"3 mục đang hiển thị","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
+  {"n":"Lucide / chevron-right · 0.468.0","x":350,"y":658,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Surface","x":59,"y":704,"w":309,"h":1,"c":"#d1e1d9ff"},
+  {"n":"Hoàn tất thiết lập","x":20,"y":745,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s19"},
+  {"x":129,"y":761,"w":132,"h":22,"c":"#ffffffff","t":"Hoàn tất thiết lập","z":15,"l":22,"align":"CENTER","font":"BeVietnamPro_700Bold"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#1c2e3133","r":99},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+];
+
+export default function S18Screen() {
+  return <DesignScreen id="S18" layers={layers} tone="dark" />;
+}

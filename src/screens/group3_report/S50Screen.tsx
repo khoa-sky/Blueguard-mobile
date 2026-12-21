@@ -29,7 +29,7 @@ const layers: Layer[] = [
   {"x":57,"y":664,"w":141,"h":18,"c":"#526a6cff","t":"Chọn bản nháp để xóa","z":13,"l":18,"sp":-0.078,"font":"BeVietnamPro_400Regular"},
   {"n":"Lucide / chevron-right","x":353,"y":653.5,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
   {"n":"Divider","x":57,"y":700,"w":313,"h":1,"c":"#d6e1dbff"},
-  {"n":"Đồng bộ ngay","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s43"},
+  {"n":"Đồng bộ ngay","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s42"},
   {"x":143.5,"y":762,"w":103,"h":21,"c":"#ffffffff","t":"Đồng bộ ngay","z":15,"l":21,"align":"CENTER","sp":-0.09,"font":"BeVietnamPro_600SemiBold"},
   {"n":"Lucide / cloud-upload","x":329,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"CloudUpload"},
   {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},

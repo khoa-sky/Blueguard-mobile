@@ -5,7 +5,7 @@ import { DesignScreen, type Layer } from '@/components/DesignScreen';
 const layers: Layer[] = [
   {"n":"Mỹ Khê / 61","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
   {"x":157.5,"y":59,"w":75,"h":24,"c":"#103f43ff","t":"Dọn biển","z":17,"l":24,"align":"CENTER","font":"BeVietnamPro_700Bold"},
-  {"n":"+ Tạo","x":300,"y":50,"w":74,"h":44,"to":"s63"},
+  {"n":"+ Tạo","x":300,"y":50,"w":74,"h":44,"to":"s70"},
   {"x":335,"y":62,"w":36,"h":19,"c":"#006e69ff","t":"+ Tạo","z":13,"l":19,"align":"RIGHT","font":"BeVietnamPro_600SemiBold"},
   {"x":20,"y":109,"w":254,"h":37,"c":"#103f43ff","t":"Cuối tuần ở Đà Nẵng","z":26,"l":37,"sp":-0.78,"font":"BeVietnamPro_700Bold"},
   {"x":22,"y":153,"w":346,"h":1,"c":"#51696bff","t":"Hai buổi dọn biển đang nhận tình nguyện viên.","z":14,"l":20,"font":"BeVietnamPro_400Regular"},
@@ -25,7 +25,7 @@ const layers: Layer[] = [
   {"x":114,"y":586,"w":182,"h":21,"c":"#103f43ff","t":"Làm sạch ghềnh Sơn Trà","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
   {"x":114,"y":614,"w":159,"h":17,"c":"#51696bff","t":"22/12  ·  07:30  ·  Còn 6 chỗ","z":12,"l":17,"font":"BeVietnamPro_500Medium"},
   {"n":"Lucide / chevron-right","x":352,"y":602,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
-  {"n":"Đề xuất một buổi dọn biển","x":20,"y":670,"w":350,"h":59,"to":"s63"},
+  {"n":"Đề xuất một buổi dọn biển","x":20,"y":670,"w":350,"h":59,"to":"s70"},
   {"n":"Lucide / calendar-plus","x":21,"y":689,"w":22,"h":22,"c":"#344b52ff","icon":"CalendarPlus"},
   {"x":57,"y":688.5,"w":196,"h":21,"c":"#103f43ff","t":"Đề xuất một buổi dọn biển","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
   {"n":"Lucide / chevron-right","x":351,"y":690.5,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},

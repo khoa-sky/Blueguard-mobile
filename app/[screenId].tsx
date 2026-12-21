@@ -31,7 +31,7 @@ export default function DynamicScreen() {
         <Text style={styles.code}>{meta ? meta.code : key.toUpperCase()}</Text>
         <Text style={styles.title}>{meta ? meta.title : 'Màn hình đang chờ hoàn thiện'}</Text>
         <Text style={styles.desc}>
-          Khung màn hình đã nối sẵn Router. Mở menu "50 màn" góc dưới phải để chuyển nhanh.
+          Khung màn hình đã nối sẵn Router. Mở menu "100 màn" góc trên để chuyển nhanh.
         </Text>
         <PrimaryButton label="Về Trang chủ (S21)" onPress={() => router.replace('/s21')} />
       </View>

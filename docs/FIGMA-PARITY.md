@@ -1,8 +1,10 @@
-# Blueguard · Kiểm tra High-Fi
+# Blueguard · Kiểm tra High-Fi (100 màn hình)
 
-Đối chiếu 50 màn ở 390 × 844 trên Expo Web với ảnh chụp Figma. Pixelmatch dùng ngưỡng 0,1 và bỏ qua khử răng cưa. Trung bình 98.19%. Đây là độ tương đồng của ảnh chụp, không phải tỷ lệ hoàn thành chức năng hay kết quả kiểm thử thiết bị Android.
+Bản nguồn hiện triển khai đủ **100/100 màn hình (`S01–S100`)** trên khung `390 × 844` kèm **73 tệp ảnh Figma đã xác minh SHA-1**.
+- **50 màn hình cốt lõi (bảng dưới):** đã đối chiếu Pixelmatch trên Expo Web với ảnh chụp Figma (ngưỡng 0,1, bỏ qua khử răng cưa), đạt trung bình **98.19%**.
+- **50 màn hình bổ sung (Batch 1–5):** trích xuất paint-order trực tiếp từ Figma Page `2:2` (`2590:xxxx`), xác minh `tsc --noEmit` + `node scripts/check-parity.cjs` (`100 screens, 73 verified image hashes`), khôi phục **82 điều hướng gốc** và đồng bộ chuyển cảnh `fade 200ms` (`DISSOLVE 200ms EASE_OUT`) + `AFTER_TIMEOUT` (`S42 → S43`, 3000ms).
 
-Đã xác minh SHA-1 của 43 tệp được tham chiếu. Ưu tiên các lớp hiển thị trong Figma. JSON cũ còn liệt kê lớp Original · hidden nên số ảnh và icon có thể khác. Bảng đếm ảnh hiển thị, lớp Icon và Lucide, không tính thanh hệ thống. Nhấn giữ giữa mép trên để mở danh mục màn hình.
+Nhấn giữ giữa mép trên để mở danh mục 100 màn hình.
 
 | Màn | Frame | Ảnh | Icon | Tương đồng |
 |---|---|---:|---:|---:|

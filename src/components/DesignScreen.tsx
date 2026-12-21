@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+  Animated,
+  Easing,
   Image,
   Platform,
   Pressable,
@@ -26,6 +28,13 @@ import Svg, {
 import { FIGMA_IMAGES } from '@/data/images';
 import { icons } from '@/data/figmaIcons';
 import { vectors } from '@/data/figmaVectors';
+import {
+  consumeMotion,
+  MODAL_SCREENS,
+  setNextMotion,
+  TAB_SCREENS,
+  type NavKind,
+} from '@/theme/navMotion';
 
 // Frame geometry, paint, copy and prototype destination in Figma coordinates.
 export type Layer = {
@@ -52,15 +61,43 @@ export type Layer = {
   vector?: string[];
   to?: string;
 };
-type Props = { id: string; layers: Layer[]; tone: 'light' | 'dark' };
+type Props = {
+  id: string;
+  layers: Layer[];
+  tone: 'light' | 'dark';
+  autoTo?: { to: string; delayMs: number };
+};
 const web = Platform.OS === 'web';
 const fields: Record<string, number[]> = {
   S03: [9, 12],
   S04: [8, 11, 14],
+  S07: [10],
+  S13: [13, 16],
   S29: [3],
   S32: [5],
   S35: [5],
   S40: [19],
+  S52: [8],
+};
+// [trackIndex, knobIndex, initiallyOn] for interactive toggle switches on new screens.
+const switches: Record<string, [number, number, boolean][]> = {
+  S14: [
+    [22, 23, true],
+    [28, 29, false],
+  ],
+  S17: [
+    [16, 17, true],
+    [22, 23, true],
+    [28, 29, true],
+    [34, 35, false],
+  ],
+  S30: [
+    [8, 9, true],
+    [14, 15, true],
+    [20, 21, true],
+    [26, 27, true],
+    [32, 33, false],
+  ],
 };
 // Each group starts with the initially selected layer. Changes are local to the prototype.
 const choices: Record<string, number[][]> = {
@@ -86,6 +123,7 @@ const toggles: Record<string, number[]> = {
   S35: [44, 48, 52],
   S38: [14, 19, 24, 29],
   S39: [22, 27],
+  S52: [16, 18, 20],
   S63: [15, 20],
   S100: [7, 14, 21],
 };
@@ -93,6 +131,7 @@ const initiallyOff: Record<string, number[]> = {
   S11: [20],
   S38: [24, 29],
   S39: [27],
+  S52: [16, 18, 20],
 };
 
 function Artwork({
@@ -207,9 +246,145 @@ function Artwork({
   return null;
 }
 
-export function DesignScreen({ id, layers, tone }: Props) {
+function InteractiveHitbox({
+  layer: o,
+  onPress,
+}: {
+  layer: Layer;
+  onPress: () => void;
+}) {
+  const pressScale = useRef(new Animated.Value(1)).current;
+  const pressBg = useRef(new Animated.Value(0)).current;
+
+  const animatePress = (down: boolean) => {
+    Animated.parallel([
+      Animated.spring(pressScale, {
+        toValue: down ? 0.97 : 1,
+        speed: 40,
+        bounciness: 4,
+        useNativeDriver: !web,
+      }),
+      Animated.timing(pressBg, {
+        toValue: down ? 1 : 0,
+        duration: down ? 80 : 140,
+        useNativeDriver: false,
+      }),
+    ]).start();
+  };
+
+  const backgroundColor = pressBg.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['rgba(0, 110, 105, 0)', 'rgba(0, 110, 105, 0.10)'],
+  });
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={o.t || o.n}
+      onPress={onPress}
+      onPressIn={() => animatePress(true)}
+      onPressOut={() => animatePress(false)}
+      hitSlop={{
+        top: Math.max(0, (44 - o.h) / 2),
+        bottom: Math.max(0, (44 - o.h) / 2),
+        left: Math.max(0, (44 - o.w) / 2),
+        right: Math.max(0, (44 - o.w) / 2),
+      }}
+      style={[
+        {
+          position: 'absolute',
+          left: o.x,
+          top: o.y,
+          width: o.w,
+          height: Math.max(o.h, o.l || 0),
+          borderRadius: o.r,
+        },
+        web
+          ? ({
+              cursor: 'pointer',
+              outlineStyle: 'none',
+            } as unknown as ViewStyle)
+          : null,
+      ]}
+    >
+      <Animated.View
+        pointerEvents="none"
+        style={{
+          flex: 1,
+          borderRadius: o.r || 8,
+          backgroundColor,
+          transform: [{ scale: pressScale }],
+        }}
+      />
+    </Pressable>
+  );
+}
+
+export function DesignScreen({ id, layers, tone, autoTo }: Props) {
   const maskPrefix = 'badge' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
   const router = useRouter();
+  const fade = useRef(new Animated.Value(1)).current;
+  const shiftX = useRef(new Animated.Value(0)).current;
+  const shiftY = useRef(new Animated.Value(0)).current;
+  const lastNavRef = useRef<{ target: string; ts: number }>({
+    target: '',
+    ts: 0,
+  });
+  const autoTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const kind: NavKind = consumeMotion();
+    const cfg =
+      kind === 'tab'
+        ? { fromOp: 0.92, fromX: 0, fromY: 0, dur: 120 }
+        : kind === 'back'
+          ? { fromOp: 0.8, fromX: -14, fromY: 0, dur: 200 }
+          : kind === 'modal'
+            ? { fromOp: 0.85, fromX: 0, fromY: 20, dur: 220 }
+            : { fromOp: 0.75, fromX: 16, fromY: 0, dur: 220 };
+
+    fade.setValue(cfg.fromOp);
+    shiftX.setValue(cfg.fromX);
+    shiftY.setValue(cfg.fromY);
+
+    const anim = Animated.parallel([
+      Animated.timing(fade, {
+        toValue: 1,
+        duration: cfg.dur,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: !web,
+      }),
+      Animated.timing(shiftX, {
+        toValue: 0,
+        duration: cfg.dur,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: !web,
+      }),
+      Animated.timing(shiftY, {
+        toValue: 0,
+        duration: cfg.dur,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: !web,
+      }),
+    ]);
+    anim.start();
+    return () => anim.stop();
+  }, [id, fade, shiftX, shiftY]);
+
+  useEffect(() => {
+    if (!autoTo) return;
+    autoTimerRef.current = setTimeout(() => {
+      setNextMotion('push');
+      router.replace(('/' + autoTo.to) as Parameters<typeof router.replace>[0]);
+    }, autoTo.delayMs);
+    return () => {
+      if (autoTimerRef.current) {
+        clearTimeout(autoTimerRef.current);
+        autoTimerRef.current = null;
+      }
+    };
+  }, [autoTo, router]);
+
   const { width, height } = useWindowDimensions();
   const safe = useSafeAreaInsets();
   const scale = Math.min(width / 390, Math.max(0.8, height / 844));
@@ -220,17 +395,56 @@ export function DesignScreen({ id, layers, tone }: Props) {
   const [digits, setDigits] = useState('234');
   const [checked, setChecked] = useState(false);
   const groups = choices[id] || [];
+  const screenSwitches = switches[id] || [];
   const enabled = (i: number) =>
     !!changed[i] === !!initiallyOff[id]?.includes(i);
   const current = (group: number) => selected[group] ?? groups[group]?.[0];
-  function navigate(to: string) {
-    if (to === 'BACK')
-      return router.canGoBack() ? router.back() : router.replace('/s01');
+  function navigate(to: string, layer?: Layer) {
+    if (autoTimerRef.current) {
+      clearTimeout(autoTimerRef.current);
+      autoTimerRef.current = null;
+    }
     if (to === 'SET_VARIABLE') {
       setChanged({});
       setSelected({});
       return;
     }
+    const now = Date.now();
+    if (lastNavRef.current.target === to && now - lastNavRef.current.ts < 150) {
+      return;
+    }
+    lastNavRef.current = { target: to, ts: now };
+
+    if (to === 'BACK') {
+      setNextMotion('back');
+      if (router.canGoBack()) return router.back();
+      const num = parseInt(id.slice(1), 10);
+      return router.replace(num >= 21 ? '/s21' : '/s01');
+    }
+
+    const isBackButton =
+      layer?.n === 'Button / Back' || layer?.n === 'Quay lại';
+    const isBottomNavRegion = Boolean(layer && layer.y >= 740);
+    const isTabHit = isBottomNavRegion && TAB_SCREENS.has(to);
+    const isModalHit =
+      MODAL_SCREENS.has(to) || (isBottomNavRegion && to === 's36');
+
+    if (isTabHit) {
+      if (id.toLowerCase() === to) return;
+      setNextMotion('tab');
+      return router.replace(('/' + to) as Parameters<typeof router.replace>[0]);
+    }
+    if (isBackButton) {
+      setNextMotion('back');
+      return TAB_SCREENS.has(to)
+        ? router.replace(('/' + to) as Parameters<typeof router.replace>[0])
+        : router.push(('/' + to) as Parameters<typeof router.push>[0]);
+    }
+    if (isModalHit) {
+      setNextMotion('modal');
+      return router.push(('/' + to) as Parameters<typeof router.push>[0]);
+    }
+    setNextMotion('push');
     router.push(('/' + to) as Parameters<typeof router.push>[0]);
   }
   function action(o: Layer, i: number) {
@@ -240,6 +454,8 @@ export function DesignScreen({ id, layers, tone }: Props) {
         setSelected((prev) => ({ ...prev, [g]: i }));
         setChecked(false);
       };
+    if (screenSwitches.some(([trackIdx]) => trackIdx === i))
+      return () => setChanged((prev) => ({ ...prev, [i]: !prev[i] }));
     if (toggles[id]?.includes(i))
       return () => setChanged((prev) => ({ ...prev, [i]: !prev[i] }));
     if (o.t === 'Hiện') return () => setReveal(!reveal);
@@ -252,12 +468,10 @@ export function DesignScreen({ id, layers, tone }: Props) {
         );
     if (id === 'S86' && i === 20)
       return () =>
-        checked
-          ? navigate(current(0) === 10 ? 's81' : 's84')
-          : setChecked(true);
+        checked ? navigate('s87') : setChecked(true);
     if (id === 'S04' && i === 20 && !enabled(17)) return;
     if (id === 'S35' && [42, 46, 50].includes(i)) return;
-    if (o.to) return () => navigate(o.to!);
+    if (o.to) return () => navigate(o.to!, o);
   }
   function paint(original: Layer, i: number) {
     const o = { ...original };
@@ -300,6 +514,13 @@ export function DesignScreen({ id, layers, tone }: Props) {
           if (i === j + 3) o.c = '#b6c4bf';
           if (i === j + 4) o.x -= 18;
         }
+    for (const [trackIdx, knobIdx, initOn] of screenSwitches) {
+      if (changed[trackIdx]) {
+        const isNowOn = !initOn;
+        if (i === trackIdx) o.c = isNowOn ? '#006e69ff' : '#a8b9b4ff';
+        if (i === knobIdx) o.x += isNowOn ? 19 : -19;
+      }
+    }
     if (id === 'S86' && checked && i === 21) {
       o.t =
         current(0) === 10
@@ -384,11 +605,13 @@ export function DesignScreen({ id, layers, tone }: Props) {
       };
       if (fields[id]?.includes(i)) {
         const placeholder = id === 'S32' || id === 'S35';
+        const isMultiline = (id === 'S13' && i === 16) || (id === 'S52' && i === 8);
         return (
           <TextInput
             key={i}
-            accessibilityLabel={layers[i - 1].n || o.t}
+            accessibilityLabel={layers[i - 1]?.n || o.t}
             autoCapitalize="none"
+            multiline={isMultiline}
             secureTextEntry={o.t.startsWith('•') && !reveal}
             defaultValue={placeholder ? '' : o.t}
             placeholder={placeholder ? o.t : undefined}
@@ -401,8 +624,9 @@ export function DesignScreen({ id, layers, tone }: Props) {
                   (o.t.startsWith('•')
                     ? 310
                     : Math.min(350, id === 'S29' ? 290 : 350)) - o.x,
-                height: lineHeight + 12,
-                top: o.y - 6,
+                height: isMultiline ? Math.max(o.h + 16, lineHeight * 3) : lineHeight + 12,
+                top: isMultiline ? o.y : o.y - 6,
+                textAlignVertical: isMultiline ? 'top' : 'center',
                 zIndex: 2,
               },
             ]}
@@ -479,8 +703,14 @@ export function DesignScreen({ id, layers, tone }: Props) {
       }}
     >
       <StatusBar style={tone} />
-      <View
-        style={{ width: 390 * scale, height: 844 * scale, overflow: 'hidden' }}
+      <Animated.View
+        style={{
+          width: 390 * scale,
+          height: 844 * scale,
+          overflow: 'hidden',
+          opacity: fade,
+          transform: [{ translateX: shiftX }, { translateY: shiftY }],
+        }}
       >
         <View
           style={{
@@ -494,27 +724,10 @@ export function DesignScreen({ id, layers, tone }: Props) {
           {layers.map((o, i) => {
             const onPress = action(o, i);
             if (!onPress) return null;
-            return (
-              <Pressable
-                key={i}
-                accessibilityRole="button"
-                accessibilityLabel={o.t || o.n}
-                onPress={onPress}
-                hitSlop={Math.max(0, (40 - o.h) / 2)}
-                style={({ pressed }) => ({
-                  position: 'absolute',
-                  left: o.x,
-                  top: o.y,
-                  width: o.w,
-                  height: Math.max(o.h, o.l || 0),
-                  borderRadius: o.r,
-                  backgroundColor: pressed ? '#006e691c' : 'transparent',
-                })}
-              />
-            );
+            return <InteractiveHitbox key={i} layer={o} onPress={onPress} />;
           })}
         </View>
-      </View>
+      </Animated.View>
     </ScrollView>
   );
 }

@@ -35,7 +35,7 @@ const layers: Layer[] = [
   {"x":69,"y":665,"w":170,"h":20,"c":"#103f43ff","t":"Hoàn thành 5 hành động","z":14,"l":20,"font":"BeVietnamPro_600SemiBold"},
   {"x":69,"y":690,"w":213,"h":17,"c":"#51696bff","t":"Nhận 100 điểm và huy hiệu của tuần.","z":12,"l":17,"font":"BeVietnamPro_400Regular"},
   {"n":"Lucide / chevron-right","x":343,"y":681,"w":16,"h":16,"c":"#858e92ff","icon":"ChevronRight"},
-  {"n":"Đặt mục tiêu cho tuần","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s75"},
+  {"n":"Đặt mục tiêu cho tuần","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s73"},
   {"x":112.5,"y":762,"w":165,"h":21,"c":"#ffffffff","t":"Đặt mục tiêu cho tuần","z":15,"l":21,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
   {"n":"Lucide / arrow-right","x":329,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"ArrowRight"},
   {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},

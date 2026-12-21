@@ -25,7 +25,7 @@ const layers: Layer[] = [
   {"x":57,"y":495,"w":174,"h":19,"c":"#51696bff","t":"Xem bản đồ điểm tập trung","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
   {"n":"Lucide / chevron-right","x":351,"y":487,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
   {"n":"Detail","x":57,"y":533,"w":313,"h":1,"c":"#d8e3ddff"},
-  {"n":"Bạn không thể tham gia?","x":20,"y":542,"w":350,"h":76,"to":"s61"},
+  {"n":"Bạn không thể tham gia?","x":20,"y":542,"w":350,"h":76,"to":"s65"},
   {"n":"Lucide / ticket","x":21,"y":569,"w":22,"h":22,"c":"#344b52ff","icon":"Ticket"},
   {"x":57,"y":554,"w":186,"h":21,"c":"#103f43ff","t":"Bạn không thể tham gia?","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
   {"x":57,"y":579,"w":209,"h":19,"c":"#51696bff","t":"Nhường suất cho người đang chờ","z":13,"l":19,"font":"BeVietnamPro_400Regular"},

@@ -26,7 +26,7 @@ const layers: Layer[] = [
   {"x":57,"y":593,"w":164,"h":18,"c":"#526a6cff","t":"Mốc nhận diện tại bãi biển","z":13,"l":18,"sp":-0.078,"font":"BeVietnamPro_400Regular"},
   {"n":"Lucide / chevron-right","x":353,"y":582.5,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
   {"n":"Divider","x":57,"y":627,"w":313,"h":1,"c":"#d6e1dbff"},
-  {"n":"Có một điểm rác cách bạn 45 m.\nKiểm tra để tránh gửi trùng.","x":20,"y":657,"w":350,"h":65,"c":"#e0f0e8ff","r":14,"to":"s34"},
+  {"n":"Có một điểm rác cách bạn 45 m.\nKiểm tra để tránh gửi trùng.","x":20,"y":657,"w":350,"h":65,"c":"#e0f0e8ff","r":14,"to":"s44"},
   {"n":"Lucide / locate-fixed","x":34,"y":679.5,"w":20,"h":20,"c":"#344b52ff","icon":"LocateFixed"},
   {"x":66,"y":669.5,"w":272,"h":40,"c":"#103f43ff","t":"Có một điểm rác cách bạn 45 m.\nKiểm tra để tránh gửi trùng.","z":13,"l":20,"sp":-0.078,"font":"BeVietnamPro_500Medium"},
   {"n":"Lucide / chevron-right","x":340,"y":681,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},

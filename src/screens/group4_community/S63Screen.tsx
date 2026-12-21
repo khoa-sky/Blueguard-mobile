@@ -28,7 +28,7 @@ const layers: Layer[] = [
   {"x":57,"y":492,"w":138,"h":21,"c":"#103f43ff","t":"Nhắc tôi lúc 07:00","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
   {"x":57,"y":517,"w":175,"h":19,"c":"#51696bff","t":"Trước giờ tập trung 30 phút","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
   {"n":"Detail","x":57,"y":555,"w":313,"h":1,"c":"#d8e3ddff"},
-  {"n":"Quy định an toàn","x":20,"y":560,"w":350,"h":76,"to":"s16"},
+  {"n":"Quy định an toàn","x":20,"y":560,"w":350,"h":76,"to":"s80"},
   {"n":"Lucide / shield-check","x":21,"y":587,"w":22,"h":22,"c":"#344b52ff","icon":"ShieldCheck"},
   {"x":57,"y":572,"w":127,"h":21,"c":"#103f43ff","t":"Quy định an toàn","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
   {"x":57,"y":597,"w":206,"h":19,"c":"#51696bff","t":"Đọc trước khi xác nhận tham gia","z":13,"l":19,"font":"BeVietnamPro_400Regular"},

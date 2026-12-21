@@ -20,7 +20,7 @@ const layers: Layer[] = [
   {"x":60,"y":480,"w":150,"h":17,"c":"#51696bff","t":"Bãi biển Mỹ Khê, Đà Nẵng","z":12,"l":17,"font":"BeVietnamPro_400Regular"},
   {"n":"Lucide / chevron-right","x":350,"y":473,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
   {"n":"Detail","x":60,"y":521,"w":310,"h":1,"c":"#d7e4deff"},
-  {"n":"Dụng cụ được phát tại chỗ","x":20,"y":527,"w":350,"h":78,"to":"s16"},
+  {"n":"Dụng cụ được phát tại chỗ","x":20,"y":527,"w":350,"h":78,"to":"s80"},
   {"n":"Lucide / shield-check","x":23,"y":555,"w":22,"h":22,"c":"#344b52ff","icon":"ShieldCheck"},
   {"x":60,"y":540,"w":197,"h":21,"c":"#103f43ff","t":"Dụng cụ được phát tại chỗ","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
   {"x":60,"y":564,"w":200,"h":17,"c":"#51696bff","t":"Găng tay, kẹp gắp và túi phân loại","z":12,"l":17,"font":"BeVietnamPro_400Regular"},

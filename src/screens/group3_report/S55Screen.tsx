@@ -1,0 +1,57 @@
+import React from 'react';
+import { DesignScreen, type Layer } from '@/components/DesignScreen';
+
+// Figma 2590:6485 · Visible layers in paint order on the 390 × 844 artboard.
+const layers: Layer[] = [
+  {"n":"S55 — Lịch sử cập nhật báo cáo","x":0,"y":0,"w":390,"h":844,"c":"#f7f4eeff"},
+  {"n":"Mỹ Khê / 55","x":0,"y":0,"w":390,"h":844,"c":"#f1f7f6ff"},
+  {"n":"Bờ biển · Pexels 6775379","x":0,"y":98,"w":390,"h":110,"image":"5a4258663ecf","gradient":[[0,"#04242cc7"],[1,"#05263252"]]},
+  {"x":166,"y":59,"w":58,"h":21,"c":"#103f43ff","t":"Nhật ký","z":15,"l":21,"sp":-0.09,"align":"CENTER","font":"BeVietnamPro_700Bold"},
+  {"n":"Tiến trình","x":289,"y":50,"w":83,"h":44,"to":"s47"},
+  {"x":309,"y":62,"w":61,"h":18,"c":"#006e69ff","t":"Tiến trình","z":13,"l":18,"sp":-0.078,"align":"RIGHT","font":"BeVietnamPro_700Bold"},
+  {"x":20,"y":118,"w":147,"h":36,"c":"#ffffffff","t":"Bắc Mỹ Khê","z":26,"l":36,"sp":-0.78,"font":"BeVietnamPro_700Bold"},
+  {"x":21,"y":160,"w":232,"h":20,"c":"#ffffffff","t":"Hôm nay   ·   BG-001   ·   4 cập nhật","z":14,"l":20,"sp":-0.084,"font":"BeVietnamPro_500Medium"},
+  {"n":"Divider","x":34,"y":256,"w":2,"h":70,"c":"#d6e1dbff"},
+  {"n":"Đội Sơn Trà tiếp nhận","x":20,"y":224,"w":350,"h":91,"to":"s47"},
+  {"n":"Lucide / calendar-days","x":23,"y":229,"w":24,"h":24,"c":"#344b52ff","icon":"CalendarDays"},
+  {"x":64,"y":225,"w":158,"h":21,"c":"#103f43ff","t":"Đội Sơn Trà tiếp nhận","z":15,"l":21,"sp":-0.09,"font":"BeVietnamPro_700Bold"},
+  {"x":64,"y":250,"w":193,"h":18,"c":"#526a6cff","t":"Dự kiến dọn vào sáng Chủ nhật","z":13,"l":18,"sp":-0.078,"font":"BeVietnamPro_400Regular"},
+  {"x":64,"y":274,"w":37,"h":17,"c":"#006e69ff","t":"09:45","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_700Bold"},
+  {"n":"Lucide / chevron-right","x":352,"y":245,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Divider","x":34,"y":359,"w":2,"h":70,"c":"#d6e1dbff"},
+  {"n":"Đã có 4 lượt xác nhận","x":20,"y":327,"w":350,"h":91,"to":"s47"},
+  {"n":"Lucide / users-round","x":23,"y":332,"w":24,"h":24,"c":"#344b52ff","icon":"UsersRound"},
+  {"x":64,"y":328,"w":161,"h":21,"c":"#103f43ff","t":"Đã có 4 lượt xác nhận","z":15,"l":21,"sp":-0.09,"font":"BeVietnamPro_700Bold"},
+  {"x":64,"y":353,"w":169,"h":18,"c":"#526a6cff","t":"Điểm rác được ưu tiên xử lý","z":13,"l":18,"sp":-0.078,"font":"BeVietnamPro_400Regular"},
+  {"x":64,"y":377,"w":38,"h":17,"c":"#006e69ff","t":"09:40","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_700Bold"},
+  {"n":"Lucide / chevron-right","x":352,"y":348,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Divider","x":34,"y":462,"w":2,"h":70,"c":"#d6e1dbff"},
+  {"n":"Đã thêm 2 ảnh hiện trường","x":20,"y":430,"w":350,"h":91,"to":"s51"},
+  {"n":"Lucide / images","x":23,"y":435,"w":24,"h":24,"c":"#344b52ff","icon":"Images"},
+  {"x":64,"y":431,"w":195,"h":21,"c":"#103f43ff","t":"Đã thêm 2 ảnh hiện trường","z":15,"l":21,"sp":-0.09,"font":"BeVietnamPro_700Bold"},
+  {"x":64,"y":456,"w":183,"h":18,"c":"#526a6cff","t":"Nhựa và lưới cá sát mép triều","z":13,"l":18,"sp":-0.078,"font":"BeVietnamPro_400Regular"},
+  {"x":64,"y":480,"w":34,"h":17,"c":"#006e69ff","t":"08:16","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_700Bold"},
+  {"n":"Lucide / chevron-right","x":352,"y":451,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Đã lưu vị trí","x":20,"y":533,"w":350,"h":91,"to":"s33"},
+  {"n":"Lucide / map-pin","x":23,"y":538,"w":24,"h":24,"c":"#344b52ff","icon":"MapPin"},
+  {"x":64,"y":534,"w":84,"h":21,"c":"#103f43ff","t":"Đã lưu vị trí","z":15,"l":21,"sp":-0.09,"font":"BeVietnamPro_700Bold"},
+  {"x":64,"y":559,"w":208,"h":18,"c":"#526a6cff","t":"16.0598° B, 108.2465° Đ   ·   ±4 m","z":13,"l":18,"sp":-0.078,"font":"BeVietnamPro_400Regular"},
+  {"x":64,"y":583,"w":33,"h":17,"c":"#006e69ff","t":"08:15","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_700Bold"},
+  {"n":"Lucide / chevron-right","x":352,"y":554,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Nhận thông báo khi có kết quả dọn biển.","x":20,"y":637,"w":350,"h":65,"c":"#e0f0e8ff","r":14,"to":"s100"},
+  {"n":"Lucide / bell","x":34,"y":659.5,"w":20,"h":20,"c":"#344b52ff","icon":"Bell"},
+  {"x":66,"y":659.5,"w":272,"h":20,"c":"#103f43ff","t":"Nhận thông báo khi có kết quả dọn biển.","z":13,"l":20,"sp":-0.078,"font":"BeVietnamPro_500Medium"},
+  {"n":"Lucide / chevron-right","x":340,"y":661,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
+  {"n":"Xem báo cáo","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s48"},
+  {"x":146,"y":762,"w":98,"h":21,"c":"#ffffffff","t":"Xem báo cáo","z":15,"l":21,"sp":-0.09,"align":"CENTER","font":"BeVietnamPro_700Bold"},
+  {"n":"Lucide / arrow-right","x":329,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"ArrowRight"},
+  {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999,"to":"BACK"},
+  {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#1c2e31ff","icon":"ChevronLeft"},
+  {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
+  {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#103f4333","r":99},
+];
+
+export default function S55Screen() {
+  return <DesignScreen id="S55" layers={layers} tone="dark" />;
+}

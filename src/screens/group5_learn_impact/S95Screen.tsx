@@ -5,7 +5,7 @@ import { DesignScreen, type Layer } from '@/components/DesignScreen';
 const layers: Layer[] = [
   {"n":"Mỹ Khê / 95","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
   {"x":127,"y":59,"w":136,"h":24,"c":"#103f43ff","t":"Huy hiệu của tôi","z":17,"l":24,"font":"BeVietnamPro_700Bold"},
-  {"n":"Cá voi lưng gù / Mỹ Khê","x":16,"y":108,"w":358,"h":296,"r":24,"to":"s98"},
+  {"n":"Cá voi lưng gù / Mỹ Khê","x":16,"y":108,"w":358,"h":296,"r":24,"to":"s77"},
   {"x":92.5,"y":297,"w":205,"h":33,"c":"#103f43ff","t":"Người bảo vệ biển","z":24,"l":33,"sp":-0.72,"font":"BeVietnamPro_700Bold"},
   {"x":126,"y":338,"w":138,"h":18,"c":"#51696bff","t":"Đạt ngày 12/12/2026","z":13,"l":18,"font":"BeVietnamPro_500Medium"},
   {"x":146,"y":369,"w":104,"h":18,"c":"#006e69ff","t":"Xem huy hiệu  →","z":13,"l":18,"font":"BeVietnamPro_600SemiBold"},
@@ -15,7 +15,7 @@ const layers: Layer[] = [
   {"n":"Nguồn ảnh · Braw Paper Co. / Purple Leaf Collective","x":9.713,"y":-1.272,"w":364.5,"h":364.5,"image":"dc57fca20201"},
   {"x":20,"y":431,"w":108,"h":28,"c":"#103f43ff","t":"Bộ sưu tập","z":20,"l":28,"font":"BeVietnamPro_700Bold"},
   {"x":285,"y":437,"w":84,"h":18,"c":"#006e69ff","t":"1 / 3 huy hiệu","z":13,"l":18,"font":"BeVietnamPro_600SemiBold"},
-  {"n":"Người bảo vệ biển","x":20,"y":476,"w":350,"h":78,"to":"s98"},
+  {"n":"Người bảo vệ biển","x":20,"y":476,"w":350,"h":78,"to":"s77"},
   {"x":79,"y":480,"w":135,"h":21,"c":"#103f43ff","t":"Người bảo vệ biển","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
   {"x":79,"y":505,"w":83,"h":17,"c":"#51696bff","t":"Dọn biển 2 lần","z":12,"l":17,"font":"BeVietnamPro_400Regular"},
   {"x":326,"y":484,"w":42,"h":17,"c":"#006e69ff","t":"Đã đạt","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},

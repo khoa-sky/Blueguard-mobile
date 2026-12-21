@@ -2,7 +2,7 @@
 
 BLUEGUARD hướng đến việc kết nối cộng đồng trên toàn thế giới để bảo vệ môi trường biển. Người dùng có thể báo điểm rác, theo dõi tiến độ xử lý và đăng ký tham gia các buổi dọn biển.
 
-**Bối cảnh demo** — Nhóm chọn bãi biển Mỹ Khê (Đà Nẵng, Việt Nam) làm ví dụ minh họa các thao tác. Bản Expo triển khai **50 màn hình** trong bộ thiết kế 100 màn hình và sử dụng dữ liệu mô phỏng.
+**Bối cảnh demo** — Nhóm chọn bãi biển Mỹ Khê (Đà Nẵng, Việt Nam) làm ví dụ minh họa các thao tác. Bản Expo triển khai **đầy đủ 100 màn hình** (`S01–S100`) trong bộ thiết kế Figma High-Fi, đồng bộ chuyển cảnh `fade 200ms` (`DISSOLVE 200ms EASE_OUT`) và sử dụng dữ liệu mô phỏng.
 
 [Hiện trạng và việc cần bổ sung](docs/HIEN-TRANG.md) · [Video demo](docs/demo/) · [Phác thảo và đặc tả](docs/design/) · [Đối chiếu Figma](docs/FIGMA-PARITY.md)
 
@@ -17,7 +17,7 @@ npm ci
 npm run web
 ~~~
 
-Mở địa chỉ Expo in trong terminal. Để so sánh với Figma, đặt khung trình duyệt ở 390 × 844 px. Nhấn giữ giữa mép trên màn hình để mở danh mục 50 màn. Có thể mở trực tiếp các đường dẫn /s21 (trang chủ), /s36 (báo rác) và /s61 (dọn biển) trên cùng địa chỉ.
+Mở địa chỉ Expo in trong terminal. Để so sánh với Figma, đặt khung trình duyệt ở 390 × 844 px. Nhấn giữ giữa mép trên màn hình để mở danh mục 100 màn. Có thể mở trực tiếp các đường dẫn /s21 (trang chủ), /s36 (báo rác) và /s61 (dọn biển) trên cùng địa chỉ.
 
 Chạy npm start để mở Expo và chọn thiết bị tương thích với SDK 58. Trên Windows, nếu PowerShell chặn npm.ps1, dùng npm.cmd thay cho npm.
 

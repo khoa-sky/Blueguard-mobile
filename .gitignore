@@ -28,6 +28,7 @@ Thumbs.db
 
 # Local instructions, secrets and generated output
 /CODEX-*-PROMPT.md
+.graphify/
 .env
 .env.*
 !.env.example

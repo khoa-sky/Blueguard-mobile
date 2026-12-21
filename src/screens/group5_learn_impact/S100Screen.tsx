@@ -32,7 +32,7 @@ const layers: Layer[] = [
   {"n":"Lucide / file-text · 0.468.0","x":22,"y":452,"w":20,"h":20,"c":"#344b52ff","icon":"FileText"},
   {"n":"Detail","x":55,"y":500,"w":315,"h":1,"c":"#d7e4deff"},
   {"x":21,"y":532,"w":159,"h":25,"c":"#103f43ff","t":"Hiển thị và dữ liệu","z":18,"l":25,"font":"BeVietnamPro_700Bold"},
-  {"n":"Ngôn ngữ và trợ năng","x":20,"y":572,"w":350,"h":68,"to":"s02"},
+  {"n":"Ngôn ngữ và trợ năng","x":20,"y":572,"w":350,"h":68,"to":"s14"},
   {"x":60,"y":585,"w":159,"h":21,"c":"#103f43ff","t":"Ngôn ngữ và trợ năng","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
   {"x":60,"y":609,"w":60,"h":17,"c":"#51696bff","t":"Tiếng Việt","z":12,"l":17,"font":"BeVietnamPro_400Regular"},
   {"n":"Lucide / book-open · 0.468.0","x":23,"y":595,"w":22,"h":22,"c":"#344b52ff","icon":"BookOpen"},
