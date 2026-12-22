@@ -18,7 +18,7 @@ const layers: Layer[] = [
   {"x":295,"y":307,"w":45,"h":18,"c":"#526b6aff","t":"Bây giờ","z":12,"l":18,"font":"BeVietnamPro_500Medium"},
   {"x":49,"y":337,"w":232,"h":23,"c":"#103f43ff","t":"Mai mình gặp nhau ở Mỹ Khê!","z":16,"l":23,"font":"BeVietnamPro_700Bold"},
   {"x":49,"y":367,"w":253,"h":19,"c":"#526b6aff","t":"Tập trung lúc 07:30 tại chòi cứu hộ số 2.","z":13,"l":19,"font":"BeVietnamPro_400Regular","sp":0,"align":"LEFT"},
-  {"x":22,"y":452,"w":236,"h":37,"c":"#103f43ff","t":"Nhớ lịch dọn biển","z":29,"l":37,"sp":-0.87,"font":"BeVietnamPro_700Bold"},
+  {"x":22,"y":452,"w":342,"h":37,"c":"#103f43ff","t":"Nhớ lịch dọn biển","z":29,"l":37,"sp":-0.87,"font":"BeVietnamPro_700Bold"},
   {"x":23,"y":509,"w":294,"h":66,"c":"#526b6aff","t":"Nhận lời nhắc trước giờ tập trung và tin\nmới khi báo cáo của bạn được xác minh.\nBạn có thể đổi lại trong phần Cài đặt.","z":15,"l":22,"font":"BeVietnamPro_400Regular"},
   {"n":"Bật thông báo","x":20,"y":677,"w":350,"h":54,"c":"#103f43ff","r":16},
   {"x":141,"y":693,"w":108,"h":22,"c":"#ffffffff","t":"Bật thông báo","z":15,"l":22,"align":"CENTER","font":"BeVietnamPro_700Bold"},

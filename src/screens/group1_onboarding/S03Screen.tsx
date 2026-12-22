@@ -17,7 +17,7 @@ const layers: Layer[] = [
   {"n":"Mật khẩu","x":20,"y":383,"w":350,"h":56,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":13},
   {"x":36,"y":399,"w":84,"h":22,"c":"#526b6aff","t":"••••••••••","z":15,"l":22,"font":"BeVietnamPro_500Medium","input":true,"sp":0,"bind":"2607:3243","align":"LEFT"},
   {"x":324,"y":400,"w":29,"h":19,"c":"#006e69ff","t":"Hiện","z":13,"l":19,"font":"BeVietnamPro_600SemiBold","sp":0,"bind":"2607:3245","align":"LEFT"},
-  {"x":254,"y":463,"w":113,"h":21,"c":"#006e69ff","t":"Quên mật khẩu?","z":14,"l":21,"font":"BeVietnamPro_600SemiBold","sp":0,"align":"LEFT"},
+  {"x":230,"y":463,"w":137,"h":21,"c":"#006e69ff","t":"Quên mật khẩu?","z":14,"l":21,"font":"BeVietnamPro_600SemiBold","sp":0,"align":"RIGHT"},
   {"n":"Đăng nhập","x":20,"y":517,"w":350,"h":54,"c":"#103f43ff","r":16},
   {"x":154,"y":533,"w":82,"h":22,"c":"#ffffffff","t":"Đăng nhập","z":15,"l":22,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
   {"n":"Surface","x":22,"y":621,"w":346,"h":1,"c":"#d1e1d9ff"},

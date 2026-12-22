@@ -31,7 +31,7 @@ const layers: Layer[] = [
   {"x":57,"y":579,"w":209,"h":19,"c":"#51696bff","t":"Nhường suất cho người đang chờ","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
   {"n":"Lucide / chevron-right","x":351,"y":571,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
   {"n":"Detail","x":57,"y":617,"w":313,"h":1,"c":"#d8e3ddff"},
-  {"x":27.5,"y":669,"w":335,"h":1,"c":"#51696bff","t":"Xuất trình vé QR để nhận dụng cụ tại điểm hẹn.","z":13,"l":19,"align":"CENTER","font":"BeVietnamPro_400Regular"},
+  {"x":27.5,"y":669,"w":335,"h":19,"c":"#51696bff","t":"Xuất trình vé QR để nhận dụng cụ tại điểm hẹn.","z":13,"l":19,"align":"CENTER","font":"BeVietnamPro_400Regular"},
   {"n":"Mở vé QR điểm danh","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16},
   {"x":118.5,"y":762,"w":153,"h":21,"c":"#ffffffff","t":"Mở vé QR điểm danh","z":15,"l":21,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
   {"n":"Lucide / ticket","x":329,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"Ticket"},

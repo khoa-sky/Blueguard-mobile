@@ -48,7 +48,7 @@ const layers: Layer[] = [
   {"x":39,"y":590,"w":148,"h":21,"c":"#103f43ff","t":"Găng tay và bao tải","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
   {"n":"Đã giữ chỗ","x":248,"y":575,"w":88,"h":28,"c":"#daeee5ff","r":14},
   {"x":260,"y":580,"w":64,"h":17,"c":"#103f43ff","t":"Đã giữ chỗ","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
-  {"x":27.5,"y":670,"w":335,"h":1,"c":"#51696bff","t":"Đưa mã này cho điều phối viên tại chòi số 2 để điểm danh và nhận dụng cụ.","z":13,"l":19,"align":"CENTER","font":"BeVietnamPro_400Regular"},
+  {"x":27.5,"y":670,"w":335,"h":38,"c":"#51696bff","t":"Đưa mã này cho điều phối viên tại chòi số 2 để điểm danh và nhận dụng cụ.","z":13,"l":19,"align":"CENTER","font":"BeVietnamPro_400Regular"},
   {"n":"Hoàn tất điểm danh","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16},
   {"x":129,"y":762,"w":133,"h":21,"c":"#ffffffff","t":"Mô phỏng quét vé","z":15,"l":21,"align":"CENTER","font":"BeVietnamPro_600SemiBold","sp":0},
   {"n":"Lucide / check","x":329,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"Check"},

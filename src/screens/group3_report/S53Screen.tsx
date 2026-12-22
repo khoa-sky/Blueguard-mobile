@@ -11,7 +11,7 @@ const layers: Layer[] = [
   {"n":"Pexels · Ron Lach / 9034663","x":20,"y":237,"w":350,"h":202,"image":"059d9ac1b100","r":20},
   {"n":"Divider","x":20,"y":237,"w":350,"h":202,"gradient":[[0,"#00283208"],[1,"#002832db"]],"r":20},
   {"n":"Ẩn danh","x":36,"y":252,"w":71,"h":27,"c":"#f9f8f2ff","r":14},
-  {"x":47,"y":257,"w":49,"h":17,"c":"#103f43ff","t":"Ẩn danh","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_700Bold"},
+  {"x":20,"y":257,"w":76,"h":17,"c":"#103f43ff","t":"Ẩn danh","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_700Bold","align":"RIGHT"},
   {"x":37,"y":368,"w":153,"h":28,"c":"#ffffffff","t":"Nhựa và lưới cá","z":20,"l":28,"sp":-0.12,"font":"BeVietnamPro_700Bold"},
   {"x":38,"y":402,"w":145,"h":18,"c":"#ffffffff","t":"Bắc Mỹ Khê   ·   BG-001","z":13,"l":18,"sp":-0.078,"font":"BeVietnamPro_500Medium"},
   {"n":"Lucide / eye-off","x":21,"y":482.5,"w":22,"h":22,"c":"#344b52ff","icon":"EyeOff"},

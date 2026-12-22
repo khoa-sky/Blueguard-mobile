@@ -8,7 +8,7 @@ const layers: Layer[] = [
   {"n":"Xếp hạng","x":300,"y":50,"w":74,"h":44},
   {"x":309,"y":62,"w":62,"h":19,"c":"#006e69ff","t":"Xếp hạng","z":13,"l":19,"align":"RIGHT","font":"BeVietnamPro_600SemiBold"},
   {"x":20,"y":111,"w":238,"h":37,"c":"#103f43ff","t":"Tuần lễ không nhựa","z":26,"l":37,"sp":-0.78,"font":"BeVietnamPro_700Bold"},
-  {"x":22,"y":155,"w":346,"h":1,"c":"#51696bff","t":"15 – 21/12   ·   142 người bạn ở Đà Nẵng","z":14,"l":20,"font":"BeVietnamPro_400Regular"},
+  {"x":22,"y":155,"w":346,"h":20,"c":"#51696bff","t":"15 – 21/12   ·   142 người bạn ở Đà Nẵng","z":14,"l":20,"font":"BeVietnamPro_400Regular"},
   {"n":"Pexels / 6388962","x":16,"y":202,"w":358,"h":220,"r":22,"image":"21f3768194fe"},
   {"n":"Detail","x":16,"y":202,"w":358,"h":220,"gradient":[[0,"#001f2408"],[0.5,"#001f243b"],[1,"#001f24f0"]],"r":22},
   {"n":"Đang tham gia","x":33,"y":219,"w":112,"h":28,"c":"#ffffffff","r":14},

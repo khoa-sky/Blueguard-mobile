@@ -18,7 +18,7 @@ const layers: Layer[] = [
   {"n":"Rùa biển","x":103,"y":369,"w":76,"h":28,"c":"#daeee5ff","r":14},
   {"x":115,"y":374,"w":52,"h":17,"c":"#103f43ff","t":"Rùa biển","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
   {"n":"Lưới ma","x":195,"y":369,"w":72,"h":28,"c":"#daeee5ff","r":14},
-  {"x":207,"y":374,"w":48,"h":17,"c":"#103f43ff","t":"Lưới ma","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
+  {"x":199.5,"y":374,"w":63,"h":17,"c":"#103f43ff","t":"Lưới ma","z":12,"l":17,"font":"BeVietnamPro_600SemiBold","align":"CENTER"},
   {"n":"An toàn","x":285,"y":369,"w":71,"h":28,"c":"#daeee5ff","r":14},
   {"x":297,"y":374,"w":47,"h":17,"c":"#103f43ff","t":"An toàn","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
   {"x":20,"y":430,"w":138,"h":27,"c":"#103f43ff","t":"Góc khám phá","z":19,"l":27,"font":"BeVietnamPro_700Bold"},

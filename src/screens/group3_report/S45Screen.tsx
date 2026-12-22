@@ -1,13 +1,15 @@
 import React from 'react';
 import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
+import { confirmationLayers } from './confirmationLayers';
+
 // Figma 2590:5683 · Visible layers in paint order on the 390 × 844 artboard.
 const layers: Layer[] = [
   {"n":"S45 — Mời cộng đồng xác minh","x":0,"y":0,"w":390,"h":844,"c":"#f7f4eeff"},
   {"n":"Mỹ Khê / 45","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
   {"x":125,"y":59,"w":140,"h":21,"c":"#103f43ff","t":"Xác nhận điểm rác","z":15,"l":21,"sp":-0.09,"align":"CENTER","font":"BeVietnamPro_700Bold"},
   {"n":"Hủy","x":289,"y":50,"w":83,"h":44},
-  {"x":345,"y":62,"w":25,"h":18,"c":"#006e69ff","t":"Hủy","z":13,"l":18,"sp":-0.078,"align":"RIGHT","font":"BeVietnamPro_700Bold"},
+  {"x":321,"y":62,"w":49,"h":18,"c":"#006e69ff","t":"Hủy","z":13,"l":18,"sp":-0.078,"align":"RIGHT","font":"BeVietnamPro_700Bold"},
   {"x":20,"y":119,"w":242,"h":36,"c":"#103f43ff","t":"Rác vẫn còn ở đây?","z":26,"l":36,"sp":-0.78,"font":"BeVietnamPro_700Bold"},
   {"x":21,"y":165,"w":348,"h":21,"c":"#526a6cff","t":"Chỉ xác nhận những gì bạn thấy tại chỗ.","z":14,"l":21,"sp":-0.084,"font":"BeVietnamPro_400Regular"},
   {"n":"Pexels / 12255498","x":20,"y":209,"w":350,"h":215,"image":"44431e1cfe06","r":21},
@@ -24,7 +26,7 @@ const layers: Layer[] = [
   {"n":"Lucide / chevron-right","x":353,"y":480.5,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
   {"n":"Divider","x":57,"y":529,"w":313,"h":1,"c":"#d6e1dbff"},
   {"n":"Đã dọn sạch","x":20,"y":535,"w":350,"h":80},
-  {"n":"Lucide / waves","x":21,"y":564,"w":22,"h":22,"c":"#344b52ff","icon":"Waves"},
+  {"n":"Lucide / circle-check","x":21,"y":564,"w":22,"h":22,"c":"#176b65ff","icon":"CircleCheck"},
   {"x":57,"y":552,"w":93,"h":21,"c":"#103f43ff","t":"Đã dọn sạch","z":15,"l":21,"sp":-0.09,"font":"BeVietnamPro_700Bold"},
   {"x":57,"y":577,"w":180,"h":18,"c":"#526a6cff","t":"Đối chiếu với ảnh sau khi dọn","z":13,"l":18,"sp":-0.078,"font":"BeVietnamPro_400Regular"},
   {"n":"Lucide / chevron-right","x":353,"y":566.5,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
@@ -34,16 +36,15 @@ const layers: Layer[] = [
   {"x":66,"y":662.5,"w":288,"h":40,"c":"#103f43ff","t":"Bạn chỉ có thể xác nhận một lần cho mỗi điểm rác.","z":13,"l":20,"sp":-0.078,"font":"BeVietnamPro_500Medium"},
   {"n":"Chọn một phương án","x":20,"y":746,"w":350,"h":54,"c":"#51696bff","r":16},
   {"n":"Xác nhận còn rác","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"visible":"2607:3595"},
-  {"x":119,"y":762,"w":153,"h":21,"c":"#ffffffff","t":"Chọn một phương án","z":15,"l":21,"sp":-0.09000000357627869,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
   {"n":"Lucide / check","x":329,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"Check","visible":"2607:3595"},
   {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
   {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999},
   {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#1c2e31ff","icon":"ChevronLeft"},
   {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
   {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#103f4333","r":99},
-  {"sp":-0.09000000357627869,"x":54,"y":762,"w":282,"h":21,"t":"Chọn một phương án","bind":"2607:3596","visible":"2607:3595","c":"#ffffffff","z":15,"l":21,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
+  {"sp":-0.09000000357627869,"x":60,"y":762,"w":270,"h":21,"t":"Chọn một phương án","bind":"2607:3596","c":"#ffffffff","z":15,"l":21,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
 ];
 
 export default function S45Screen() {
-  return <DesignScreen id="S45" layers={layers} tone="dark" />;
+  return <DesignScreen id="S45" layers={layers} resolveLayers={confirmationLayers} tone="dark" />;
 }

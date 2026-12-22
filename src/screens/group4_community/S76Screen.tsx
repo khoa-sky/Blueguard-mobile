@@ -17,7 +17,7 @@ const layers: Layer[] = [
   {"x":310,"y":392,"w":58,"h":19,"c":"#51696bff","t":"Tuần này","z":13,"l":19,"align":"RIGHT","font":"BeVietnamPro_500Medium"},
   {"n":"Detail","x":20,"y":440,"w":350,"h":7,"c":"#d0e2dbff","r":4},
   {"n":"Detail","x":20,"y":440,"w":210,"h":7,"c":"#006e69ff","r":4},
-  {"x":22,"y":464,"w":346,"h":1,"c":"#51696bff","t":"Thêm hai lần nữa để hoàn thành mục tiêu.","z":14,"l":20,"font":"BeVietnamPro_400Regular"},
+  {"x":22,"y":464,"w":346,"h":20,"c":"#51696bff","t":"Thêm hai lần nữa để hoàn thành mục tiêu.","z":14,"l":20,"font":"BeVietnamPro_400Regular"},
   {"n":"Người bảo vệ biển","x":20,"y":529,"w":350,"h":76},
   {"n":"Lucide / medal","x":21,"y":556,"w":22,"h":22,"c":"#344b52ff","icon":"Medal"},
   {"x":57,"y":541,"w":135,"h":21,"c":"#103f43ff","t":"Người bảo vệ biển","z":15,"l":21,"font":"BeVietnamPro_700Bold"},

@@ -1,6 +1,8 @@
 import React from 'react';
 import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
+import { confirmationLayers } from './confirmationLayers';
+
 // Figma 2590:5618 · Visible layers in paint order on the 390 × 844 artboard.
 const layers: Layer[] = [
   {"n":"S44 — Kiểm tra báo cáo trùng","x":0,"y":0,"w":390,"h":844,"c":"#f7f4eeff"},
@@ -22,23 +24,22 @@ const layers: Layer[] = [
   {"n":"Lucide / chevron-right","x":353,"y":507.5,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
   {"n":"Divider","x":57,"y":559,"w":313,"h":1,"c":"#d6e1dbff"},
   {"n":"Đây là điểm khác","x":20,"y":563,"w":350,"h":86},
-  {"n":"Lucide / plus","x":21,"y":595,"w":22,"h":22,"c":"#344b52ff","icon":"Plus"},
+  {"n":"Lucide / circle-check","x":21,"y":595,"w":22,"h":22,"c":"#176b65ff","icon":"CircleCheck"},
   {"x":57,"y":583,"w":128,"h":21,"c":"#103f43ff","t":"Đây là điểm khác","z":15,"l":21,"sp":-0.09,"font":"BeVietnamPro_700Bold"},
   {"x":57,"y":608,"w":183,"h":18,"c":"#526a6cff","t":"Tiếp tục với báo cáo của bạn","z":13,"l":18,"sp":-0.078,"font":"BeVietnamPro_400Regular"},
   {"n":"Lucide / chevron-right","x":353,"y":597.5,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
   {"n":"Divider","x":57,"y":649,"w":313,"h":1,"c":"#d6e1dbff"},
   {"n":"Chọn một phương án","x":20,"y":746,"w":350,"h":54,"c":"#51696bff","r":16},
   {"n":"Xác nhận điểm có sẵn","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"visible":"2607:3588"},
-  {"x":119,"y":762,"w":153,"h":21,"c":"#ffffffff","t":"Chọn một phương án","z":15,"l":21,"sp":-0.09000000357627869,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
   {"n":"Lucide / check","x":329,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"Check","visible":"2607:3588"},
   {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
   {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999},
   {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#1c2e31ff","icon":"ChevronLeft"},
   {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
   {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#103f4333","r":99},
-  {"sp":-0.09000000357627869,"x":54,"y":762,"w":282,"h":21,"t":"Chọn một phương án","bind":"2607:3589","visible":"2607:3588","c":"#ffffffff","z":15,"l":21,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
+  {"sp":-0.09000000357627869,"x":60,"y":762,"w":270,"h":21,"t":"Chọn một phương án","bind":"2607:3589","c":"#ffffffff","z":15,"l":21,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
 ];
 
 export default function S44Screen() {
-  return <DesignScreen id="S44" layers={layers} tone="dark" />;
+  return <DesignScreen id="S44" layers={layers} resolveLayers={confirmationLayers} tone="dark" />;
 }

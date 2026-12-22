@@ -8,7 +8,7 @@ const layers: Layer[] = [
   {"n":"Pexels / 26571269 · sunset","x":0,"y":0,"w":390,"h":844,"image":"2905bced2cab"},
   {"n":"Surface","x":0,"y":0,"w":390,"h":844,"gradient":[[0,"#0028304d"],[1,"#00272de0"]]},
   {"x":143,"y":69,"w":104,"h":22,"c":"#ffffffff","t":"BLUEGUARD","z":15,"l":22,"sp":0.75,"align":"CENTER","font":"BeVietnamPro_800ExtraBold"},
-  {"x":22,"y":437,"w":185,"h":49,"c":"#ffffffff","t":"Hẹn bạn ở","z":39,"l":49,"sp":-1.17,"font":"BeVietnamPro_700Bold"},
+  {"x":22,"y":437,"w":333,"h":49,"c":"#ffffffff","t":"Hẹn bạn ở","z":39,"l":49,"sp":-1.17,"font":"BeVietnamPro_700Bold"},
   {"x":21,"y":487,"w":163,"h":59,"c":"#ffffffff","t":"Mỹ Khê.","z":47,"l":59,"sp":-1.41,"font":"Lora_400Regular_Italic"},
   {"x":23,"y":575,"w":287,"h":44,"c":"#ffffffff","t":"Xem những điểm rác gần bờ hoặc chọn\nmột buổi dọn biển cùng cộng đồng.","z":15,"l":22,"font":"BeVietnamPro_500Medium"},
   {"n":"Chọn hoạt động đầu tiên","x":20,"y":682,"w":350,"h":54,"c":"#ffffffff","r":16},

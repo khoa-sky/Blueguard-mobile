@@ -33,7 +33,7 @@ const layers: Layer[] = [
   {"x":57,"y":606,"w":150,"h":19,"c":"#51696bff","t":"Xem hướng dẫn an toàn","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
   {"n":"Lucide / chevron-right","x":351,"y":598,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
   {"n":"Detail","x":57,"y":644,"w":313,"h":1,"c":"#d8e3ddff"},
-  {"x":27.5,"y":682,"w":335,"h":1,"c":"#51696bff","t":"Bạn sẽ nhận vé QR ngay sau khi đăng ký.","z":13,"l":19,"align":"CENTER","font":"BeVietnamPro_400Regular"},
+  {"x":27.5,"y":682,"w":335,"h":19,"c":"#51696bff","t":"Bạn sẽ nhận vé QR ngay sau khi đăng ký.","z":13,"l":19,"align":"CENTER","font":"BeVietnamPro_400Regular"},
   {"n":"Đăng ký tham gia","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16},
   {"x":129.5,"y":762,"w":131,"h":21,"c":"#ffffffff","t":"Đăng ký tham gia","z":15,"l":21,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
   {"n":"Lucide / arrow-right","x":329,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"ArrowRight"},

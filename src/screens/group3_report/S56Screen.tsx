@@ -15,7 +15,7 @@ const layers: Layer[] = [
   {"x":42,"y":230,"w":35,"h":17,"c":"#103f43ff","t":"Trước","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_700Bold"},
   {"n":"Pexels · Quang Nguyen Vinh / 6875504","x":199,"y":213,"w":171,"h":206,"image":"d9e74754c65f","r":17},
   {"n":"Sau","x":210,"y":225,"w":45,"h":27,"c":"#c9eee0ff","r":14},
-  {"x":221,"y":230,"w":23,"h":17,"c":"#103f43ff","t":"Sau","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_700Bold"},
+  {"x":216,"y":230,"w":33,"h":17,"c":"#103f43ff","t":"Sau","align":"CENTER","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_700Bold"},
   {"n":"Báo cáo liên kết","x":20,"y":439,"w":350,"h":62},
   {"n":"Lucide / map-pin","x":21,"y":459,"w":22,"h":22,"c":"#344b52ff","icon":"MapPin"},
   {"x":57,"y":459.5,"w":119,"h":21,"c":"#103f43ff","t":"Báo cáo liên kết","z":15,"l":21,"sp":-0.09,"font":"BeVietnamPro_700Bold"},

@@ -7,7 +7,7 @@ const layers: Layer[] = [
   {"n":"Mỹ Khê / 88","x":0,"y":0,"w":390,"h":844,"c":"#f1f6faff"},
   {"x":134,"y":59,"w":122,"h":24,"c":"#103f43ff","t":"Bài học đã lưu","z":17,"l":24,"align":"CENTER","font":"BeVietnamPro_700Bold"},
   {"x":20,"y":114,"w":202,"h":37,"c":"#103f43ff","t":"Tủ sách của bạn","z":26,"l":37,"sp":-0.78,"font":"BeVietnamPro_700Bold"},
-  {"x":22,"y":159,"w":346,"h":1,"c":"#51696bff","t":"3 nội dung có thể đọc khi ngoại tuyến.","z":14,"l":20,"font":"BeVietnamPro_400Regular"},
+  {"x":22,"y":159,"w":346,"h":20,"c":"#51696bff","t":"3 nội dung có thể đọc khi ngoại tuyến.","z":14,"l":20,"font":"BeVietnamPro_400Regular"},
   {"n":"Pexels / 13010781","x":16,"y":207,"w":358,"h":182,"image":"f0f95054c5c4","r":22},
   {"n":"Detail","x":16,"y":207,"w":358,"h":182,"gradient":[[0,"#001f2408"],[0.5,"#001f243b"],[1,"#001f24f0"]],"r":22},
   {"n":"Đang đọc","x":33,"y":223,"w":83,"h":28,"c":"#ffffffff","r":14},

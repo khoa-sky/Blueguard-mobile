@@ -15,7 +15,7 @@ const layers: Layer[] = [
   {"x":33,"y":294,"w":167,"h":31,"c":"#ffffffff","t":"Đã đặt mục tiêu","z":22,"l":31,"sp":-0.66,"font":"BeVietnamPro_700Bold"},
   {"x":34,"y":332,"w":164,"h":19,"c":"#ffffffff","t":"5 hành động   ·   15 – 21/12","z":13,"l":19,"font":"BeVietnamPro_500Medium"},
   {"x":20,"y":408,"w":185,"h":27,"c":"#103f43ff","t":"Bắt đầu từ việc nhỏ","z":19,"l":27,"font":"BeVietnamPro_700Bold"},
-  {"x":22,"y":449,"w":346,"h":1,"c":"#51696bff","t":"Lần tới khi ra biển, hãy mang theo bình nước cá nhân để không cần mua chai nhựa.","z":14,"l":20,"font":"BeVietnamPro_400Regular"},
+  {"x":22,"y":449,"w":346,"h":40,"c":"#51696bff","t":"Lần tới khi ra biển, hãy mang theo bình nước cá nhân để không cần mua chai nhựa.","z":14,"l":20,"font":"BeVietnamPro_400Regular"},
   {"n":"Gợi ý hôm nay","x":20,"y":541,"w":350,"h":78,"c":"#daeee5ff","r":15},
   {"n":"Lucide / droplets","x":35,"y":567,"w":21,"h":21,"c":"#344b52ff","icon":"Droplets"},
   {"x":69,"y":555,"w":98,"h":20,"c":"#103f43ff","t":"Gợi ý hôm nay","z":14,"l":20,"font":"BeVietnamPro_700Bold"},

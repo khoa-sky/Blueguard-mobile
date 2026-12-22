@@ -1,4 +1,6 @@
 import React from 'react';
+import { translate } from '@/data/translate';
+import { useFocusEffect } from 'expo-router';
 import { Image, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -22,6 +24,8 @@ const statusIcons = `<svg preserveAspectRatio="none" overflow="visible" style="d
 
 export default function S01Screen() {
   const router = useRouter();
+  const [, refresh] = React.useReducer(count => count + 1, 0);
+  useFocusEffect(React.useCallback(() => { refresh(); }, []));
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const scale = Math.min(width / 390, (height - insets.top - insets.bottom) / 776, height / 844);
@@ -58,14 +62,14 @@ export default function S01Screen() {
       <Text style={[styles.brand, { top: Math.max(insets.top, 44 * scale) + 25 * scale + (Platform.OS === 'web' ? 1 : 0) }]}>BLUEGUARD</Text>
       <View style={{ width: 390, height: 383, position: 'absolute', bottom,
         transformOrigin: 'bottom center', transform: [{ scale }] }}>
-        <Text style={styles.hero}>Biển sạch hơn</Text>
-        <Text style={styles.italic}>từ nơi bạn đứng.</Text>
-        <Text style={styles.sub}>Báo điểm rác, tìm nhóm dọn biển và{'\n'}xem bờ biển thay đổi sau mỗi lần góp sức.</Text>
+        <Text style={styles.hero}>{translate('Biển sạch hơn')}</Text>
+        <Text style={styles.italic}>{translate('từ nơi bạn đứng.')}</Text>
+        <Text style={styles.sub}>{translate('Báo điểm rác, tìm nhóm dọn biển và\nxem bờ biển thay đổi sau mỗi lần góp sức.')}</Text>
         <Pressable accessibilityRole="button" style={[styles.button, styles.primary]} onPress={() => router.push('/s02')}>
-          <Text style={styles.label}>Bắt đầu</Text>
+          <Text style={styles.label}>{translate('Bắt đầu')}</Text>
         </Pressable>
         <Pressable accessibilityRole="button" style={[styles.button, styles.link]} onPress={() => router.push('/s03')}>
-          <Text style={styles.linkText}>Tôi đã có tài khoản</Text>
+          <Text style={styles.linkText}>{translate('Tôi đã có tài khoản')}</Text>
         </Pressable>
       </View>
     </View>

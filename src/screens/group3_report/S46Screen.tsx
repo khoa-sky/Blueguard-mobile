@@ -12,7 +12,7 @@ const layers: Layer[] = [
   {"n":"Divider","x":20,"y":118,"w":350,"h":260,"gradient":[[0,"#00283208"],[1,"#002832db"]],"r":21},
   {"n":"BG-001   ·   Bắc Mỹ Khê","x":35,"y":134,"w":158,"h":27,"c":"#f9f8f2ff","r":14},
   {"x":46,"y":139,"w":136,"h":17,"c":"#103f43ff","t":"BG-001   ·   Bắc Mỹ Khê","z":12,"l":17,"sp":-0.072,"font":"BeVietnamPro_700Bold"},
-  {"x":37,"y":255,"w":141,"h":54,"c":"#ffffffff","t":"4 người","z":39,"l":54,"sp":-1.17,"font":"BeVietnamPro_700Bold"},
+  {"x":37,"y":255,"w":238,"h":54,"c":"#ffffffff","t":"4 người","z":39,"l":54,"sp":-1.17,"font":"BeVietnamPro_700Bold"},
   {"x":38,"y":320,"w":207,"h":23,"c":"#ffffffff","t":"đã xác nhận, bao gồm bạn","z":16,"l":23,"sp":-0.096,"font":"BeVietnamPro_500Medium"},
   {"x":20,"y":415,"w":280,"h":34,"c":"#103f43ff","t":"Cảm ơn bạn đã kiểm tra!","z":24,"l":34,"sp":-0.72,"font":"BeVietnamPro_700Bold"},
   {"x":21,"y":463,"w":348,"h":42,"c":"#526a6cff","t":"Đội dọn biển sẽ ưu tiên điểm này khi sắp xếp lịch thu gom cuối tuần.","z":14,"l":21,"sp":-0.084,"font":"BeVietnamPro_400Regular"},

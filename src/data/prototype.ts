@@ -12,6 +12,15 @@ export type Event = {
 };
 export const events = snapshot.events as unknown as Event[][];
 export const state: Record<string, Value> = {...snapshot.defaults};
+// Onboarding and home settings use different Figma IDs for the same preference.
+const homePreferences: Record<string,string> = {};
+for (const [onboarding, home] of [
+  ['2607:3526', '2304:3468'], ['2607:3530', '2304:3477'],
+  ['2607:3534', '2304:3486'], ['2607:3538', '2304:3504'],
+]) {
+  homePreferences[onboarding] = home;
+  homePreferences[home] = onboarding;
+}
 
 function read(expr: Expr): Value {
   if (!Array.isArray(expr)) return expr;
@@ -37,7 +46,12 @@ function read(expr: Expr): Value {
 // Figma evaluates each action against the values set by earlier actions.
 export function execute(actions: Action[], route: (kind: string, target?: number, motion?: Motion) => void) {
   for (const action of actions) {
-    if (action[0] === 'set') state[action[1]] = read(action[2]);
+    if (action[0] === 'set') {
+      const key = action[1];
+      state[key] = read(action[2]);
+      if (homePreferences[key]) state[homePreferences[key]] = state[key];
+      if (key === '2607:3695' && state[key]) state['2607:3696'] = snapshot.defaults['2607:3696'];
+    }
     else if (action[0] === 'if') {
       const [, ...blocks] = action;
       const match = blocks.find(([condition]) => read(condition));

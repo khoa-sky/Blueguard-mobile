@@ -7,7 +7,7 @@ const layers: Layer[] = [
   {"n":"Mỹ Khê / 52","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
   {"x":167,"y":59,"w":56,"h":21,"c":"#103f43ff","t":"Ghi chú","z":15,"l":21,"sp":-0.09,"align":"CENTER","font":"BeVietnamPro_700Bold"},
   {"n":"Hủy","x":289,"y":50,"w":83,"h":44},
-  {"x":345,"y":62,"w":25,"h":18,"c":"#006e69ff","t":"Hủy","z":13,"l":18,"sp":-0.078,"align":"RIGHT","font":"BeVietnamPro_700Bold"},
+  {"x":321,"y":62,"w":49,"h":18,"c":"#006e69ff","t":"Hủy","z":13,"l":18,"sp":-0.078,"align":"RIGHT","font":"BeVietnamPro_700Bold"},
   {"x":20,"y":126,"w":218,"h":36,"c":"#103f43ff","t":"Mô tả hiện trường","z":26,"l":36,"sp":-0.78,"font":"BeVietnamPro_700Bold"},
   {"x":21,"y":177,"w":348,"h":21,"c":"#526a6cff","t":"Ghi lại những chi tiết khó thấy trong ảnh.","z":14,"l":21,"sp":-0.084,"font":"BeVietnamPro_400Regular"},
   {"n":"Ghi chú hiện trường","x":20,"y":226,"w":350,"h":229,"c":"#ffffffff","b":"#82ada8ff","bw":1,"r":16},

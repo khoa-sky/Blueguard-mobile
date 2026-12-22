@@ -7,7 +7,7 @@ const layers: Layer[] = [
   {"n":"Journal · S09","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
   {"n":"Quay lại","x":19,"y":49,"w":44,"h":44,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":22},
   {"n":"Icon / ChevronLeft","x":31,"y":61,"w":20,"h":20,"c":"#1c2e31ff","icon":"ChevronLeft"},
-  {"x":118,"y":60,"w":154,"h":23,"c":"#103f43ff","t":"Camera và thư viện","z":16,"l":23,"align":"CENTER","font":"BeVietnamPro_700Bold"},
+  {"x":95,"y":60,"w":200,"h":23,"c":"#103f43ff","t":"Camera và thư viện","z":16,"l":23,"align":"CENTER","font":"BeVietnamPro_700Bold"},
   {"n":"Étapes","x":21,"y":110,"w":348,"h":4,"c":"#d1e1d9ff","r":2},
   {"n":"Surface","x":21,"y":110,"w":232,"h":4,"c":"#006e69ff","r":2},
   {"n":"Pexels / 10899678","x":20,"y":144,"w":350,"h":272,"image":"ee8b0b3b4c71","r":20},

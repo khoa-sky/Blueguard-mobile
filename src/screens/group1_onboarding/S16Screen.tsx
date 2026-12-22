@@ -10,7 +10,7 @@ const layers: Layer[] = [
   {"x":22,"y":120,"w":286,"h":37,"c":"#103f43ff","t":"Trước khi xuống biển","z":29,"l":37,"sp":-0.87,"font":"BeVietnamPro_700Bold"},
   {"x":23,"y":172,"w":244,"h":22,"c":"#526b6aff","t":"Chỉ thu gom khi bạn thấy an toàn.","z":15,"l":22,"font":"BeVietnamPro_400Regular"},
   {"n":"Pexels / 9034663 · waste","x":21,"y":233,"w":87,"h":105,"r":14,"image":"059d9ac1b100"},
-  {"x":126,"y":233,"w":104,"h":23,"c":"#103f43ff","t":"Vật sắc nhọn","z":16,"l":23,"font":"BeVietnamPro_600SemiBold"},
+  {"x":126,"y":233,"w":205,"h":23,"c":"#103f43ff","t":"Vật sắc nhọn","z":16,"l":23,"font":"BeVietnamPro_600SemiBold"},
   {"x":126,"y":267,"w":216,"h":57,"c":"#526b6aff","t":"Tránh chạm tay vào kim tiêm,\nlưỡi câu hoặc mảnh kính. Báo vị trí\ncho người điều phối.","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
   {"n":"Surface","x":22,"y":354,"w":346,"h":1,"c":"#d1e1d9ff"},
   {"n":"Hóa chất và thùng lạ","x":21,"y":374,"w":87,"h":105,"r":14},

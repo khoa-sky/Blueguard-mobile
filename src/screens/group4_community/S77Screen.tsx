@@ -32,7 +32,7 @@ const layers: Layer[] = [
   {"x":57,"y":612,"w":147,"h":19,"c":"#51696bff","t":"Xem danh hiệu của bạn","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
   {"n":"Lucide / chevron-right","x":351,"y":604,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
   {"n":"Detail","x":57,"y":650,"w":313,"h":1,"c":"#d8e3ddff"},
-  {"x":27.5,"y":689,"w":335,"h":1,"c":"#51696bff","t":"Mã chứng nhận   BG-DN-2026-0412","z":13,"l":19,"align":"CENTER","font":"BeVietnamPro_400Regular"},
+  {"x":27.5,"y":689,"w":335,"h":19,"c":"#51696bff","t":"Mã chứng nhận   BG-DN-2026-0412","z":13,"l":19,"align":"CENTER","font":"BeVietnamPro_400Regular"},
   {"n":"Xem bảng xếp hạng","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16},
   {"x":121.5,"y":762,"w":147,"h":21,"c":"#ffffffff","t":"Xem bảng xếp hạng","z":15,"l":21,"align":"CENTER","font":"BeVietnamPro_700Bold"},
   {"n":"Lucide / arrow-right","x":329,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"ArrowRight"},
