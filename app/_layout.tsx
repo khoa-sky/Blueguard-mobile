@@ -1,6 +1,6 @@
 import { Lora_400Regular_Italic } from '@expo-google-fonts/lora';
 import React from 'react';
-import { ActivityIndicator, Platform, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -48,8 +48,7 @@ export default function RootLayout() {
         <Stack
           screenOptions={{
             headerShown: false,
-            animation: Platform.OS === 'web' ? 'none' : 'fade',
-            animationDuration: 200,
+            animation: 'none',
           }}
         />
         <ScreenSwitcher />

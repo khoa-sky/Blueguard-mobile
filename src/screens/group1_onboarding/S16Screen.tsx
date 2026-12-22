@@ -1,10 +1,10 @@
 import React from 'react';
 import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
-// Figma 8:328 · Visible layers in paint order on the 390 × 844 artboard.
+// Figma 2590:3826 · Visible layers in paint order on the 390 × 844 artboard.
 const layers: Layer[] = [
   {"n":"Journal · S16","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
-  {"n":"Quay lại","x":19,"y":49,"w":44,"h":44,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":22,"to":"BACK"},
+  {"n":"Quay lại","x":19,"y":49,"w":44,"h":44,"c":"#ffffffff","b":"#d1e1d9ff","bw":1,"r":22},
   {"n":"Icon / ChevronLeft","x":31,"y":61,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
   {"x":128.5,"y":60,"w":133,"h":23,"c":"#103f43ff","t":"An toàn ven biển","z":16,"l":23,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
   {"x":22,"y":120,"w":286,"h":37,"c":"#103f43ff","t":"Trước khi xuống biển","z":29,"l":37,"sp":-0.87,"font":"BeVietnamPro_700Bold"},
@@ -23,9 +23,9 @@ const layers: Layer[] = [
   {"n":"Pexels / 6875504 · coast","x":21,"y":515,"w":87,"h":105,"r":14,"image":"d9e74754c65f"},
   {"x":126,"y":515,"w":182,"h":23,"c":"#103f43ff","t":"Thủy triều và ghềnh đá","z":16,"l":23,"font":"BeVietnamPro_600SemiBold"},
   {"x":126,"y":549,"w":207,"h":38,"c":"#526b6aff","t":"Kiểm tra giờ nước lên, mang giày\ncó độ bám và đi cùng nhóm.","z":13,"l":19,"font":"BeVietnamPro_400Regular"},
-  {"n":"Xem hướng dẫn an toàn đầy đủ","x":20,"y":672,"w":350,"h":46,"to":"s54"},
+  {"n":"Xem hướng dẫn an toàn đầy đủ","x":20,"y":672,"w":350,"h":46},
   {"x":87,"y":684,"w":216,"h":21,"c":"#006e69ff","t":"Xem hướng dẫn an toàn đầy đủ","z":14,"l":21,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
-  {"n":"Đã hiểu","x":20,"y":745,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s17"},
+  {"n":"Đã hiểu","x":20,"y":745,"w":350,"h":54,"c":"#103f43ff","r":16},
   {"x":166.5,"y":761,"w":57,"h":22,"c":"#ffffffff","t":"Đã hiểu","z":15,"l":22,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
   {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
   {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#1c2e3133","r":99},

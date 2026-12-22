@@ -1,13 +1,13 @@
 import React from 'react';
 import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
-// Figma 29:834 · Visible layers in paint order on the 390 × 844 artboard.
+// Figma 2590:7252 · Visible layers in paint order on the 390 × 844 artboard.
 const layers: Layer[] = [
   {"n":"Mỹ Khê / 66","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
   {"x":137,"y":59,"w":116,"h":24,"c":"#103f43ff","t":"Vé điểm danh","z":17,"l":24,"align":"CENTER","font":"BeVietnamPro_700Bold"},
-  {"n":"Chi tiết","x":300,"y":50,"w":74,"h":44,"to":"s62"},
+  {"n":"Chi tiết","x":300,"y":50,"w":74,"h":44},
   {"x":323,"y":62,"w":48,"h":19,"c":"#006e69ff","t":"Chi tiết","z":13,"l":19,"align":"RIGHT","font":"BeVietnamPro_600SemiBold"},
-  {"n":"Vé MK-1208","x":20,"y":110,"w":350,"h":535,"c":"#ffffffff","b":"#d8e3ddff","bw":1,"r":23,"to":"s67"},
+  {"n":"Vé MK-1208","x":20,"y":110,"w":350,"h":535,"c":"#ffffffff","b":"#d8e3ddff","bw":1,"r":23},
   {"n":"Sự kiện","x":20,"y":110,"w":350,"h":115,"c":"#103f43ff"},
   {"x":40,"y":129,"w":181,"h":33,"c":"#ffffffff","t":"Dọn biển Mỹ Khê","z":23,"l":33,"sp":-0.69,"font":"BeVietnamPro_700Bold"},
   {"x":41,"y":175,"w":238,"h":20,"c":"#ffffffff","t":"07:30   ·   21/12   ·   Chòi cứu hộ số 2","z":14,"l":20,"font":"BeVietnamPro_500Medium"},
@@ -49,13 +49,13 @@ const layers: Layer[] = [
   {"n":"Đã giữ chỗ","x":248,"y":575,"w":88,"h":28,"c":"#daeee5ff","r":14},
   {"x":260,"y":580,"w":64,"h":17,"c":"#103f43ff","t":"Đã giữ chỗ","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
   {"x":27.5,"y":670,"w":335,"h":1,"c":"#51696bff","t":"Đưa mã này cho điều phối viên tại chòi số 2 để điểm danh và nhận dụng cụ.","z":13,"l":19,"align":"CENTER","font":"BeVietnamPro_400Regular"},
-  {"n":"Hoàn tất điểm danh","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16,"to":"s67"},
-  {"x":121,"y":762,"w":148,"h":21,"c":"#ffffffff","t":"Hoàn tất điểm danh","z":15,"l":21,"align":"CENTER","font":"BeVietnamPro_600SemiBold"},
+  {"n":"Hoàn tất điểm danh","x":20,"y":746,"w":350,"h":54,"c":"#103f43ff","r":16},
+  {"x":129,"y":762,"w":133,"h":21,"c":"#ffffffff","t":"Mô phỏng quét vé","z":15,"l":21,"align":"CENTER","font":"BeVietnamPro_600SemiBold","sp":0},
   {"n":"Lucide / check","x":329,"y":763,"w":20,"h":20,"c":"#ffffffff","icon":"Check"},
   {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
   {"n":"Home Indicator","x":0,"y":820,"w":390,"h":24},
   {"n":"Rectangle","x":128,"y":829.5,"w":134,"h":5,"c":"#103f4333","r":99},
-  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999,"to":"s64"},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999},
   {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
 ];
 

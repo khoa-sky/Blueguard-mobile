@@ -1,15 +1,15 @@
 import React from 'react';
 import { DesignScreen, type Layer } from '@/components/DesignScreen';
 
-// Figma 29:661 · Visible layers in paint order on the 390 × 844 artboard.
+// Figma 2590:7000 · Visible layers in paint order on the 390 × 844 artboard.
 const layers: Layer[] = [
   {"n":"Mỹ Khê / 61","x":0,"y":0,"w":390,"h":844,"c":"#f9f8f2ff"},
   {"x":157.5,"y":59,"w":75,"h":24,"c":"#103f43ff","t":"Dọn biển","z":17,"l":24,"align":"CENTER","font":"BeVietnamPro_700Bold"},
-  {"n":"+ Tạo","x":300,"y":50,"w":74,"h":44,"to":"s70"},
+  {"n":"+ Tạo","x":300,"y":50,"w":74,"h":44},
   {"x":335,"y":62,"w":36,"h":19,"c":"#006e69ff","t":"+ Tạo","z":13,"l":19,"align":"RIGHT","font":"BeVietnamPro_600SemiBold"},
   {"x":20,"y":109,"w":254,"h":37,"c":"#103f43ff","t":"Cuối tuần ở Đà Nẵng","z":26,"l":37,"sp":-0.78,"font":"BeVietnamPro_700Bold"},
   {"x":22,"y":153,"w":346,"h":1,"c":"#51696bff","t":"Hai buổi dọn biển đang nhận tình nguyện viên.","z":14,"l":20,"font":"BeVietnamPro_400Regular"},
-  {"n":"Pexels / 9034660","x":16,"y":195,"w":358,"h":246,"r":22,"to":"s62","image":"2cb734bd5a7a"},
+  {"n":"Pexels / 9034660","x":16,"y":195,"w":358,"h":246,"r":22,"image":"2cb734bd5a7a"},
   {"n":"Detail","x":16,"y":195,"w":358,"h":246,"gradient":[[0,"#001f2408"],[0.5,"#001f243b"],[1,"#001f24f0"]],"r":22},
   {"n":"Còn 12 chỗ","x":33,"y":211,"w":90,"h":28,"c":"#ffffffff","r":14},
   {"x":45,"y":216,"w":66,"h":17,"c":"#103f43ff","t":"Còn 12 chỗ","z":12,"l":17,"font":"BeVietnamPro_600SemiBold"},
@@ -20,18 +20,18 @@ const layers: Layer[] = [
   {"n":"Detail","x":20,"y":492,"w":350,"h":7,"c":"#d0e2dbff","r":4},
   {"n":"Detail","x":20,"y":492,"w":245,"h":7,"c":"#006e69ff","r":4},
   {"x":20,"y":527,"w":81,"h":27,"c":"#103f43ff","t":"Gần bạn","z":19,"l":27,"font":"BeVietnamPro_700Bold"},
-  {"n":"Làm sạch ghềnh Sơn Trà","x":20,"y":564,"w":350,"h":94,"to":"s33"},
+  {"n":"Làm sạch ghềnh Sơn Trà","x":20,"y":564,"w":350,"h":94},
   {"n":"Pexels / 9034665","x":20,"y":572,"w":80,"h":78,"r":12,"image":"5bc458c2d658"},
   {"x":114,"y":586,"w":182,"h":21,"c":"#103f43ff","t":"Làm sạch ghềnh Sơn Trà","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
   {"x":114,"y":614,"w":159,"h":17,"c":"#51696bff","t":"22/12  ·  07:30  ·  Còn 6 chỗ","z":12,"l":17,"font":"BeVietnamPro_500Medium"},
   {"n":"Lucide / chevron-right","x":352,"y":602,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
-  {"n":"Đề xuất một buổi dọn biển","x":20,"y":670,"w":350,"h":59,"to":"s70"},
+  {"n":"Đề xuất một buổi dọn biển","x":20,"y":670,"w":350,"h":59},
   {"n":"Lucide / calendar-plus","x":21,"y":689,"w":22,"h":22,"c":"#344b52ff","icon":"CalendarPlus"},
   {"x":57,"y":688.5,"w":196,"h":21,"c":"#103f43ff","t":"Đề xuất một buổi dọn biển","z":15,"l":21,"font":"BeVietnamPro_600SemiBold"},
   {"n":"Lucide / chevron-right","x":351,"y":690.5,"w":17,"h":17,"c":"#858e92ff","icon":"ChevronRight"},
   {"n":"Detail","x":57,"y":728,"w":313,"h":1,"c":"#d8e3ddff"},
   {"n":"Status Bar","x":0,"y":0,"w":390,"h":44},
-  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999,"to":"s21"},
+  {"n":"Button / Back","x":20,"y":50,"w":44,"h":44,"c":"#ffffffff","b":"#e6e0d5ff","bw":1,"r":999},
   {"n":"Icon / ChevronLeft","x":31,"y":62,"w":20,"h":20,"c":"#344b52ff","icon":"ChevronLeft"},
   {"n":"Bottom Navigation","x":0,"y":762,"w":390,"h":82,"c":"#ffffffff","b":"#e2ececff","bw":1},
   {"x":18,"y":806,"w":53,"h":13,"c":"#858e92ff","t":"Trang chủ","z":11,"align":"CENTER","font":"Inter_500Medium"},
@@ -48,10 +48,10 @@ const layers: Layer[] = [
   {"n":"Icon / Profile","x":339,"y":775,"w":24,"h":24,"c":"#858e92ff","icon":"User"},
   {"n":"Icon / Plus","x":185,"y":764,"w":20,"h":20,"c":"#ffffffff","icon":"Plus"},
   {"n":"Điều hướng / Vùng chạm","x":0,"y":750,"w":390,"h":69},
-  {"n":"Trang chủ","x":0,"y":750,"w":78,"h":69,"c":"#ffffffff","a":0.001,"to":"s21"},
-  {"n":"Báo cáo","x":156,"y":750,"w":78,"h":69,"c":"#ffffffff","a":0.001,"to":"s36"},
-  {"n":"Tác động","x":234,"y":750,"w":78,"h":69,"c":"#ffffffff","a":0.001,"to":"s91"},
-  {"n":"Cá nhân","x":312,"y":750,"w":78,"h":69,"c":"#ffffffff","a":0.001,"to":"s99"},
+  {"n":"Trang chủ","x":0,"y":750,"w":78,"h":69,"c":"#ffffffff","a":0.001},
+  {"n":"Báo cáo","x":156,"y":750,"w":78,"h":69,"c":"#ffffffff","a":0.001},
+  {"n":"Tác động","x":234,"y":750,"w":78,"h":69,"c":"#ffffffff","a":0.001},
+  {"n":"Cá nhân","x":312,"y":750,"w":78,"h":69,"c":"#ffffffff","a":0.001},
 ];
 
 export default function S61Screen() {

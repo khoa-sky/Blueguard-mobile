@@ -2,7 +2,7 @@
 
 BLUEGUARD hướng đến việc kết nối cộng đồng trên toàn thế giới để bảo vệ môi trường biển. Người dùng có thể báo điểm rác, theo dõi tiến độ xử lý và đăng ký tham gia các buổi dọn biển.
 
-**Bối cảnh demo** — Nhóm chọn bãi biển Mỹ Khê (Đà Nẵng, Việt Nam) làm ví dụ minh họa các thao tác. Bản Expo triển khai **đầy đủ 100 màn hình** (`S01–S100`) trong bộ thiết kế Figma High-Fi, đồng bộ chuyển cảnh `fade 200ms` (`DISSOLVE 200ms EASE_OUT`) và sử dụng dữ liệu mô phỏng.
+**Bối cảnh demo** — Nhóm chọn bãi biển Mỹ Khê (Đà Nẵng, Việt Nam) làm ví dụ minh họa các thao tác. Bản Expo triển khai **đầy đủ 100 màn hình** (`S01–S100`) trong bộ thiết kế Figma High-Fi, dùng chuyển cảnh theo từng liên kết Figma và sử dụng dữ liệu mô phỏng.
 
 [Hiện trạng và việc cần bổ sung](docs/HIEN-TRANG.md) · [Video demo](docs/demo/) · [Phác thảo và đặc tả](docs/design/) · [Đối chiếu Figma](docs/FIGMA-PARITY.md)
 
@@ -11,7 +11,7 @@ BLUEGUARD hướng đến việc kết nối cộng đồng trên toàn thế gi
 Dùng Git, Node.js 24.22.3 và npm 11.19.1 để tái lập môi trường kiểm tra. Không cần tài khoản Figma hoặc khóa API để chạy giao diện.
 
 ~~~bash
-git clone https://github.com/khoa-sky/Blueguard-mobile.git
+git clone --branch feat/full-100-screens-motion https://github.com/khoa-sky/Blueguard-mobile.git
 cd Blueguard-mobile
 npm ci
 npm run web

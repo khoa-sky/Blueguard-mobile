@@ -1,16 +1,16 @@
-export type NavKind = 'tab' | 'push' | 'back' | 'modal';
-
+export type Motion = { type: 'fade' | 'moveLeft'; ms: number };
 export const TAB_SCREENS = new Set(['s21', 's61', 's91', 's99']);
-export const MODAL_SCREENS = new Set(['s28', 's35', 's65', 's70']);
 
-let nextMotion: NavKind = 'push';
+// Most prototype links dissolve in 200 ms. Other links carry their own timing.
+const defaultMotion: Motion = { type: 'fade', ms: 200 };
+let nextMotion = defaultMotion;
 
-export function setNextMotion(kind: NavKind) {
-  nextMotion = kind;
+export function setNextMotion(motion = defaultMotion) {
+  nextMotion = motion;
 }
 
-export function consumeMotion(): NavKind {
-  const current = nextMotion;
-  nextMotion = 'push';
-  return current;
+export function consumeMotion() {
+  const motion = nextMotion;
+  nextMotion = defaultMotion;
+  return motion;
 }

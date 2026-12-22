@@ -1,159 +1,124 @@
-# Blueguard · Kiểm tra High-Fi (100 màn hình)
+# BLUEGUARD · Đối chiếu 100 màn hình High-Fi
 
-Bản nguồn hiện triển khai đủ **100/100 màn hình (`S01–S100`)** trên khung `390 × 844` kèm **73 tệp ảnh Figma đã xác minh SHA-1**.
-- **50 màn hình cốt lõi (bảng dưới):** đã đối chiếu Pixelmatch trên Expo Web với ảnh chụp Figma (ngưỡng 0,1, bỏ qua khử răng cưa), đạt trung bình **98.19%**.
-- **50 màn hình bổ sung (Batch 1–5):** trích xuất paint-order trực tiếp từ Figma Page `2:2` (`2590:xxxx`), xác minh `tsc --noEmit` + `node scripts/check-parity.cjs` (`100 screens, 73 verified image hashes`), khôi phục **82 điều hướng gốc** và đồng bộ chuyển cảnh `fade 200ms` (`DISSOLVE 200ms EASE_OUT`) + `AFTER_TIMEOUT` (`S42 → S43`, 3000ms).
+Ngày 22/12/2026 · [Figma High-Fi](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2-2) · Nhánh `feat/full-100-screens-motion`
 
-Nhấn giữ giữa mép trên để mở danh mục 100 màn hình.
+Đã so ảnh **100/100 màn**. Trung bình **98,38%** điểm ảnh nằm trong ngưỡng so sánh. Màn có kết quả thấp nhất đạt **95,10%**. Tỷ lệ này chỉ mô tả ảnh tĩnh ở trạng thái mặc định. Nó không đo mức hoàn thành sản phẩm hoặc độ chính xác của luồng thao tác.
 
-| Màn | Frame | Ảnh | Icon | Tương đồng |
-|---|---|---:|---:|---:|
-| S01 — Ocean welcome | 6:5 | 1 | 0 | 98.43% |
-| S02 — Choose language | 6:39 | 1 | 2 | 98.9% |
-| S03 — Sign in | 6:90 | 1 | 3 | 98.9% |
-| S04 — Create account | 6:140 | 0 | 4 | 98.94% |
-| S05 — Verify email | 6:193 | 0 | 1 | 99.53% |
-| S08 — Location permission explainer | 7:139 | 1 | 2 | 99.34% |
-| S11 — Choose interests | 7:258 | 4 | 4 | 97.25% |
-| S12 — Choose home beach | 7:321 | 2 | 2 | 99.54% |
-| S16 — Safety introduction | 8:328 | 2 | 1 | 98.13% |
-| S20 — First action chooser | 8:532 | 3 | 3 | 98.6% |
-| S21 — Home dashboard | 19:2225 | 3 | 14 | 97.45% |
-| S22 — Nearby pollution | 19:592 | 4 | 6 | 98.57% |
-| S23 — Upcoming cleanup | 19:2148 | 1 | 8 | 98.35% |
-| S24 — Impact summary | 19:2006 | 1 | 7 | 97.12% |
-| S29 — Home search | 19:1586 | 4 | 5 | 97.51% |
-| S31 — Notification center | 19:1390 | 4 | 2 | 95.66% |
-| S32 — Location selector | 19:1214 | 4 | 7 | 98.23% |
-| S33 — Ocean map overview | 19:1302 | 2 | 12 | 98.54% |
-| S34 — Pollution spot details | 19:1134 | 1 | 6 | 98.59% |
-| S35 — Map search and filters | 19:1033 | 0 | 11 | 98.87% |
-| S36 — Report: choose capture method | 19:888 | 2 | 8 | 98.34% |
-| S37 — Capture/select photo | 19:839 | 2 | 1 | 99.07% |
-| S38 — Select pollution category | 19:946 | 1 | 11 | 98.26% |
-| S39 — Estimate amount and context | 19:770 | 0 | 9 | 98.54% |
-| S40 — Confirm report location | 19:535 | 1 | 7 | 97.6% |
-| S41 — Review report | 26:392 | 1 | 9 | 98.3% |
-| S43 — Report received | 26:473 | 1 | 7 | 98.46% |
-| S48 — My report detail/tracking | 26:647 | 1 | 7 | 98.13% |
-| S49 — Cleanup result and sharing | 26:686 | 2 | 2 | 97.93% |
-| S50 — Offline draft queue | 26:724 | 3 | 7 | 97.66% |
-| S61 — Volunteer events discovery | 29:661 | 2 | 9 | 97.42% |
-| S62 — Event details | 29:695 | 1 | 7 | 96.84% |
-| S63 — Event registration | 29:733 | 2 | 7 | 98.01% |
-| S64 — Registration confirmed | 29:766 | 1 | 8 | 98.2% |
-| S66 — Event check-in | 29:834 | 0 | 3 | 98.81% |
-| S67 — Check-in complete | 29:869 | 1 | 5 | 98.03% |
-| S71 — Eco challenge hub | 29:1015 | 1 | 8 | 98.18% |
-| S72 — Challenge details | 29:1054 | 1 | 10 | 97.94% |
-| S75 — Log challenge action | 29:1160 | 0 | 9 | 98.22% |
-| S78 — Community leaderboard | 29:1269 | 1 | 3 | 98.07% |
-| S81 — Marine education library | 30:921 | 3 | 6 | 97.56% |
-| S82 — Education category | 30:961 | 1 | 5 | 98.33% |
-| S84 — Guided lesson | 30:1034 | 1 | 2 | 97.47% |
-| S86 — Knowledge quiz | 30:1100 | 1 | 2 | 98.32% |
-| S91 — My impact overview | 30:1271 | 1 | 10 | 98.09% |
-| S95 — Badges and recognition | 30:1429 | 2 | 4 | 98.42% |
-| S97 — Impact trends | 30:1499 | 0 | 6 | 98.86% |
-| S98 — Share impact card | 30:1534 | 1 | 3 | 98.23% |
-| S99 — Profile and settings hub | 30:1568 | 3 | 18 | 97.72% |
-| S100 — Account, privacy and preferences | 30:1612 | 1 | 9 | 98.25% |
+## Cách kiểm tra
 
-## Điều hướng thay thế
+- Chụp Expo Web bằng Chrome ở 390 × 844 px, tỷ lệ điểm ảnh 1. Dùng ảnh có sẵn của dự án và chờ tải phông chữ, ảnh trước khi chụp.
+- So với ảnh xuất trực tiếp từ Figma bằng Pixelmatch 8, ngưỡng 0,1 và bỏ qua khử răng cưa. Với S24, S25 và S31, ảnh nguồn rộng 393 px. Bỏ 1 px biên trái và 2 px biên phải để lấy vùng 390 px. Không co giãn ảnh.
+- Chạy `npm run check` để kiểm tra TypeScript, 73 tệp ảnh theo SHA-1 (68 ảnh đang dùng và 5 ảnh lưu từ bản cũ), tham chiếu biểu tượng và đích điều hướng. Lệnh này không chụp lại ảnh.
+- Dữ liệu tương tác gồm 762 sự kiện trên 100 màn chính và 30 khung phụ. Duyệt tất cả nhánh điều kiện từ màn đầu có đường đến đủ 130 khung. Một số đường đi cần đúng trạng thái mới sử dụng được.
+- Đã thử trên giao diện web các bước chọn ngôn ngữ, đăng ký, nhập OTP mô phỏng 2345, mở bàn phím khôi phục mật khẩu, chờ 3 giây khi gửi báo cáo và trả lời ba câu trắc nghiệm để xem điểm.
 
-Các đích bên ngoài 50 màn được nối với màn gần nhất trong dự án hoặc thay bằng thao tác tại chỗ. Trên S24 và S31, phép so chỉ lấy vùng nội dung 390 × 844 bên trong ảnh xuất có viền 394 × 848. Các lựa chọn, bộ lọc và biểu mẫu dùng trạng thái cục bộ.
+## Phạm vi còn lại
 
-| Màn | Nút | Đích gốc | Đích trong ứng dụng |
-|---|---|---|---|
-| S03 | Quên mật khẩu? | 6:279 | s05 |
-| S04 | Google | 6:245 | s08 |
-| S04 | Apple | 6:245 | s08 |
-| S05 | Xác minh | 6:245 | s08 |
-| S08 | Cho phép khi dùng ứng dụng | 7:177 | s11 |
-| S08 | Để sau | 7:177 | s11 |
-| S12 | Chọn Mỹ Khê | 7:372 | s16 |
-| S16 | Xem hướng dẫn an toàn đầy đủ | 26:873 | s81 |
-| S16 | Đã hiểu | 8:381 | s20 |
-| S21 | bell | 19:1815 | s31 |
-| S21 | Tùy chỉnh | 19:1493 | s11 |
-| S21 | Thao tác nhanh | 19:1690 | s36 |
-| S21 | Thử thách | 19:1868 | s71 |
-| S22 | Đường Võ Nguyên Giáp | 2304:1538 | s34 |
-| S22 | Lối xuống biển số 4 | 2304:1556 | s34 |
-| S23 | Dụng cụ được phát tại chỗ | 29:1346 | s16 |
-| S24 | 140 điểm thưởng | 29:1307 | s91 |
-| S24 | Tuần lễ không nhựa | 19:1868 | s71 |
-| S29 | Rùa biển xanh | 30:1067 | s82 |
-| S31 | Báo cáo | 30:1314 | Chọn tab báo cáo |
-| S31 | Chiến dịch | 30:1351 | Chọn tab chiến dịch |
-| S31 | Báo cáo BG-001 | 26:606 | s48 |
-| S31 | An toàn khi dọn biển | 26:873 | s16 |
-| S33 | BG-002 | 2304:1538 | s34 |
-| S33 | BG-003 | 2304:1556 | s34 |
-| S34 | 3 người đã xác nhận | 26:606 | s48 |
-| S34 | Tổ chức dọn biển tại đây  → | 29:975 | s61 |
-| S34 | Tôi cũng thấy điểm rác này | 26:541 | s36 |
-| S36 | Giữ khoảng cách với vật sắc nhọn. Xem cách ghi nhận an toàn. | 26:873 | s16 |
-| S38 | Có vật sắc nhọn hoặc hóa chất? Xem hướng dẫn an toàn. | 26:873 | s16 |
-| S39 | Có vật sắc nhọn | 26:873 | s16 |
-| S39 | Hướng dẫn an toàn tại bãi biển | 26:873 | s16 |
-| S40 | Gần chòi cứu hộ số 2 | 26:804 | Nhập mốc vị trí |
-| S40 | Có một điểm rác cách bạn 45 m. Kiểm tra để tránh gửi trùng. | 26:510 | s34 |
-| S41 | Pexels · Ron Lach / 9034663 | 26:760 | s37 |
-| S41 | An toàn | 26:873 | s16 |
-| S41 | Hiển thị | 26:836 | s100 |
-| S41 | Ghi chú | 26:804 | s40 |
-| S41 | Gửi báo cáo | 26:440 | s43 |
-| S43 | Tiến trình xử lý | 26:606 | s48 |
-| S43 | Xem trước bản chia sẻ | 26:1254 | s98 |
-| S48 | Pexels · Ron Lach / 9034663 | 26:760 | s37 |
-| S48 | Lịch sử cập nhật | 26:908 | s49 |
-| S48 | Tình trạng xử lý | 26:606 | s49 |
-| S48 | Tất cả báo cáo của tôi | 30:1314 | s49 |
-| S49 | Chia sẻ kết quả | 26:1254 | s98 |
-| S50 | Quản lý bản nháp | 26:1262 | s41 |
-| S50 | Đồng bộ ngay | 26:440 | s43 |
-| S61 | + Tạo | 29:975 | s63 |
-| S61 | Đề xuất một buổi dọn biển | 29:975 | s63 |
-| S62 | An toàn | 29:1346 | s16 |
-| S62 | CLB Bờ Biển Xanh Đà Nẵng | 29:1346 | s16 |
-| S63 | Quy định an toàn | 29:1346 | s16 |
-| S64 | Bạn không thể tham gia? | 29:805 | s61 |
-| S67 | 08:00   Hướng dẫn an toàn | 29:1346 | s16 |
-| S67 | 10:00   Cân và phân loại rác | 29:902 | s91 |
-| S67 | Ghi nhận kết quả dọn biển | 29:902 | s91 |
-| S71 | Người bảo vệ biển | 29:1235 | s95 |
-| S71 | Điểm xanh của tôi | 29:1307 | s91 |
-| S72 | Đặt mục tiêu cho tuần | 29:1095 | s75 |
-| S75 | Đã chọn | 29:1198 | Chọn hoạt động |
-| S75 | Xác nhận  ·  +20 điểm | 29:1198 | s78 |
-| S78 | Alex Nguyễn · Bạn | 29:1307 | s91 |
-| S81 | Đã lưu | 30:1170 | s84 |
-| S81 | Pexels / 7169286 | 30:997 | s84 |
-| S81 | Rùa biển | 30:1067 | s82 |
-| S81 | Lưới ma | 26:873 | s16 |
-| S81 | An toàn | 29:1346 | s16 |
-| S81 | Bộ sưu tập sinh vật | 30:1202 | s82 |
-| S81 | Tiếp tục đọc | 30:1170 | s84 |
-| S82 | Sự sống ở rạn san hô | 30:997 | s84 |
-| S82 | Đọc bài đầu tiên | 30:997 | s84 |
-| S84 | Button / Back | 30:997 | s82 |
-| S86 | Đã lưu | 30:1170 | s81 |
-| S86 | Lựa chọn A | 30:1134 | Chọn đáp án |
-| S86 | Kiểm tra đáp án | 30:1134 | Xem kết quả, sau đó S81 hoặc S84 |
-| S91 | Đã thu gom | 30:1389 | s97 |
-| S91 | Báo cáo | 30:1314 | s48 |
-| S91 | Chiến dịch | 30:1351 | s61 |
-| S95 | Cá voi lưng gù / Mỹ Khê | 29:1235 | s98 |
-| S95 | Người bảo vệ biển | 29:1235 | s98 |
-| S97 | Báo cáo đã gửi | 30:1314 | s48 |
-| S97 | Chiến dịch tham gia | 30:1351 | s61 |
-| S97 | Rác đã xác minh | 30:1389 | s91 |
-| S99 | Đã thu gom | 30:1389 | s97 |
-| S99 | Báo cáo | 30:1314 | s48 |
-| S99 | Chiến dịch | 30:1351 | s61 |
-| S99 | Báo cáo của tôi | 30:1314 | s48 |
-| S99 | Chứng nhận tình nguyện | 30:1463 | s98 |
-| S99 | Hướng dẫn an toàn | 29:1346 | s16 |
-| S100 | Báo cáo ẩn danh | 26:836 | Bật hoặc tắt tại chỗ |
-| S100 | Ngôn ngữ và trợ năng | 7:416 | s02 |
+Chưa thử tay toàn bộ nhánh điều kiện hoặc đối chiếu từng khung hình chuyển động. Cần kiểm tra thêm cách hiển thị phông chữ, bo góc, cắt ảnh, bàn phím, vùng an toàn và thao tác quay lại trên Android và iOS thật. Bàn phím mô phỏng dùng vùng chạm, chưa tái hiện đầy đủ phím tắt vật lý của Figma. Dữ liệu tài khoản, GPS, camera, OTP và máy chủ là dữ liệu minh họa.
+
+## Kết quả theo màn
+
+Chọn tên màn để mở đúng khung trong Figma.
+
+| Màn hình | Điểm ảnh khớp trong ngưỡng |
+|---|---:|
+| [S01 — Chào mừng](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3420) | 98,42% |
+| [S02 — Chọn ngôn ngữ](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3434) | 99,03% |
+| [S03 — Đăng nhập](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3460) | 99,17% |
+| [S04 — Tạo tài khoản](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3491) | 99,37% |
+| [S05 — Xác thực OTP](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3528) | 99,23% |
+| [S06 — Tạo tài khoản thành công](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3577) | 99,68% |
+| [S07 — Đặt lại mật khẩu](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3588) | 99,17% |
+| [S08 — Quyền vị trí](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3607) | 99,54% |
+| [S09 — Quyền máy ảnh & thư viện](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3629) | 99,55% |
+| [S10 — Tùy chọn thông báo](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3647) | 99,26% |
+| [S11 — Chọn quan tâm](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3673) | 97,42% |
+| [S12 — Chọn bãi biển chính](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3704) | 98,75% |
+| [S13 — Thông tin hồ sơ cơ bản](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3723) | 99,05% |
+| [S14 — Tùy chọn trợ năng](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3749) | 99,18% |
+| [S15 — Nguyên tắc cộng đồng](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3799) | 98,33% |
+| [S16 — An toàn ven biển](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3826) | 98,58% |
+| [S17 — Cá nhân hóa trang chủ](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3853) | 98,72% |
+| [S18 — Tóm tắt thiết lập](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3898) | 98,52% |
+| [S19 — Sẵn sàng bảo vệ đại dương](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3962) | 98,65% |
+| [S20 — Hành động đầu tiên](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-3976) | 98,85% |
+| [S21 — Trang chủ](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-4004) | 98,09% |
+| [S22 — Ô nhiễm gần bạn](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-4075) | 98,92% |
+| [S23 — Chiến dịch sắp tới](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-4124) | 98,67% |
+| [S24 — Tóm tắt tác động](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-4179) | 96,91% |
+| [S25 — Gợi ý học biển](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-4236) | 95,10% |
+| [S26 — Thử thách nổi bật](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-4272) | 98,00% |
+| [S27 — Xem nhanh thông báo](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-4317) | 98,45% |
+| [S28 — Bảng thao tác nhanh](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-4359) | 98,62% |
+| [S29 — Tìm kiếm trang chủ](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-4482) | 97,80% |
+| [S30 — Tùy chỉnh trang chủ](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-4529) | 97,32% |
+| [S31 — Trung tâm thông báo](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-4665) | 95,77% |
+| [S32 — Chọn khu vực bãi biển](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-4718) | 98,53% |
+| [S33 — Bản đồ đại dương](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-4767) | 98,68% |
+| [S34 — Chi tiết điểm rác](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-4832) | 98,91% |
+| [S35 — Tìm kiếm & Lọc bản đồ](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-4872) | 99,16% |
+| [S36 — Chọn cách báo cáo rác](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-4957) | 98,68% |
+| [S37 — Chụp ảnh quét AI](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-5037) | 99,17% |
+| [S38 — Phân loại rác AI](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-5071) | 98,70% |
+| [S39 — Ước lượng khối lượng & bối cảnh](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-5185) | 98,88% |
+| [S40 — Xác nhận vị trí báo cáo](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-5292) | 97,86% |
+| [S41 — Xem lại báo cáo](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-5362) | 98,65% |
+| [S42 — Đang gửi báo cáo](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-5472) | 97,89% |
+| [S43 — Đã tiếp nhận báo cáo](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-5545) | 98,75% |
+| [S44 — Kiểm tra báo cáo trùng](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-5618) | 98,54% |
+| [S45 — Mời cộng đồng xác minh](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-5683) | 97,48% |
+| [S46 — Đã gửi xác minh](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-5757) | 98,59% |
+| [S47 — Tiến trình xử lý báo cáo](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-5822) | 98,13% |
+| [S48 — Chi tiết & Theo dõi báo cáo](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-5918) | 98,40% |
+| [S49 — So sánh Trước / Sau & Chia sẻ](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-5996) | 98,30% |
+| [S50 — Hàng đợi ngoại tuyến](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-6063) | 97,96% |
+| [S51 — Ảnh đính kèm báo cáo](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-6142) | 98,83% |
+| [S52 — Thêm ghi chú báo cáo](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-6222) | 99,14% |
+| [S53 — Cài đặt báo cáo ẩn danh](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-6272) | 98,25% |
+| [S54 — Hướng dẫn an toàn nguy cơ](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-6349) | 98,12% |
+| [S55 — Lịch sử cập nhật báo cáo](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-6485) | 98,08% |
+| [S56 — Thêm bằng chứng dọn rác](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-6591) | 97,67% |
+| [S57 — Đã gửi bằng chứng](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-6684) | 98,21% |
+| [S58 — Xác minh kết quả dọn rác](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-6753) | 97,76% |
+| [S59 — Đã xác minh hoàn tất](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-6838) | 98,41% |
+| [S60 — Cần theo dõi bổ sung](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-6913) | 97,68% |
+| [S61 — Khám phá chiến dịch](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7000) | 98,03% |
+| [S62 — Chi tiết chiến dịch](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7043) | 97,19% |
+| [S63 — Đăng ký tham gia](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7094) | 98,50% |
+| [S64 — Xác nhận đăng ký](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7145) | 98,52% |
+| [S65 — Hủy đăng ký chiến dịch](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7204) | 98,52% |
+| [S66 — Vé QR điểm danh](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7252) | 99,02% |
+| [S67 — Hoàn tất điểm danh](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7306) | 98,38% |
+| [S68 — Ghi nhận đóng góp](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7347) | 98,56% |
+| [S69 — Đã lưu đóng góp](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7395) | 98,49% |
+| [S70 — Tạo chiến dịch dọn biển](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7447) | 97,90% |
+| [S71 — Thử thách xanh](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7528) | 98,53% |
+| [S72 — Chi tiết thử thách](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7585) | 98,36% |
+| [S73 — Chọn mục tiêu thử thách](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7642) | 98,37% |
+| [S74 — Đã tham gia thử thách](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7689) | 98,55% |
+| [S75 — Ghi nhận hành động hôm nay](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7726) | 98,67% |
+| [S76 — Đã ghi nhận điểm xanh](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7776) | 98,43% |
+| [S77 — Chi tiết huy hiệu](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7824) | 98,05% |
+| [S78 — Bảng xếp hạng cộng đồng](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7880) | 98,41% |
+| [S79 — Lịch sử điểm & phần thưởng](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7926) | 97,89% |
+| [S80 — An toàn tình nguyện viên](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-7994) | 97,62% |
+| [S81 — Thư viện học biển](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8037) | 97,85% |
+| [S82 — Chuyên đề học biển](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8085) | 98,66% |
+| [S83 — Chi tiết bài đọc](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8125) | 97,30% |
+| [S84 — Bài học hướng dẫn](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8150) | 98,31% |
+| [S85 — Hồ sơ sinh vật biển](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8182) | 97,63% |
+| [S86 — Trắc nghiệm kiến thức](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8202) | 98,14% |
+| [S87 — Kết quả trắc nghiệm](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8230) | 98,77% |
+| [S88 — Bài học đã lưu](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8270) | 97,81% |
+| [S89 — Sổ tay sinh vật biển](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8305) | 97,53% |
+| [S90 — Tổng kết hành động học biển](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8344) | 97,99% |
+| [S91 — Tổng quan tác động](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8394) | 98,30% |
+| [S92 — Chi tiết báo cáo của tôi](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8452) | 98,60% |
+| [S93 — Chi tiết chiến dịch của tôi](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8495) | 98,57% |
+| [S94 — Chi tiết rác đã thu gom](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8535) | 99,01% |
+| [S95 — Huy hiệu và ghi nhận](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8583) | 98,67% |
+| [S96 — Chứng nhận tình nguyện](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8730) | 98,65% |
+| [S97 — Xu hướng tác động](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8818) | 99,11% |
+| [S98 — Thẻ chia sẻ tác động](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8907) | 98,46% |
+| [S99 — Hồ sơ & Cài đặt](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-8942) | 97,95% |
+| [S100 — Tùy chọn tài khoản & Quyền riêng tư](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2590-9072) | 98,71% |
