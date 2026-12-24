@@ -1,0 +1,6 @@
+appId: host.exp.exponent
+---
+- extendedWaitUntil:
+    visible: ".*Bắt đầu.*"
+    timeout: 60000
+- takeScreenshot: blueguard-ready

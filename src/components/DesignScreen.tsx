@@ -3,7 +3,7 @@ import auxiliary from '@/data/auxiliary.json';
 import { Asset } from 'expo-asset';
 import { controlState } from './controlState';
 import { translate } from '@/data/translate';
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useNavigation } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
@@ -15,11 +15,11 @@ import {
   Text,
   TextInput,
   View,
-  useWindowDimensions,
   type AccessibilityProps,
   type ViewStyle,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useViewport } from './useViewport';
 import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
 import Svg, {
@@ -289,6 +289,7 @@ export function DesignScreen({ id, layers: source, tone, resolveLayers, resolveE
   const [note, setNote] = useState<string>();
   const maskPrefix = 'badge' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
   const router = useRouter();
+  const navigation = useNavigation();
   const fade = useRef(new Animated.Value(1)).current;
   const shiftX = useRef(new Animated.Value(0)).current;
   const panelFade = useRef(new Animated.Value(1)).current;
@@ -320,7 +321,7 @@ export function DesignScreen({ id, layers: source, tone, resolveLayers, resolveE
     return () => anim.stop();
   }, [id, fade, shiftX]);
 
-  const { width, height } = useWindowDimensions();
+  const { width, height, onLayout } = useViewport();
   const safe = useSafeAreaInsets();
   const scale = Math.min(width / 390, Math.max(0.8, height / 844));
   const letterbox = height > 844 * scale + 1;
@@ -370,6 +371,22 @@ export function DesignScreen({ id, layers: source, tone, resolveLayers, resolveE
       }
       setPanel(undefined);
       const dest = 's' + String(target).padStart(2, '0');
+      if (page === 100 && target === 3) {
+        // Logout must remove every account route, including earlier tabs.
+        for (const field of Object.keys(drafts)) delete drafts[field];
+        setNextMotion(motion);
+        const stack = navigation.getState();
+        if (!stack) return;
+        navigation.dispatch({
+          type: 'RESET',
+          payload: {
+            ...stack,
+            index: 0,
+            routes: [{ name: stack.routes[stack.index].name, params: { screenId: dest } }],
+          },
+        });
+        return;
+      }
       if (event.delay) {
         setNextMotion(motion);
         router.replace(('/' + dest) as Parameters<typeof router.replace>[0]);
@@ -569,6 +586,7 @@ export function DesignScreen({ id, layers: source, tone, resolveLayers, resolveE
   }
   return (
     <ScrollView
+      onLayout={onLayout}
       style={{ flex: 1, backgroundColor: layers[0].c }}
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={{

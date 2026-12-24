@@ -11,7 +11,7 @@ const layers: Layer[] = [
   {"x":20,"y":119,"w":100,"h":21,"c":"#ffffffff","t":"Câu 1 / 3","z":15,"l":21,"font":"BeVietnamPro_600SemiBold","sp":0,"bind":"4084:9","align":"LEFT"},
   {"x":311,"y":117,"w":58,"h":20,"c":"#ffffffff","t":"30 điểm","z":14,"l":20,"align":"RIGHT","font":"BeVietnamPro_600SemiBold","sp":0},
   {"n":"Detail","x":20,"y":155,"w":350,"h":7,"c":"#d0e2dbff","r":4},
-  {"n":"Detail","x":20,"y":155,"w":350,"h":7,"c":"#006e69ff","r":4},
+  {"n":"Detail","x":20,"y":155,"w":116.6667,"h":7,"c":"#006e69ff","r":4,"widthVar":"4084:19"},
   {"x":20,"y":183,"w":350,"h":66,"c":"#ffffffff","t":"Trước khi xuống nước ngắm san hô, bạn nên làm gì?","z":23,"l":33,"sp":-0.69,"font":"BeVietnamPro_700Bold","bind":"4084:11","align":"LEFT"},
   {"n":"Lựa chọn A","x":20,"y":307,"w":350,"h":94,"c":"#daeee5ff","b":"#006e69ff","bw":1,"r":16,"bg":"4084:30","stroke":"4084:31"},
   {"x":38,"y":339,"w":14,"h":26,"c":"#006e69ff","t":"A","z":18,"l":26,"font":"BeVietnamPro_700Bold"},

@@ -37,3 +37,6 @@ coverage/
 *.aab
 *.ipa
 *.tsbuildinfo
+/qa-output/
+/.venv-qa/
+/scripts/android-qa/__pycache__/

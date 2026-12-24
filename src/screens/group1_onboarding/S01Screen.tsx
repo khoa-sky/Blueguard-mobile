@@ -1,7 +1,8 @@
 import React from 'react';
 import { translate } from '@/data/translate';
 import { useFocusEffect } from 'expo-router';
-import { Image, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useViewport } from '@/components/useViewport';
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -26,19 +27,16 @@ export default function S01Screen() {
   const router = useRouter();
   const [, refresh] = React.useReducer(count => count + 1, 0);
   useFocusEffect(React.useCallback(() => { refresh(); }, []));
-  const { width, height } = useWindowDimensions();
+  const { width, height, onLayout } = useViewport();
   const insets = useSafeAreaInsets();
-  const scale = Math.min(width / 390, (height - insets.top - insets.bottom) / 776, height / 844);
-  const bottom = Math.max(insets.bottom, 24 * scale);
+  const scale = Math.min(width / 390, height / 844, (height - insets.top - insets.bottom) / 776);
+  const top = Math.max(0, insets.top - 69 * scale);
 
   return (
-    <View style={styles.root}>
+    <View style={styles.root} onLayout={onLayout}>
       <StatusBar style="light" />
-      {/* Both reef layers in frame 6:5 have the same dimensions and SHA-1. */}
-      {['Real Underwater Coral Photo', 'Pexels / 4610202 · reef'].map(name => (
-        <Image key={name} accessible={false} source={FIGMA_IMAGES['771207511227']}
-          style={styles.bg} resizeMode="cover" />
-      ))}
+      <Image accessible={false} source={FIGMA_IMAGES['771207511227']}
+        style={[styles.bg, { height: Math.min(height, Math.max(844 * scale + top, height - insets.bottom)) }]} resizeMode="cover" />
       <Svg width="100%" height="100%" style={styles.bg} pointerEvents="none">
         <Defs>
           <LinearGradient id="surface" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -59,9 +57,9 @@ export default function S01Screen() {
           </View>
         </>
       )}
-      <Text style={[styles.brand, { top: Math.max(insets.top, 44 * scale) + 25 * scale + (Platform.OS === 'web' ? 1 : 0) }]}>BLUEGUARD</Text>
-      <View style={{ width: 390, height: 383, position: 'absolute', bottom,
-        transformOrigin: 'bottom center', transform: [{ scale }] }}>
+      <View style={{ width: 390, height: 844, position: 'absolute', top,
+        transformOrigin: 'top center', transform: [{ scale }] }}>
+        <Text style={[styles.brand, { top: Platform.OS === 'web' ? 70 : 69, alignSelf: 'center' }]}>BLUEGUARD</Text>
         <Text style={styles.hero}>{translate('Biển sạch hơn')}</Text>
         <Text style={styles.italic}>{translate('từ nơi bạn đứng.')}</Text>
         <Text style={styles.sub}>{translate('Báo điểm rác, tìm nhóm dọn biển và\nxem bờ biển thay đổi sau mỗi lần góp sức.')}</Text>
@@ -82,7 +80,7 @@ const styles = StyleSheet.create({
   root: { flex: 1, alignItems: 'center', backgroundColor: COLORS.deepTeal },
   bg: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, width: '100%', height: '100%' },
   brand: { position: 'absolute', fontFamily: 'BeVietnamPro_800ExtraBold', fontSize: 15, lineHeight: 22, letterSpacing: 0.75, color: COLORS.white },
-  hero: { top: Platform.OS === 'web' ? 2 : 0, marginLeft: 22, fontFamily: FONTS.headingBold, fontSize: 40, lineHeight: 50, letterSpacing: -1.2, color: COLORS.white },
+  hero: { marginTop: 437, top: Platform.OS === 'web' ? 2 : 0, marginLeft: 22, fontFamily: FONTS.headingBold, fontSize: 40, lineHeight: 50, letterSpacing: -1.2, color: COLORS.white },
   italic: { marginLeft: 22, marginTop: 4, fontFamily: 'Lora_400Regular_Italic', fontSize: 38, lineHeight: 48, letterSpacing: -1.14, color: COLORS.white },
   sub: { top: Platform.OS === 'web' ? 1 : 0, marginLeft: 23, marginTop: 26, fontFamily: 'BeVietnamPro_500Medium', fontSize: 15, lineHeight: 22, color: COLORS.white },
   button: { marginHorizontal: 20, alignItems: 'center', justifyContent: 'center' },
