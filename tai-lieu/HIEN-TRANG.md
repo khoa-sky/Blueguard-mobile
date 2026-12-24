@@ -8,10 +8,10 @@ Cập nhật ngày 22/12/2026. Phạm vi bàn giao là nguyên mẫu UX/UI và m
 
 | Hạng mục | Kết quả | Xem trực tiếp |
 |---|---|---|
-| Phác thảo | Bố cục ban đầu trên giấy | [PDF phác thảo](design/BLUEGUARD-Initial-Sketches.pdf) |
-| Khung dây | 30 màn hình | [Video Low-Fi](demo/BLUEGUARD-LowFi-Demo.mp4) |
-| Thiết kế chi tiết | 100 màn hình trên Figma | [Video High-Fi](demo/BLUEGUARD-HighFi-Full-Demo.mp4) · [Đặc tả PDF](design/CHI-TIET-THIET-KE-100-MAN-HINH.pdf) |
-| Demo điện thoại | Thao tác trên nguyên mẫu Figma | [Video](demo/BLUEGUARD-Mobile-Figma-Demo.mp4) |
+| Phác thảo | Bố cục ban đầu trên giấy | [PDF phác thảo](thiet-ke/Phac-thao-ban-dau.pdf) |
+| Khung dây | 30 màn hình | [Video Low-Fi](video/Khung-day-30-man.mp4) |
+| Thiết kế chi tiết | 100 màn hình trên Figma | [Video High-Fi](video/Thiet-ke-chi-tiet-100-man.mp4) · [Đặc tả PDF](thiet-ke/Chi-tiet-thiet-ke-100-man-hinh.pdf) |
+| Demo điện thoại | Thao tác trên nguyên mẫu Figma | [Video](video/Thao-tac-tren-dien-thoai.mp4) |
 | Mã nguồn | 100 màn hình (`S01–S100`) Expo, React Native và TypeScript, chia thành 5 nhóm | [Danh sách màn](../src/screens/) · [Hướng dẫn chạy](../README.md) |
 | Nghiên cứu | 31 phản hồi, 18 biểu đồ, 20 sản phẩm đối chiếu | [Khảo sát](https://forms.gle/FJWA3o5mEJrfZzWMA) · [Kết quả trong portfolio](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2365-21) |
 | Portfolio | 68 trang, có mục lục, sơ đồ và hai luồng chính | [Page 07](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2364-14) |
@@ -21,7 +21,9 @@ Các liên kết Figma và Canva cần Internet và quyền xem tương ứng. P
 
 ## Phạm vi kiểm chứng
 
-- [Báo cáo đối chiếu](FIGMA-PARITY.md) ghi kết quả đo từng màn ở 390 × 844 px, các luồng đã thử và giới hạn khi kiểm thử trên Expo Web.
+- [Kiểm thử Android](../KIEM-THU-ANDROID.md) hướng dẫn cài đặt và chạy trên Windows. Ngày 24/12/2026, nhóm đã mở đủ 100 màn trên máy ảo Android 15 và kiểm tra lại hai cách quay lại sau đăng xuất. Các bước đổi trạng thái tại chỗ và mở lớp phủ cần đối chiếu ảnh trước và sau.
+
+- [Báo cáo đối chiếu](DOI-CHIEU-FIGMA-WEB.md) ghi kết quả đo từng màn ở 390 × 844 px, các luồng đã thử và giới hạn khi kiểm thử trên Expo Web.
 - Lệnh npm run check kiểm tra TypeScript, danh mục màn hình, tài nguyên và tham chiếu điều hướng. Lệnh này không chụp lại màn hình hay tính lại tỷ lệ Pixelmatch.
 - Video Figma trên điện thoại minh họa nguyên mẫu. Bản xuất Android trước đây chưa chứng minh đã có APK cài được hoặc ứng dụng chạy ổn trên thiết bị thật.
 

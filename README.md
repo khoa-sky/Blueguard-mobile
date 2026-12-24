@@ -4,14 +4,21 @@ BLUEGUARD hướng đến việc kết nối cộng đồng trên toàn thế gi
 
 **Bối cảnh demo** — Nhóm chọn bãi biển Mỹ Khê (Đà Nẵng, Việt Nam) làm ví dụ minh họa các thao tác. Bản Expo triển khai **đầy đủ 100 màn hình** (`S01–S100`) trong bộ thiết kế Figma High-Fi, dùng chuyển cảnh theo từng liên kết Figma và sử dụng dữ liệu mô phỏng.
 
-[Hiện trạng và việc cần bổ sung](docs/HIEN-TRANG.md) · [Video demo](docs/demo/) · [Phác thảo và đặc tả](docs/design/) · [Đối chiếu Figma](docs/FIGMA-PARITY.md)
+## Tài liệu và kiểm thử
+
+| Bạn muốn làm gì? | Mở tại đây |
+|---|---|
+| Cài máy ảo, kiểm tra 100 màn và chạy 18 luồng | [Kiểm thử Android](KIEM-THU-ANDROID.md) |
+| Xem tiến độ và việc cần bổ sung | [Hiện trạng dự án](tai-lieu/HIEN-TRANG.md) |
+| Xem bản trình diễn và thiết kế | [Video](tai-lieu/video/) · [Phác thảo và đặc tả](tai-lieu/thiet-ke/) |
+| Tra kết quả so sánh giao diện web | [Đối chiếu Figma trên web](tai-lieu/DOI-CHIEU-FIGMA-WEB.md) |
 
 ## Chạy trên máy cá nhân
 
 Dùng Git, Node.js 24.22.3 và npm 11.19.1 để tái lập môi trường kiểm tra. Không cần tài khoản Figma hoặc khóa API để chạy giao diện.
 
 ~~~bash
-git clone --branch feat/full-100-screens-motion https://github.com/khoa-sky/Blueguard-mobile.git
+git clone --branch main https://github.com/khoa-sky/Blueguard-mobile.git
 cd Blueguard-mobile
 npm ci
 npm run web
@@ -32,8 +39,9 @@ src/
   theme/             Màu, phông chữ và khoảng cách
 assets/images/       Ảnh cục bộ, gồm bộ ảnh Figma
 scripts/             Kiểm tra màn hình và tài nguyên
+  android-qa/        Công cụ Android, kịch bản và ảnh Figma tham chiếu
   fixtures/          Dữ liệu Figma dùng khi kiểm tra
-docs/                Hiện trạng, kết quả đối chiếu, tài liệu thiết kế và video
+tai-lieu/            Hiện trạng, kết quả đối chiếu, tài liệu thiết kế và video
 ~~~
 
 ## Kiểm tra trước khi bàn giao

@@ -1,4 +1,4 @@
-# BLUEGUARD · Đối chiếu 100 màn hình High-Fi
+# BLUEGUARD · Đối chiếu 100 màn hình Expo Web với Figma
 
 Ngày 22/12/2026 · [Figma High-Fi](https://www.figma.com/design/mlFNOKWiYUmP1ZccLLCU7T/BLUEGUARD?node-id=2-2) · Nhánh `feat/full-100-screens-motion`
 
